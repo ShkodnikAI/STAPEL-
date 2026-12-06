@@ -2,7 +2,7 @@
   "name": "@stapel/client",
   "version": "0.0.0",
   "private": true,
-  "description": "L1: тонкий PWA-клиент, холст графа машины",
+  "description": "L1: \u0442\u043e\u043d\u043a\u0438\u0439 PWA-\u043a\u043b\u0438\u0435\u043d\u0442, \u0445\u043e\u043b\u0441\u0442 \u0433\u0440\u0430\u0444\u0430 \u043c\u0430\u0448\u0438\u043d\u044b",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -10,7 +10,7 @@
   "scripts": {
     "check": "cd .. && bash .gates/01_syntax_check.sh && bash .gates/05_docs_links.sh",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/canvas/canvas.test.ts",
+    "test": "tsx --test src/canvas/canvas.test.ts src/canvas/mlog-export.test.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

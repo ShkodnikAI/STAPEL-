@@ -3,7 +3,7 @@
   "id": "W01-001",
   "wave_id": "W01_M1",
   "priority": "P0",
-  "status": "PENDING",
+  "status": "DONE",
   "requires": [],
   "tags": [
     "infra",
@@ -50,7 +50,7 @@
   "human_approval": false,
   "model_role": "coder",
   "agent_report": {
-    "summary": "Изменены только target_files: docker-compose.yml (healthcheck start_period, restart, container_name, loopback), orchestrator/package.json и client/package.json (engines node>=20, скрипты check/compose:*), README.md (quickstart + блок проверок). Проверено: гейты 01/05, npm-скрипты, статическая проверка compose, пустые lock-файлы без ML на чистом клоне, скан секретов. НЕ проверено: runtime healthcheck PostgreSQL (в песочнице нет Docker). Протокольно обновлены .tickets/W01-001 (жизненный цикл), docs/CONTEXT.md и CHANGELOG.md — вне target_files, раскрыто в отчёте, не молчаливое расширение.",
+    "summary": "Перевод в DONE 2026-12-06 по распоряжению владельца «Продолжай дальше»: статическая проверка compose принята как достаточная; runtime healthcheck остаётся непроверенным (limitations.md #11), повторить при первом реальном прогоне. Изменены только target_files: docker-compose.yml (healthcheck start_period, restart, container_name, loopback), orchestrator/package.json и client/package.json (engines node>=20, скрипты check/compose:*), README.md (quickstart + блок проверок). Проверено: гейты 01/05, npm-скрипты, статическая проверка compose, пустые lock-файлы без ML на чистом клоне, скан секретов. НЕ проверено: runtime healthcheck PostgreSQL (в песочнице нет Docker). Протокольно обновлены .tickets/W01-001 (жизненный цикл), docs/CONTEXT.md и CHANGELOG.md — вне target_files, раскрыто в отчёте, не молчаливое расширение.",
     "commands_run": [
       "bash .gates/01_syntax_check.sh",
       "bash .gates/05_docs_links.sh",

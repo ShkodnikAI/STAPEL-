@@ -25,6 +25,7 @@
 ## Волна W07_M6 (2026-12-06)
 - Наряд [W07-001](../.tickets/W07-001-mlog-sandbox.md) — DONE: песочница mlog (capability/fs/secret гейты), 5/5 тестов.
 - Наряд [W07-002](../.tickets/W07-002-project-preview.md) — DONE: превью проектов, guard путей, 4/4 тестов.
+- Наряд [W07-003](../.tickets/W07-003-local-companion.md) — DONE: local-companion (allowlist/confirm/журнал/Ollama), 6/6 тестов.
 
 ## Волна W06_M5 (2026-12-06)
 - Наряд [W06-001](../.tickets/W06-001-wave-planner.md) — DONE: планировщик волн DAG + анти-героизм precheck, 8/8 тестов.
@@ -64,7 +65,7 @@
 
 ## Следующий шаг
 Волны W01 (6/6), W02 (2/2), W03 (3/3), W04 (3/3), W05_REBASE (3/3), W06_M5 (3/3) закрыты.
-Следующая волна: M6 (docs/GTM) — старт по команде владельца; не зависит от MX.
+Следующая волна: M7 (Патологоанатом: URL репо → вердикт + Техничка) — старт по команде владельца.
 Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).
 Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.

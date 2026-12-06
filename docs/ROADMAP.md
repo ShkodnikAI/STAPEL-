@@ -12,7 +12,7 @@
 | M4 | Память Markdown: CONTEXT.md, сжатие, hot-swap провайдера | DONE |
 | REBASE | Пересборка на Metalogos (W05) | DONE |
 | M5 | Наряды + волны (последовательно) + 1 гейт + мерж | DONE |
-| M6 | Песочница + превью + локальный компаньон Windows | PENDING |
+| M6 | Песочница + превью + локальный компаньон Windows | DONE |
 | M7 | Патологоанатом (URL репо → вердикт) + Техничка | PENDING |
 | M8 | Tech Writer + гейты честности | PENDING |
 | M9 | Параллельные worktree + матрица блокировок | PENDING |

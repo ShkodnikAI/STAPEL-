@@ -2,9 +2,16 @@
   "name": "@stapel/local-companion",
   "version": "0.0.0",
   "private": true,
-  "description": "Windows-компаньон: папка, Ollama, shell по allowlist",
+  "description": "Локальный компаньон ПК: shell + Ollama, allowlist путей, подтверждение критичных действий, журнал (ТЗ §3).",
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "test": "tsx --test src/companion.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {},
-  "devDependencies": {}
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
 }

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Волна W05_REBASE (2026-12-06)
+
+- Наряд №W05-001 (волна W05_REBASE, P0): intake runtime Metalogos v0.40.2 (SHA256 pin) + MlogClient + аудит + задания MX-001…005 владельцу — проверено: 4/4 тестов против реального бинаря, tsc. Пересборка на Metalogos по команде владельца.
+
 ## Волна W04_M4 (2026-12-06)
 
 - Наряд №W04-003 (волна W04_M4, P0): hot-swap провайдера (pause/swap/resume, снимок state.json, сквозной ledger) — проверено: 4/4 тестов, orchestrator 57/57; волна M4 закрыта (3/3).

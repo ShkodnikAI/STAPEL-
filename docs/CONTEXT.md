@@ -22,6 +22,9 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W05_REBASE (2026-12-06)
+- Наряд [W05-001](../.tickets/W05-001-mlog-runtime.md) — DONE: intake mlog v0.40.2 + MlogClient + аудит + MX-задания, 4/4 тестов.
+
 ## Волна W04 (2026-12-06)
 - Наряд [W04-001](../.tickets/W04-001-memory-markdown.md) — DONE: память Markdown + METALOGOS_EXTENSIONS, 4/4 тестов.
 - Наряд [W04-002](../.tickets/W04-002-compaction.md) — DONE: сжатие контекста, 5/5 тестов.

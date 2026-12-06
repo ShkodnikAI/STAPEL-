@@ -41,7 +41,8 @@
     Реализовано: vite build, server-render smoke, HTTP-проверки dev-сервера (200,
     включая preview-host). Проверено: отчёт наряда W02-002. Визуальный контроль —
     у владельца в живом превью.
-16. Metalogos НЕ подключён: доступа (репо/API/ключи) в песочнице нет, аудит
-    NEEDS_INFO. Реализовано: standalone-микроядро со швами (Provider,
-    MarkdownMemory, gate-runner) и docs/METALOGOS_EXTENSIONS.md (MX-наряды).
-    Проверено: отчёт W04-001. Старт аудита — после доступа от владельца.
+16. Metalogos подключён частично: runtime v0.40.2 intake с SHA256-сверкой
+    (W05-001), аудит docs/METALOGOS_AUDIT.md; пересборка W05 идёт. Недостающее —
+    задания MX-001…005 владельцу (docs/METALOGOS_EXTENSIONS.md); до доработки
+    остаются временные адаптеры (router/memory). Полное поведение SmartRouter и
+    memory-фаз 4–6 прогонами не проверялось (нет Rust-тулчейна).

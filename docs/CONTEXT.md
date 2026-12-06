@@ -31,10 +31,12 @@
   (limitations.md #11; владелец принял статический критерий, W01-001 → DONE).
 - Наряд W01-006 — DONE: логотип в шапке README (распоряжение владельца).
 - Наряд [W01-004](../.tickets/W01-004-schema-validation.md) — DONE: валидатор схем, 7/7 тестов; devDeps typescript/tsx (amendment).
+- Наряд [W01-005](../.tickets/W01-005-first-gate.md) — DONE: gate-runner + гейт 01 с аргументами; 7/7 тестов; devDep yaml (amendment).
 
 ## Следующий шаг
-Прогон compose на машине с Docker (или решение владельца о достаточности статической
-проверки) → DONE W01-001 → наряд [W01-002](../.tickets/W01-002-auth-skeleton.md).
+Наряды [W01-002](../.tickets/W01-002-auth-skeleton.md) (auth, ручной аппрув) и
+[W01-003](../.tickets/W01-003-artifacts-storage.md) (артефакты) — следующие по DAG.
+Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
 
 ---

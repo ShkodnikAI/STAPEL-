@@ -2,6 +2,8 @@
 
 ## Волна W01_M1 (2026-12-06)
 
+- Наряд №W01-005 (волна W01_M1, P0): gate-runner (манифест, exit codes, stderr, таймауты, контракт попыток) + гейт 01 с аргументами target_files — проверено: tsx --test 7/7, CLI verdict PASS; amendment раскрыт в теле наряда.
+
 - Наряд №W01-004 (волна W01_M1, P0): валидатор JSON-схем orchestrator/src/schemas/validator.ts + 7 тестов — проверено: tsx --test 7/7, lock без ML; amendment target_files раскрыт в теле наряда.
 
 - Наряд №W01-006 (волна W01_M1, P2): логотип в шапке README — проверено: наличие файла, гейт 05; основание — распоряжение владельца.

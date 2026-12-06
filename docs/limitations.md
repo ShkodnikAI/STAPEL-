@@ -28,3 +28,9 @@
 Навигация: [Устав](PROJECT_CHARTER.md) · [Дизайн](DESIGN_SPECS.md) · [План](ROADMAP.md) ·
 [Состояние](CONTEXT.md) · [Ограничения](limitations.md) · [Приёмка](ADDENDUM_01_INTAKE.md) ·
 [ТЗ](../PROJECT_BRIEF.md)
+12. UserStore/SessionStore — in-memory: перезапуск процесса теряет пользователей и
+    сессии; HTTP-роуты auth не реализованы (доменные модули + cookie-контракт).
+    Проверено: тексты модулей orchestrator/src/auth/, тесты 8/8. Персистентность и
+    роуты — отдельными нарядами M1+.
+13. AuthGate.tsx — контракты и логика без JSX-рендера: react появится нарядом M2.
+    Проверено: 6 проверок логики через tsx.

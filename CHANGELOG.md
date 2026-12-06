@@ -2,6 +2,8 @@
 
 ## Волна W01_M1 (2026-12-06)
 
+- Наряд №W01-002 (волна W01_M1, P0): скелет аутентификации (scrypt, сессии HttpOnly+SameSite, серверный logout) — проверено: 8/8 тестов + 6 проверок AuthGate; статус REVIEW, ждёт ручного аппрува владельца (human_approval: true).
+
 - Наряд №W01-005 (волна W01_M1, P0): gate-runner (манифест, exit codes, stderr, таймауты, контракт попыток) + гейт 01 с аргументами target_files — проверено: tsx --test 7/7, CLI verdict PASS; amendment раскрыт в теле наряда.
 
 - Наряд №W01-004 (волна W01_M1, P0): валидатор JSON-схем orchestrator/src/schemas/validator.ts + 7 тестов — проверено: tsx --test 7/7, lock без ML; amendment target_files раскрыт в теле наряда.

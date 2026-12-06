@@ -32,6 +32,7 @@
 - Наряд W01-006 — DONE: логотип в шапке README (распоряжение владельца).
 - Наряд [W01-004](../.tickets/W01-004-schema-validation.md) — DONE: валидатор схем, 7/7 тестов; devDeps typescript/tsx (amendment).
 - Наряд [W01-005](../.tickets/W01-005-first-gate.md) — DONE: gate-runner + гейт 01 с аргументами; 7/7 тестов; devDep yaml (amendment).
+- Наряд [W01-002](../.tickets/W01-002-auth-skeleton.md) — REVIEW: auth-скелет, 8/8 тестов; ждёт аппрува владельца.
 
 ## Следующий шаг
 Наряды [W01-002](../.tickets/W01-002-auth-skeleton.md) (auth, ручной аппрув) и

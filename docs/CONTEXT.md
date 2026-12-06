@@ -24,6 +24,7 @@
 
 ## Волна W04 (2026-12-06)
 - Наряд [W04-001](../.tickets/W04-001-memory-markdown.md) — DONE: память Markdown + METALOGOS_EXTENSIONS, 4/4 тестов.
+- Наряд [W04-002](../.tickets/W04-002-compaction.md) — DONE: сжатие контекста, 5/5 тестов.
 
 ## Волна W03 (2026-12-06)
 - Наряд [W03-001](../.tickets/W03-001-router-core.md) — DONE: router manual+priority+circuit breaker, 7/7 тестов.

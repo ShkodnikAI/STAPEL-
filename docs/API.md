@@ -202,3 +202,12 @@
 - `IntegrateResult` — orchestrator/src/waves/worktree.ts
 - `integrateWave` — orchestrator/src/waves/worktree.ts
 - `worktreeExists` — orchestrator/src/waves/worktree.ts
+
+## orchestrator/src/waves/parallel (W11-003)
+
+- `ParallelTicket` — orchestrator/src/waves/parallel.ts
+- `ExecResult` — orchestrator/src/waves/parallel.ts
+- `ParallelDeps` — orchestrator/src/waves/parallel.ts
+- `ParallelOpts` — orchestrator/src/waves/parallel.ts
+- `ParallelResult` — orchestrator/src/waves/parallel.ts
+- `runWaveParallel` — orchestrator/src/waves/parallel.ts

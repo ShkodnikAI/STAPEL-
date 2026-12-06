@@ -3,7 +3,7 @@
   "id": "W01-002",
   "wave_id": "W01_M1",
   "priority": "P0",
-  "status": "REVIEW",
+  "status": "DONE",
   "requires": ["W01-001"],
   "tags": ["auth", "security"],
   "target_files": [
@@ -24,7 +24,7 @@
   "human_approval": true,
   "model_role": "coder",
   "agent_report": {
-    "summary": "users.ts: scrypt N=16384/r=8/p=1/keylen=64, timingSafeEqual, выравнивание тайминга для несуществующих email, DUPLICATE_REGISTRATION без plaintext. session.ts: HttpOnly+SameSite=Lax(+Secure), серверная инвалидация при logout, expiry, invalidateAllForUser. AuthGate.tsx: контракты и чистая логика без JSX (рендер — M2). 8 тестов node:test + 6 проверок логики AuthGate — зелёные. Amendment (scrypt вместо argon2/bcrypt, тесты в target) раскрыт до старта. Ограничения: in-memory хранилища, HTTP-роуты auth не реализованы — limitations.md.",
+    "summary": "Аппрув владельца получен в чате 2026-12-06 («аппрув W01-002»): REVIEW -> DONE. users.ts: scrypt N=16384/r=8/p=1/keylen=64, timingSafeEqual, выравнивание тайминга для несуществующих email, DUPLICATE_REGISTRATION без plaintext. session.ts: HttpOnly+SameSite=Lax(+Secure), серверная инвалидация при logout, expiry, invalidateAllForUser. AuthGate.tsx: контракты и чистая логика без JSX (рендер — M2). 8 тестов node:test + 6 проверок логики AuthGate — зелёные. Amendment (scrypt вместо argon2/bcrypt, тесты в target) раскрыт до старта. Ограничения: in-memory хранилища, HTTP-роуты auth не реализованы — limitations.md.",
     "commands_run": [
       "npx tsx --test src/auth/auth.test.ts — 8/8 pass",
       "npx tsx -e: проверки validateCredentials/gateDecision — 6/6 ok",

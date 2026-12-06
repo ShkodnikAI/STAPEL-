@@ -32,13 +32,13 @@
 - Наряд W01-006 — DONE: логотип в шапке README (распоряжение владельца).
 - Наряд [W01-004](../.tickets/W01-004-schema-validation.md) — DONE: валидатор схем, 7/7 тестов; devDeps typescript/tsx (amendment).
 - Наряд [W01-005](../.tickets/W01-005-first-gate.md) — DONE: gate-runner + гейт 01 с аргументами; 7/7 тестов; devDep yaml (amendment).
-- Наряд [W01-002](../.tickets/W01-002-auth-skeleton.md) — REVIEW: auth-скелет, 8/8 тестов; ждёт аппрува владельца.
+- Наряд [W01-002](../.tickets/W01-002-auth-skeleton.md) — DONE: auth-скелет, 8/8 тестов; аппрув владельца в чате 2026-12-06.
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Аппрув владельца W01-002 → DONE → волна W01 закрыта полностью.
-Следующая волна: M2 (холст + инспектор блоков). Runtime healthcheck compose
-повторить при первом реальном прогоне (limitations #11).
+Волна W01 закрыта (6/6 DONE). Следующая волна: M2 (холст + инспектор блоков);
+старт по команде владельца, зависимости react/react-flow — открытым amendment.
+Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
 
 ---

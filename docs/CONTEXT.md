@@ -24,6 +24,7 @@
 
 ## Волна W08_M7 (2026-12-06)
 - Наряд [W08-001](../.tickets/W08-001-autopsy-worker.md) — DONE: Патологоанатом, вердикт по коду, 7/7 тестов.
+- Наряд [W08-002](../.tickets/W08-002-clean-room-patterns.md) — DONE: Техничка clean-room, human approval, 6/6 тестов.
 
 ## Волна W07_M6 (2026-12-06)
 - Наряд [W07-001](../.tickets/W07-001-mlog-sandbox.md) — DONE: песочница mlog (capability/fs/secret гейты), 5/5 тестов.
@@ -68,7 +69,7 @@
 
 ## Следующий шаг
 Волны W01 (6/6), W02 (2/2), W03 (3/3), W04 (3/3), W05_REBASE (3/3), W06_M5 (3/3) закрыты.
-Следующая волна: M7 (Патологоанатом: URL репо → вердикт + Техничка) — старт по команде владельца.
+Следующая волна: M8 (Tech Writer + гейты честности) — старт по команде владельца.
 Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).
 Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.

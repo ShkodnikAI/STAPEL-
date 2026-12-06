@@ -24,6 +24,7 @@
 
 ## Волна W06_M5 (2026-12-06)
 - Наряд [W06-001](../.tickets/W06-001-wave-planner.md) — DONE: планировщик волн DAG + анти-героизм precheck, 8/8 тестов.
+- Наряд [W06-002](../.tickets/W06-002-wave-runner.md) — DONE: runner волн, анти-героизм (pre+post budget), CONTEXT после шага, 6/6 тестов.
 
 ## Волна W05_REBASE (2026-12-06)
 - Наряд [W05-001](../.tickets/W05-001-mlog-runtime.md) — DONE: intake mlog v0.40.2 + MlogClient + аудит + MX-задания, 4/4 тестов.

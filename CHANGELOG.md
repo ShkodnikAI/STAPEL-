@@ -2,6 +2,8 @@
 
 ## Волна W06_M5 (2026-12-06)
 
+- Наряд №W06-002 (волна W06_M5, P0): runner волн (потолок попыток, per-ticket precheck + post-step budget check, пауза+эскалация, CONTEXT после шага, ledger totals) — проверено: 6/6 тестов, tsc.
+
 - Наряд №W06-001 (волна W06_M5, P0): планировщик волн (DAG, WAVE_CYCLE, blocked-причины, budget precheck) — проверено: 8/8 тестов, tsc; не зависит от MX-доработок.
 
 ## Волна W05_REBASE (2026-12-06)

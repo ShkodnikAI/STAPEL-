@@ -158,3 +158,24 @@
 - `applyFiles` — workers/docs-worker/src/postprocess.ts
 - `FileSpec` — workers/docs-worker/src/scaffold.ts
 - `scaffoldDocs` — workers/docs-worker/src/scaffold.ts
+
+## orchestrator/src/skills (W10-001)
+
+- `FindHit` — orchestrator/src/skills/find.ts
+- `findSkills` — orchestrator/src/skills/find.ts
+- `SkillSource` — orchestrator/src/skills/install.ts
+- `InstallOpts` — orchestrator/src/skills/install.ts
+- `sha256` — orchestrator/src/skills/install.ts
+- `installSkill` — orchestrator/src/skills/install.ts
+- `updateSkill` — orchestrator/src/skills/install.ts
+- `skillFileSha` — orchestrator/src/skills/install.ts
+- `SkillOrigin` — orchestrator/src/skills/registry.ts
+- `SkillMeta` — orchestrator/src/skills/registry.ts
+- `SkillsIndex` — orchestrator/src/skills/registry.ts
+- `parseSkillMd` — orchestrator/src/skills/registry.ts
+- `renderSkillMd` — orchestrator/src/skills/registry.ts
+- `loadIndex` — orchestrator/src/skills/registry.ts
+- `saveIndex` — orchestrator/src/skills/registry.ts
+- `listSkills` — orchestrator/src/skills/registry.ts
+- `readSkillBody` — orchestrator/src/skills/registry.ts
+- `approveSkill` — orchestrator/src/skills/registry.ts

@@ -22,6 +22,9 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W02 (2026-12-06)
+- Наряд [W02-001](../.tickets/W02-001-canvas-inspector.md) — DONE: холст + инспектор, 10/10 тестов, tsc чистый.
+
 ## Волна W01 (2026-12-06)
 - Наряд [W01-001](../.tickets/W01-001-init-repo.md) — REVIEW: compose (healthcheck
   start_period, restart, loopback), npm-скрипты check/compose:*, README quickstart.

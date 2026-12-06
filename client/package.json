@@ -10,6 +10,16 @@
   "scripts": {
     "check": "cd .. && bash .gates/01_syntax_check.sh && bash .gates/05_docs_links.sh"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "reactflow": "^11.11.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
 }

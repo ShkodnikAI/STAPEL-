@@ -192,3 +192,13 @@
 - `targetsIntersect` — orchestrator/src/waves/locks.ts
 - `validateTargets` — orchestrator/src/waves/locks.ts
 - `LockMatrix` — orchestrator/src/waves/locks.ts
+
+## orchestrator/src/waves/worktree (W11-002)
+
+- `Worktree` — orchestrator/src/waves/worktree.ts
+- `createWorktree` — orchestrator/src/waves/worktree.ts
+- `commitWorktree` — orchestrator/src/waves/worktree.ts
+- `worktreeDiff` — orchestrator/src/waves/worktree.ts
+- `IntegrateResult` — orchestrator/src/waves/worktree.ts
+- `integrateWave` — orchestrator/src/waves/worktree.ts
+- `worktreeExists` — orchestrator/src/waves/worktree.ts

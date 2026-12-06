@@ -184,3 +184,11 @@
 
 - `useSkills` — orchestrator/src/skills/use.ts
 - `skillContextForAgent` — orchestrator/src/skills/use.ts
+
+## orchestrator/src/waves/locks (W11-001)
+
+- `LockConflict` — orchestrator/src/waves/locks.ts
+- `pathsIntersect` — orchestrator/src/waves/locks.ts
+- `targetsIntersect` — orchestrator/src/waves/locks.ts
+- `validateTargets` — orchestrator/src/waves/locks.ts
+- `LockMatrix` — orchestrator/src/waves/locks.ts

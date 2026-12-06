@@ -30,6 +30,7 @@
 - НЕ проверено: runtime healthcheck PostgreSQL — в песочнице агента нет Docker
   (limitations.md #11; владелец принял статический критерий, W01-001 → DONE).
 - Наряд W01-006 — DONE: логотип в шапке README (распоряжение владельца).
+- Наряд [W01-004](../.tickets/W01-004-schema-validation.md) — DONE: валидатор схем, 7/7 тестов; devDeps typescript/tsx (amendment).
 
 ## Следующий шаг
 Прогон compose на машине с Docker (или решение владельца о достаточности статической

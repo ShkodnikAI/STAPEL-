@@ -4,7 +4,12 @@
   "private": true,
   "description": "L1: тонкий PWA-клиент, холст графа машины",
   "type": "module",
-  "scripts": {},
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "cd .. && bash .gates/01_syntax_check.sh && bash .gates/05_docs_links.sh"
+  },
   "dependencies": {},
   "devDependencies": {}
 }

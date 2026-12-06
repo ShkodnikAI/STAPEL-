@@ -22,8 +22,17 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W01 (2026-12-06)
+- Наряд [W01-001](../.tickets/W01-001-init-repo.md) — REVIEW: compose (healthcheck
+  start_period, restart, loopback), npm-скрипты check/compose:*, README quickstart.
+- Проверено: гейты 01/05 OK; npm-скрипты OK; статическая проверка compose OK;
+  lock-файлы client/orchestrator пусты (ML-пакетов нет), воспроизведено на чистом клоне.
+- НЕ проверено: runtime healthcheck PostgreSQL — в песочнице агента нет Docker
+  (NEEDS_INFO в отчёте наряда).
+
 ## Следующий шаг
-Наряд [W01-001](../.tickets/W01-001-init-repo.md) после команды владельца.
+Прогон compose на машине с Docker (или решение владельца о достаточности статической
+проверки) → DONE W01-001 → наряд [W01-002](../.tickets/W01-002-auth-skeleton.md).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
 
 ---

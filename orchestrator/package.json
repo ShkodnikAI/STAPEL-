@@ -4,7 +4,15 @@
   "private": true,
   "description": "L2: лёгкий оркестратор, без ML-зависимостей",
   "type": "module",
-  "scripts": {},
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "cd .. && bash .gates/01_syntax_check.sh && bash .gates/05_docs_links.sh",
+    "compose:config": "cd .. && docker compose config -q",
+    "compose:up": "cd .. && docker compose up -d --wait",
+    "compose:down": "cd .. && docker compose down"
+  },
   "dependencies": {},
   "devDependencies": {}
 }

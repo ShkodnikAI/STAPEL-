@@ -5,9 +5,9 @@
 монетизируемого продукта. Модель — сменный ресурс; память, контекст, артефакты
 и история принадлежат пользователю.
 
-**Статус: скелет (волна W00).** Реализации нет. Работают только гейты
-`01_syntax_check` и `05_docs_links`; остальные — заглушки SKIP (см.
-[docs/limitations.md](docs/limitations.md)).
+**Статус: скелет + инфраструктура (волна W01, наряд W01-001 в REVIEW).**
+Реализации продукта нет. Работают гейты `01_syntax_check` и `05_docs_links`;
+остальные — заглушки SKIP (см. [docs/limitations.md](docs/limitations.md)).
 
 - Устав: [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md)
 - ТЗ: [PROJECT_BRIEF.md](PROJECT_BRIEF.md)
@@ -26,7 +26,39 @@
 
 ## Запуск
 
-Реализации пока нет. Инфраструктурный скелет: `docker-compose.yml` (PostgreSQL).
-Секреты — только через окружение (`.env`, не коммитится).
+Требования: Node.js >= 20, npm; для инфраструктуры — Docker с compose v2.
+Секреты в репозиторий не коммитятся: пароль PostgreSQL задаётся окружением.
+
+```bash
+# 1. Чистое окружение
+git clone https://github.com/ShkodnikAI/STAPEL-.git && cd STAPEL-
+
+# 2. Секрет только в окружении текущей сессии (или в .env, который не коммитится)
+export POSTGRES_PASSWORD="$(openssl rand -hex 16)"
+
+# 3. Инфраструктура: подъём с ожиданием healthcheck (нужен Docker)
+npm --prefix orchestrator run compose:up     # = docker compose up -d --wait
+npm --prefix orchestrator run compose:config # статическая проверка конфига
+
+# 4. Проверки без Docker: гейты синтаксиса и ссылок
+npm --prefix orchestrator run check
+npm --prefix client run check
+
+# 5. Установка зависимостей (сейчас их ноль; lock-файл фиксирует отсутствие ML-пакетов)
+npm --prefix orchestrator install --package-lock-only
+npm --prefix client install --package-lock-only
+
+# 6. Остановка инфраструктуры
+npm --prefix orchestrator run compose:down
+```
+
+### Чем проверено (песочница агента, 2026-12-06)
+
+- Гейты 01 и 05: OK (JSON парсится, ссылки резолвятся).
+- `npm install --package-lock-only` для client/orchestrator: lock-файлы пусты,
+  ML-пакетов нет; воспроизведено на чистом клоне.
+- Конфиг compose: статическая проверка (healthcheck, обязательный env-секрет,
+  loopback-порт) — OK. **Runtime healthcheck НЕ проверен: в песочнице агента нет
+  Docker.** Требуется прогон на машине с Docker (см. отчёт наряда W01-001).
 
 Лицензия: Apache-2.0 (см. LICENSE).

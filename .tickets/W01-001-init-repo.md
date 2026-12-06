@@ -49,7 +49,22 @@
   },
   "human_approval": false,
   "model_role": "coder",
-  "agent_report": null
+  "agent_report": {
+    "summary": "Изменены только target_files: docker-compose.yml (healthcheck start_period, restart, container_name, loopback), orchestrator/package.json и client/package.json (engines node>=20, скрипты check/compose:*), README.md (quickstart + блок проверок). Проверено: гейты 01/05, npm-скрипты, статическая проверка compose, пустые lock-файлы без ML на чистом клоне, скан секретов. НЕ проверено: runtime healthcheck PostgreSQL (в песочнице нет Docker). Протокольно обновлены .tickets/W01-001 (жизненный цикл), docs/CONTEXT.md и CHANGELOG.md — вне target_files, раскрыто в отчёте, не молчаливое расширение.",
+    "commands_run": [
+      "bash .gates/01_syntax_check.sh",
+      "bash .gates/05_docs_links.sh",
+      "npm --prefix orchestrator run check",
+      "npm --prefix client run check",
+      "node: yaml-parse docker-compose.yml + assertions (healthcheck, env-секрет, loopback, volume)",
+      "npm install --package-lock-only && npm install во временных копиях lock-o/lock-c",
+      "git grep -I -E 'github_pat|PASSWORD=[A-Za-z0-9]{8,}' — чисто",
+      "git clone file://<repo> .scratch-w01/clean + quickstart шаги 4-5 на чистом клоне"
+    ],
+    "needs_info_questions": [
+      "В песочнице агента нет Docker: прогоните npm --prefix orchestrator run compose:up на машине с Docker и подтвердите healthcheck, либо примите статическую проверку конфига как достаточную для перевода W01-001 в DONE."
+    ]
+  }
 }
 ---
 

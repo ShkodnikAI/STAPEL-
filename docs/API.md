@@ -1,0 +1,160 @@
+# API — публичный интерфейс Стапеля
+
+Инвентарь сгенерирован по коду (W09-003). Гейт `10_docs_freshness` требует упоминания
+каждого export здесь; новый export без записи в API.md = BLOCKING в профиле «Продакшн».
+
+## orchestrator
+
+- `ArtifactFile` — orchestrator/src/artifacts/store.ts
+- `ArtifactPathEscapeError` — orchestrator/src/artifacts/store.ts
+- `ArtifactStore` — orchestrator/src/artifacts/store.ts
+- `SESSION_COOKIE` — orchestrator/src/auth/session.ts
+- `Session` — orchestrator/src/auth/session.ts
+- `SessionStore` — orchestrator/src/auth/session.ts
+- `serializeSessionCookie` — orchestrator/src/auth/session.ts
+- `clearSessionCookie` — orchestrator/src/auth/session.ts
+- `parseSessionCookie` — orchestrator/src/auth/session.ts
+- `DuplicateRegistrationError` — orchestrator/src/auth/users.ts
+- `UserRecord` — orchestrator/src/auth/users.ts
+- `hashPassword` — orchestrator/src/auth/users.ts
+- `verifyPassword` — orchestrator/src/auth/users.ts
+- `UserStore` — orchestrator/src/auth/users.ts
+- `PriceEntry` — orchestrator/src/budget/ledger.ts
+- `PriceTable` — orchestrator/src/budget/ledger.ts
+- `UsageRecord` — orchestrator/src/budget/ledger.ts
+- `costFor` — orchestrator/src/budget/ledger.ts
+- `Totals` — orchestrator/src/budget/ledger.ts
+- `BudgetLedger` — orchestrator/src/budget/ledger.ts
+- `Budget` — orchestrator/src/budget/ledger.ts
+- `BudgetGuard` — orchestrator/src/budget/ledger.ts
+- `GateSpec` — orchestrator/src/gate-runner/runner.ts
+- `GateResult` — orchestrator/src/gate-runner/runner.ts
+- `loadManifest` — orchestrator/src/gate-runner/runner.ts
+- `runGate` — orchestrator/src/gate-runner/runner.ts
+- `runGates` — orchestrator/src/gate-runner/runner.ts
+- `verdict` — orchestrator/src/gate-runner/runner.ts
+- `attemptsExhausted` — orchestrator/src/gate-runner/runner.ts
+- `estimateTokens` — orchestrator/src/memory/compaction.ts
+- `CompactOpts` — orchestrator/src/memory/compaction.ts
+- `CompactResult` — orchestrator/src/memory/compaction.ts
+- `compactContext` — orchestrator/src/memory/compaction.ts
+- `SessionCursor` — orchestrator/src/memory/hot-swap.ts
+- `FactorySession` — orchestrator/src/memory/hot-swap.ts
+- `MarkdownMemory` — orchestrator/src/memory/markdown.ts
+- `ProviderSpec` — orchestrator/src/mlog/agent.ts
+- `AgentSpec` — orchestrator/src/mlog/agent.ts
+- `buildAgentSource` — orchestrator/src/mlog/agent.ts
+- `buildPrepareSource` — orchestrator/src/mlog/agent.ts
+- `AgentRunner` — orchestrator/src/mlog/agent.ts
+- `MlogResult` — orchestrator/src/mlog/client.ts
+- `MlogClientOpts` — orchestrator/src/mlog/client.ts
+- `MlogClient` — orchestrator/src/mlog/client.ts
+- `BreakerOpts` — orchestrator/src/router/circuit.ts
+- `CircuitBreaker` — orchestrator/src/router/circuit.ts
+- `CircuitRegistry` — orchestrator/src/router/circuit.ts
+- `HttpProviderOpts` — orchestrator/src/router/http-provider.ts
+- `HttpProvider` — orchestrator/src/router/http-provider.ts
+- `echoResponse` — orchestrator/src/router/providers.ts
+- `EchoProvider` — orchestrator/src/router/providers.ts
+- `ScriptedProvider` — orchestrator/src/router/providers.ts
+- `RouterConfig` — orchestrator/src/router/router.ts
+- `RouterResult` — orchestrator/src/router/router.ts
+- `ModelRouter` — orchestrator/src/router/router.ts
+- `ModelRole` — orchestrator/src/router/types.ts
+- `ModelRef` — orchestrator/src/router/types.ts
+- `ChatRequest` — orchestrator/src/router/types.ts
+- `ChatResponse` — orchestrator/src/router/types.ts
+- `ProviderError` — orchestrator/src/router/types.ts
+- `Provider` — orchestrator/src/router/types.ts
+- `RouterEvent` — orchestrator/src/router/types.ts
+- `Attempt` — orchestrator/src/router/types.ts
+- `RouterExhaustedError` — orchestrator/src/router/types.ts
+- `ManualMappingMissingError` — orchestrator/src/router/types.ts
+- `SandboxSpec` — orchestrator/src/sandbox/mlog-sandbox.ts
+- `withCapabilityProfile` — orchestrator/src/sandbox/mlog-sandbox.ts
+- `MlogSandbox` — orchestrator/src/sandbox/mlog-sandbox.ts
+- `PreviewHandle` — orchestrator/src/sandbox/preview.ts
+- `startPreview` — orchestrator/src/sandbox/preview.ts
+- `ValidationIssue` — orchestrator/src/schemas/validator.ts
+- `SchemaValidationError` — orchestrator/src/schemas/validator.ts
+- `Schema` — orchestrator/src/schemas/validator.ts
+- `validate` — orchestrator/src/schemas/validator.ts
+- `assertValid` — orchestrator/src/schemas/validator.ts
+- `WaveTicket` — orchestrator/src/waves/planner.ts
+- `WAVE_TICKET_SCHEMA` — orchestrator/src/waves/planner.ts
+- `parseTicketFile` — orchestrator/src/waves/planner.ts
+- `PlanResult` — orchestrator/src/waves/planner.ts
+- `planWave` — orchestrator/src/waves/planner.ts
+- `budgetPrecheck` — orchestrator/src/waves/planner.ts
+- `renderWaveReport` — orchestrator/src/waves/report.ts
+- `StepOutcome` — orchestrator/src/waves/runner.ts
+- `StepSpec` — orchestrator/src/waves/runner.ts
+- `RunnerEvent` — orchestrator/src/waves/runner.ts
+- `WaveEntry` — orchestrator/src/waves/runner.ts
+- `WaveReport` — orchestrator/src/waves/runner.ts
+- `WaveRunner` — orchestrator/src/waves/runner.ts
+
+## client
+
+- `MachineNode` — client/src/canvas/graph-utils.ts
+- `MachineEdge` — client/src/canvas/graph-utils.ts
+- `MachineGraph` — client/src/canvas/graph-utils.ts
+- `loadGraph` — client/src/canvas/graph-utils.ts
+- `exportGraph` — client/src/canvas/graph-utils.ts
+- `updateNodeConfig` — client/src/canvas/graph-utils.ts
+- `nodeById` — client/src/canvas/graph-utils.ts
+- `toFlowNodes` — client/src/canvas/graph-utils.ts
+- `toFlowEdges` — client/src/canvas/graph-utils.ts
+- `toMlog` — client/src/canvas/mlog-export.ts
+- `configDraftText` — client/src/components/inspector.ts
+- `applyConfigDraft` — client/src/components/inspector.ts
+- `ValidationIssue` — client/src/schemas/validator.ts
+- `SchemaValidationError` — client/src/schemas/validator.ts
+- `Schema` — client/src/schemas/validator.ts
+- `validate` — client/src/schemas/validator.ts
+- `assertValid` — client/src/schemas/validator.ts
+
+## local-companion
+
+- `CompanionOpts` — local-companion/src/companion.ts
+- `Companion` — local-companion/src/companion.ts
+- `CommandRequest` — local-companion/src/protocol.ts
+- `JournalEntry` — local-companion/src/protocol.ts
+- `CommandResult` — local-companion/src/protocol.ts
+
+## workers/autopsy-worker
+
+- `AutopsyInput` — workers/autopsy-worker/src/autopsy.ts
+- `AutopsyReport` — workers/autopsy-worker/src/autopsy.ts
+- `runAsIs` — workers/autopsy-worker/src/autopsy.ts
+- `autopsy` — workers/autopsy-worker/src/autopsy.ts
+- `renderAutopsyReport` — workers/autopsy-worker/src/autopsy.ts
+- `Inventory` — workers/autopsy-worker/src/inventory.ts
+- `inventory` — workers/autopsy-worker/src/inventory.ts
+- `PatternOrigin` — workers/autopsy-worker/src/patterns.ts
+- `PatternProposal` — workers/autopsy-worker/src/patterns.ts
+- `IndexEntry` — workers/autopsy-worker/src/patterns.ts
+- `PatternsIndex` — workers/autopsy-worker/src/patterns.ts
+- `CLEAN_ROOM_LEGAL` — workers/autopsy-worker/src/patterns.ts
+- `cleanRoomCheck` — workers/autopsy-worker/src/patterns.ts
+- `proposePattern` — workers/autopsy-worker/src/patterns.ts
+- `approvePattern` — workers/autopsy-worker/src/patterns.ts
+- `AsIsRun` — workers/autopsy-worker/src/score.ts
+- `AsIs` — workers/autopsy-worker/src/score.ts
+- `Scores` — workers/autopsy-worker/src/score.ts
+- `score` — workers/autopsy-worker/src/score.ts
+- `Verdict` — workers/autopsy-worker/src/score.ts
+- `verdict` — workers/autopsy-worker/src/score.ts
+- `average` — workers/autopsy-worker/src/score.ts
+
+## workers/docs-worker
+
+- `TwTicket` — workers/docs-worker/src/postprocess.ts
+- `TwInput` — workers/docs-worker/src/postprocess.ts
+- `TwFile` — workers/docs-worker/src/postprocess.ts
+- `TwOutput` — workers/docs-worker/src/postprocess.ts
+- `hypeScan` — workers/docs-worker/src/postprocess.ts
+- `buildTechWriterOutput` — workers/docs-worker/src/postprocess.ts
+- `applyFiles` — workers/docs-worker/src/postprocess.ts
+- `FileSpec` — workers/docs-worker/src/scaffold.ts
+- `scaffoldDocs` — workers/docs-worker/src/scaffold.ts

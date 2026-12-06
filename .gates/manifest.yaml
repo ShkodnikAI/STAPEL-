@@ -41,3 +41,13 @@ gates:
     timeout_sec: 30
     severity: BLOCKING
     description: "Лексический скан: оценочные слова без метрики (реализован, M8)"
+  - id: "09_docs_examples"
+    script: "09_docs_examples.py"
+    timeout_sec: 120
+    severity: "BLOCKING"
+    description: "Примеры кода из docs парсятся по языку (реализован, M8); mlog без MLOG_BIN — явный SKIP"
+  - id: "10_docs_freshness"
+    script: "10_docs_freshness.py"
+    timeout_sec: 60
+    severity: "BLOCKING"
+    description: "Каждый публичный export упомянут в docs/API.md (WARNING -> BLOCKING в профиле Продакшн, реализован M8)"

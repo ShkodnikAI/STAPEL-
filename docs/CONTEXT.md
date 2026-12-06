@@ -24,6 +24,7 @@
 
 ## Волна W07_M6 (2026-12-06)
 - Наряд [W07-001](../.tickets/W07-001-mlog-sandbox.md) — DONE: песочница mlog (capability/fs/secret гейты), 5/5 тестов.
+- Наряд [W07-002](../.tickets/W07-002-project-preview.md) — DONE: превью проектов, guard путей, 4/4 тестов.
 
 ## Волна W06_M5 (2026-12-06)
 - Наряд [W06-001](../.tickets/W06-001-wave-planner.md) — DONE: планировщик волн DAG + анти-героизм precheck, 8/8 тестов.

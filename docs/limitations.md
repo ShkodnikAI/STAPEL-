@@ -41,3 +41,7 @@
     Реализовано: vite build, server-render smoke, HTTP-проверки dev-сервера (200,
     включая preview-host). Проверено: отчёт наряда W02-002. Визуальный контроль —
     у владельца в живом превью.
+16. Metalogos НЕ подключён: доступа (репо/API/ключи) в песочнице нет, аудит
+    NEEDS_INFO. Реализовано: standalone-микроядро со швами (Provider,
+    MarkdownMemory, gate-runner) и docs/METALOGOS_EXTENSIONS.md (MX-наряды).
+    Проверено: отчёт W04-001. Старт аудита — после доступа от владельца.

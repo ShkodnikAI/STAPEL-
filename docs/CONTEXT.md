@@ -22,6 +22,9 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W04 (2026-12-06)
+- Наряд [W04-001](../.tickets/W04-001-memory-markdown.md) — DONE: память Markdown + METALOGOS_EXTENSIONS, 4/4 тестов.
+
 ## Волна W03 (2026-12-06)
 - Наряд [W03-001](../.tickets/W03-001-router-core.md) — DONE: router manual+priority+circuit breaker, 7/7 тестов.
 - Наряд [W03-002](../.tickets/W03-002-budget.md) — DONE: ledger + Budget Guard, 6/6 тестов.

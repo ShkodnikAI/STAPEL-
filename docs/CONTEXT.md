@@ -25,6 +25,7 @@
 ## Волна W04 (2026-12-06)
 - Наряд [W04-001](../.tickets/W04-001-memory-markdown.md) — DONE: память Markdown + METALOGOS_EXTENSIONS, 4/4 тестов.
 - Наряд [W04-002](../.tickets/W04-002-compaction.md) — DONE: сжатие контекста, 5/5 тестов.
+- Наряд [W04-003](../.tickets/W04-003-hot-swap.md) — DONE: hot-swap провайдера, 4/4 тестов.
 
 ## Волна W03 (2026-12-06)
 - Наряд [W03-001](../.tickets/W03-001-router-core.md) — DONE: router manual+priority+circuit breaker, 7/7 тестов.
@@ -49,8 +50,9 @@
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Волны W01 (6/6), W02 (2/2), W03 (3/3) закрыты. Следующая волна: M4 (память
-Markdown: CONTEXT.md, сжатие, hot-swap провайдера) — старт по команде владельца.
+Волны W01 (6/6), W02 (2/2), W03 (3/3), W04 (3/3) закрыты. Следующая волна: M5
+(волны и наряды: DAG, анти-героизм, отчёты) — старт по команде владельца.
+Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).
 Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
 

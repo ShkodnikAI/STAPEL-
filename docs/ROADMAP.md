@@ -9,7 +9,7 @@
 | W01 = M1 | Аутентификация + проект + репозиторий артефактов (docs/) | DONE |
 | M2 | Холст (граф машины в JSON) + инспектор блоков | DONE |
 | M3 | Model Router: manual + priority fallback + учёт токенов | DONE |
-| M4 | Память Markdown: CONTEXT.md, сжатие, hot-swap провайдера | PENDING |
+| M4 | Память Markdown: CONTEXT.md, сжатие, hot-swap провайдера | DONE |
 | M5 | Наряды + волны (последовательно) + 1 гейт + мерж | PENDING |
 | M6 | Песочница + превью + локальный компаньон Windows | PENDING |
 | M7 | Патологоанатом (URL репо → вердикт) + Техничка | PENDING |

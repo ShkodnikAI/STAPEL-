@@ -25,6 +25,7 @@
 ## Волна W03 (2026-12-06)
 - Наряд [W03-001](../.tickets/W03-001-router-core.md) — DONE: router manual+priority+circuit breaker, 7/7 тестов.
 - Наряд [W03-002](../.tickets/W03-002-budget.md) — DONE: ledger + Budget Guard, 6/6 тестов.
+- Наряд [W03-003](../.tickets/W03-003-http-provider.md) — DONE: HTTP-провайдер, 5/5 тестов (локальный stub).
 
 ## Волна W02 (2026-12-06)
 - Наряд [W02-001](../.tickets/W02-001-canvas-inspector.md) — DONE: холст + инспектор, 10/10 тестов, tsc чистый.
@@ -44,8 +45,8 @@
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Волны W01 (6/6) и W02 (2/2) закрыты. Следующая волна: M3 (Model Router:
-manual + priority fallback + учёт токенов) — старт по команде владельца.
+Волны W01 (6/6), W02 (2/2), W03 (3/3) закрыты. Следующая волна: M4 (память
+Markdown: CONTEXT.md, сжатие, hot-swap провайдера) — старт по команде владельца.
 Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
 

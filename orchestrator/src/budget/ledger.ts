@@ -5,6 +5,8 @@
 import type { ModelRef, ModelRole } from '../router/types.ts';
 import prices from './prices.json';
 
+const { _note: _pricesNote, ...priceEntries } = prices;
+
 export interface PriceEntry {
   inputPer1M: number;
   outputPer1M: number;
@@ -24,7 +26,7 @@ export interface UsageRecord {
   at: string;
 }
 
-export function costFor(model: ModelRef, inputTokens: number, outputTokens: number, table: PriceTable = prices as PriceTable): number {
+export function costFor(model: ModelRef, inputTokens: number, outputTokens: number, table: PriceTable = priceEntries): number {
   const entry = table[`${model.provider}/${model.model}`] ?? table.default;
   return (inputTokens * entry.inputPer1M + outputTokens * entry.outputPer1M) / 1_000_000;
 }

@@ -8,7 +8,7 @@
 | W00 | Скелет репозитория, документы, наряды M1, гейты-заглушки | DONE |
 | W01 = M1 | Аутентификация + проект + репозиторий артефактов (docs/) | DONE |
 | M2 | Холст (граф машины в JSON) + инспектор блоков | DONE |
-| M3 | Model Router: manual + priority fallback + учёт токенов | PENDING |
+| M3 | Model Router: manual + priority fallback + учёт токенов | DONE |
 | M4 | Память Markdown: CONTEXT.md, сжатие, hot-swap провайдера | PENDING |
 | M5 | Наряды + волны (последовательно) + 1 гейт + мерж | PENDING |
 | M6 | Песочница + превью + локальный компаньон Windows | PENDING |

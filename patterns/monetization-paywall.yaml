@@ -1,0 +1,23 @@
+id: monetization-paywall
+name: PaywallGate
+version: 1.0
+trigger:
+  - "в PROJECT_CHARTER.md монетизация != none"
+  - "наряд помечен тегом [billing]"
+requires_docs: ["docs/PROJECT_CHARTER.md#монетизация", "docs/MONETIZATION.md"]
+provides:
+  - pattern: Authorize(user_id, feature)
+  - pattern: PaymentWebhook(payload, signature)
+  - component: PaywallModal            # UI, по DESIGN_SPECS.md
+  - event: PAYWALL_REQUIRED, trial_started, upgrade_completed
+protected_paths:
+  - "src/billing/**"
+gates:
+  - billing_entitlement_coverage   # каждый платный роут вызывает Authorize
+  - billing_webhook_signature      # нет неподписанных входов
+  - billing_idempotency            # повтор event_id не меняет состояние
+  - billing_no_client_tier_write   # клиент не пишет тариф
+models:
+  role: billing-coder              # отдельная, строго проверенная модель
+  temperature: 0.0
+  human_approval: true             # мерж только после ручного аппрува

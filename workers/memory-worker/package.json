@@ -1,0 +1,10 @@
+{
+  "name": "@stapel/memory-worker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "IMemoryProvider: Markdown/Vector/Graph, сжатие, затухание. Тяжёлые зависимости (embeddings) — только здесь.",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

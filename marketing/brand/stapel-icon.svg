@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <title>Stapel — иконка приложения</title>
+  <rect width="240" height="240" rx="52" fill="#1A1A1A"/>
+  <g fill="#D3A444" transform="translate(53,70) scale(1.6)">
+    <path d="M24 0 H84 L70 14 H24 Z"/>
+    <path d="M24 0 L38 14 L28 24 H14 V10 Z"/>
+    <path d="M14 24 H74 V38 H14 Z"/>
+    <path d="M74 24 L84 34 V48 H70 L60 38 Z"/>
+    <path d="M14 48 H84 V62 H0 Z"/>
+  </g>
+</svg>

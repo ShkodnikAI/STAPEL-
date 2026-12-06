@@ -1,0 +1,38 @@
+# Профиль «Продакшн». Заглушки SKIP помечены в description; см. docs/limitations.md #2.
+gates:
+  - id: "01_syntax_check"
+    script: "01_syntax_check.sh"
+    timeout_sec: 30
+    severity: BLOCKING
+    description: "Проверка синтаксиса: JSON парсится, bash-скрипты чисты (реализован)"
+  - id: "02_lint"
+    script: "02_lint.sh"
+    timeout_sec: 60
+    severity: BLOCKING
+    description: "Линтер проекта (ЗАГЛУШКА SKIP до наряда с зависимостью линтера)"
+  - id: "03_unit_tests"
+    script: "03_unit_tests.sh"
+    timeout_sec: 120
+    severity: BLOCKING
+    description: "Unit-тесты изменённых файлов (ЗАГЛУШКА SKIP до появления тестов)"
+  - id: "04_ai_review"
+    script: "04_ai_review.py"
+    timeout_sec: 180
+    severity: BLOCKING
+    args: ["--role=reviewer", "--check=charters"]
+    description: "AI-ревью на соответствие Уставу и DESIGN_SPECS (ЗАГЛУШКА SKIP до M3)"
+  - id: "05_docs_links"
+    script: "05_docs_links.sh"
+    timeout_sec: 30
+    severity: BLOCKING
+    description: "Внутренние ссылки Markdown резолвятся в реальные файлы (реализован)"
+  - id: "06_docs_claims"
+    script: "06_docs_claims.py"
+    timeout_sec: 60
+    severity: BLOCKING
+    description: "Каждое утверждение в docs имеет evidence (ЗАГЛУШКА SKIP до M8)"
+  - id: "07_formatting"
+    script: "07_formatting.sh"
+    timeout_sec: 60
+    severity: WARNING
+    description: "Стиль кода, авто-форматтер (ЗАГЛУШКА SKIP до наряда с форматтером)"

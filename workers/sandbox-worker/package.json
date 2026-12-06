@@ -1,0 +1,10 @@
+{
+  "name": "@stapel/sandbox-worker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Изолированное исполнение: Metalogos/WebContainers/Docker, превью, карантин принятого кода.",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

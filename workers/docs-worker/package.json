@@ -1,0 +1,10 @@
+{
+  "name": "@stapel/docs-worker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tech Writer: README/docs/CHANGELOG/limitations по диффу волны. Код менять запрещено.",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

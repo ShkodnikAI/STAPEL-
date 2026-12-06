@@ -1,0 +1,10 @@
+{
+  "name": "@stapel/client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "L1: тонкий PWA-клиент, холст графа машины",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

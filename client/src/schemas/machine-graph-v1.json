@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://workshop.ai/schemas/machine-graph-v1.json",
+  "title": "Machine Graph",
+  "description": "Визуальная конфигурация AI-машины для конкретного проекта",
+  "type": "object",
+  "required": ["id", "version", "metadata", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Уникальный ID конфигурации машины",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["rigor_profile", "project_name"],
+      "additionalProperties": false,
+      "properties": {
+        "project_name": { "type": "string" },
+        "rigor_profile": {
+          "type": "string",
+          "enum": ["speedrun", "production", "metalogos"],
+          "description": "Уровень строгости CI-гейтов и проверок"
+        },
+        "default_fallback_model": { "type": "string" }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Блоки на холсте",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "position", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^node-[a-z0-9-]+$" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "model_router", "memory_provider", "sandbox",
+              "design_orchestrator", "pathologist", "tech_writer",
+              "monetization_gate", "gtm_agent", "project_initializer"
+            ]
+          },
+          "position": {
+            "type": "object",
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
+          },
+          "data": {
+            "type": "object",
+            "description": "Конфигурация конкретного блока (зависит от type)",
+            "properties": {
+              "label": { "type": "string" },
+              "config": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "description": "Связи между блоками (поток данных/управления)",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^edge-[a-z0-9-]+$" },
+          "source": { "type": "string", "description": "ID исходного узла" },
+          "target": { "type": "string", "description": "ID целевого узла" },
+          "sourceHandle": { "type": "string" },
+          "targetHandle": { "type": "string" }
+        }
+      }
+    }
+  }
+}

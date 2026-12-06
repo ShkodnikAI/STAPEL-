@@ -1,0 +1,10 @@
+{
+  "name": "@stapel/local-companion",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Windows-компаньон: папка, Ollama, shell по allowlist",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

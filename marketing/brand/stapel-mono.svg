@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 160">
+  <title>Stapel — монохромный локап (один цвет, currentColor)</title>
+  <g fill="currentColor" transform="translate(40,49)">
+    <path d="M24 0 H84 L70 14 H24 Z"/>
+    <path d="M24 0 L38 14 L28 24 H14 V10 Z"/>
+    <path d="M14 24 H74 V38 H14 Z"/>
+    <path d="M74 24 L84 34 V48 H70 L60 38 Z"/>
+    <path d="M14 48 H84 V62 H0 Z"/>
+  </g>
+  <rect x="152" y="50" width="2" height="60" fill="currentColor" opacity="0.55"/>
+  <g fill="currentColor" transform="translate(182,56) scale(0.857)">
+    <path d="M0 0 H40 V10 H10 V23 H40 V56 H0 V46 H30 V33 H0 Z"/>
+    <path d="M54 0 H94 V10 H79 V56 H69 V10 H54 Z"/>
+    <path d="M108 56 L123 0 H133 L148 56 H137 L133 44 H123 L119 56 Z M125 34 H131 L128 20 Z" fill-rule="evenodd"/>
+    <path d="M162 0 H192 L202 10 V26 L192 36 H172 V56 H162 Z M172 10 H190 L192 12 V24 L190 26 H172 Z" fill-rule="evenodd"/>
+    <path d="M216 0 H254 V10 H226 V23 H250 V33 H226 V46 H254 V56 H216 Z"/>
+    <path d="M268 0 H278 V46 H306 V56 H268 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,104 @@
+{
+  "id": "stapel-mvp",
+  "version": "1.0.0",
+  "metadata": {
+    "project_name": "Stapel",
+    "rigor_profile": "production",
+    "default_fallback_model": "ollama/qwen2.5-coder:7b"
+  },
+  "nodes": [
+    {
+      "id": "node-initializer",
+      "type": "project_initializer",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "label": "Инициализатор среды",
+        "config": {
+          "repo": "github",
+          "sandbox": "docker"
+        }
+      }
+    },
+    {
+      "id": "node-router",
+      "type": "model_router",
+      "position": {
+        "x": 240,
+        "y": 0
+      },
+      "data": {
+        "label": "Model Router",
+        "config": {
+          "mode": "priority"
+        }
+      }
+    },
+    {
+      "id": "node-memory",
+      "type": "memory_provider",
+      "position": {
+        "x": 480,
+        "y": 0
+      },
+      "data": {
+        "label": "Память Markdown",
+        "config": {
+          "provider": "markdown"
+        }
+      }
+    },
+    {
+      "id": "node-sandbox",
+      "type": "sandbox",
+      "position": {
+        "x": 720,
+        "y": 0
+      },
+      "data": {
+        "label": "Песочница",
+        "config": {
+          "engine": "docker"
+        }
+      }
+    },
+    {
+      "id": "node-techwriter",
+      "type": "tech_writer",
+      "position": {
+        "x": 960,
+        "y": 0
+      },
+      "data": {
+        "label": "Tech Writer",
+        "config": {
+          "role": "documenter"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-init-router",
+      "source": "node-initializer",
+      "target": "node-router"
+    },
+    {
+      "id": "edge-router-memory",
+      "source": "node-router",
+      "target": "node-memory"
+    },
+    {
+      "id": "edge-memory-sandbox",
+      "source": "node-memory",
+      "target": "node-sandbox"
+    },
+    {
+      "id": "edge-sandbox-writer",
+      "source": "node-sandbox",
+      "target": "node-techwriter"
+    }
+  ]
+}

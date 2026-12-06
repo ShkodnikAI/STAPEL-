@@ -1,0 +1,10 @@
+{
+  "name": "@stapel/design-worker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Дизайн-Оркестратор: нормализация вывода движков в токены и карту компонентов.",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

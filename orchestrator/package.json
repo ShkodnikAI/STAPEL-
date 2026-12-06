@@ -1,0 +1,10 @@
+{
+  "name": "@stapel/orchestrator",
+  "version": "0.0.0",
+  "private": true,
+  "description": "L2: лёгкий оркестратор, без ML-зависимостей",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://workshop.ai/schemas/ticket-v1.json",
+  "title": "Naryad (Ticket)",
+  "description": "Атомарная единица работы для AI-агента",
+  "type": "object",
+  "required": [
+    "id", "wave_id", "priority", "status", "target_files",
+    "forbidden_files", "acceptance_criteria", "budget", "model_role"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Уникальный ID наряда, например W01-003",
+      "pattern": "^[A-Z0-9]+-[0-9]{3,4}$"
+    },
+    "wave_id": {
+      "type": "string",
+      "description": "ID волны, к которой принадлежит наряд"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2"],
+      "description": "P0: блокирующий, P1: высокий, P2: обычный"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "IN_PROGRESS", "REVIEW", "DONE", "FAILED", "NEEDS_INFO"],
+      "description": "Текущий статус жизненного цикла"
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "ID нарядов, которые должны быть в статусе DONE перед стартом этого"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Теги для маршрутизации, например: ['billing', 'ui', 'security']"
+    },
+    "target_files": {
+      "type": "array",
+      "description": "Единственные файлы, которые агент ИМЕЕТ ПРАВО изменять",
+      "items": {
+        "type": "object",
+        "required": ["path", "action"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "action": { "type": "string", "enum": ["CREATE", "MODIFY", "DELETE"] }
+        }
+      }
+    },
+    "forbidden_files": {
+      "type": "array",
+      "description": "Файлы или директории, которые агенту ЗАПРЕЩЕНО трогать",
+      "items": { "type": "string" }
+    },
+    "context_refs": {
+      "type": "array",
+      "description": "Пути к документам или паттернам, которые агент ОБЯЗАН прочитать",
+      "items": { "type": "string" }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "description": "Четкий список условий Definition of Done",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "rollback_strategy": {
+      "type": "string",
+      "description": "Команда или действие для отката в случае провала гейтов"
+    },
+    "budget": {
+      "type": "object",
+      "required": ["max_tokens", "max_attempts"],
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens": { "type": "integer", "minimum": 100 },
+        "max_cost_usd": { "type": "number", "minimum": 0 },
+        "max_attempts": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "human_approval": {
+      "type": "boolean",
+      "description": "Требуется ли ручное подтверждение перед мержем"
+    },
+    "model_role": {
+      "type": "string",
+      "enum": ["planner", "coder", "reviewer", "documenter", "researcher", "billing-coder", "router"],
+      "description": "Роль, для которой будет выбран провайдер модели"
+    },
+    "agent_report": {
+      "type": ["object", "null"],
+      "description": "Заполняется агентом при переходе в статус REVIEW или DONE",
+      "properties": {
+        "summary": { "type": "string" },
+        "commands_run": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Список команд, которые агент выполнил для проверки"
+        },
+        "needs_info_questions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Вопросы к человеку, если агент не может выполнить задачу"
+        }
+      }
+    }
+  }
+}

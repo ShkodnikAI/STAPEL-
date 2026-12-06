@@ -1,0 +1,10 @@
+{
+  "name": "@stapel/gtm-worker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "GTM-копирайтинг с evidence. Только marketing/**, код и docs read-only.",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

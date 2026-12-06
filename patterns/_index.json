@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "patterns": [
+    {
+      "id": "monetization-paywall",
+      "file": "monetization-paywall.yaml",
+      "origin": "PROJECT_BRIEF.md §3.2",
+      "legal": "исходный паттерн проекта, clean-room не требуется",
+      "status": "approved-by-brief"
+    }
+  ]
+}

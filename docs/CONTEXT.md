@@ -22,6 +22,9 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W06_M5 (2026-12-06)
+- Наряд [W06-001](../.tickets/W06-001-wave-planner.md) — DONE: планировщик волн DAG + анти-героизм precheck, 8/8 тестов.
+
 ## Волна W05_REBASE (2026-12-06)
 - Наряд [W05-001](../.tickets/W05-001-mlog-runtime.md) — DONE: intake mlog v0.40.2 + MlogClient + аудит + MX-задания, 4/4 тестов.
 - Наряд [W05-002](../.tickets/W05-002-agent-on-mlog.md) — DONE: агентный шаг на mlog (нативные routing/breaker/compress), 5/5 тестов; аудит исправлен, MX-002 сужен.

@@ -27,6 +27,7 @@
 - Наряд [W09-002](../.tickets/W09-002-honesty-gates.md) — DONE: гейты docs_claims + docs_no_hype.
 - Наряд [W09-003](../.tickets/W09-003-examples-freshness.md) — DONE: docs_examples + docs_freshness + docs/API.md; runner 10 гейтов PASS.
 - Наряд [W10-001](../.tickets/W10-001-skills-registry.md) — DONE: механизм скиллов (реестр/find/install/update/approve), MX-006 владельцу.
+- Наряд [W10-002](../.tickets/W10-002-skills-use.md) — DONE: use-мост в contextMarkdown mlog + docs/SKILLS.md.
 
 ## Волна W08_M7 (2026-12-06)
 - Наряд [W08-001](../.tickets/W08-001-autopsy-worker.md) — DONE: Патологоанатом, вердикт по коду, 7/7 тестов.

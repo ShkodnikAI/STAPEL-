@@ -179,3 +179,8 @@
 - `listSkills` — orchestrator/src/skills/registry.ts
 - `readSkillBody` — orchestrator/src/skills/registry.ts
 - `approveSkill` — orchestrator/src/skills/registry.ts
+
+## orchestrator/src/skills/use (W10-002)
+
+- `useSkills` — orchestrator/src/skills/use.ts
+- `skillContextForAgent` — orchestrator/src/skills/use.ts

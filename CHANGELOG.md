@@ -2,6 +2,7 @@
 
 ## Волна W10_SKILLS (2026-12-06, вне очереди по запросу владельца)
 
+- Наряд №W10-002 (волна W10_SKILLS, P1): use-мост скиллов в contextMarkdown mlog + docs/SKILLS.md — проверено: use.test 5/5 (вкл. интеграцию buildPrepareSource), skills 7/7, tsc OK; волна W10_SKILLS закрыта (2/2).
 - Наряд №W10-001 (волна W10_SKILLS, P0): реестр скиллов + find/install/update/approve с provenance и human approval; первый скилл find-skills (vercel-labs/skills@773fb2c) установлен, pending-human-approval — проверено: skills.test 7/7, реальный fetch.
 
 ## Волна W09_M8 (2026-12-06)

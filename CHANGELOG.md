@@ -2,6 +2,8 @@
 
 ## Волна W03_M3 (2026-12-06)
 
+- Наряд №W03-002 (волна W03_M3, P0): ledger токенов/стоимости + Budget Guard (max_tokens/max_cost/max_attempts) — проверено: 6/6 тестов; prices.json — заглушка на подтверждение владельцем.
+
 - Наряд №W03-001 (волна W03_M3, P0): Model Router manual+priority, circuit breaker, события для UI — проверено: 7/7 тестов.
 
 ## Волна W02_M2 (2026-12-06)

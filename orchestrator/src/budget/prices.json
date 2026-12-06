@@ -1,0 +1,8 @@
+{
+  "_note": "Цены — конфигурация-заглушка (USD за 1M токенов), подтвердить владельцем. Локальные модели — 0.",
+  "default": { "inputPer1M": 3, "outputPer1M": 15 },
+  "ollama/qwen2.5-coder:7b": { "inputPer1M": 0, "outputPer1M": 0 },
+  "openai/gpt-4o": { "inputPer1M": 2.5, "outputPer1M": 10 },
+  "anthropic/claude-sonnet-4-5": { "inputPer1M": 3, "outputPer1M": 15 },
+  "google/gemini-2.5-flash": { "inputPer1M": 0.3, "outputPer1M": 2.5 }
+}

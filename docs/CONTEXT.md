@@ -33,11 +33,12 @@
 - Наряд [W01-004](../.tickets/W01-004-schema-validation.md) — DONE: валидатор схем, 7/7 тестов; devDeps typescript/tsx (amendment).
 - Наряд [W01-005](../.tickets/W01-005-first-gate.md) — DONE: gate-runner + гейт 01 с аргументами; 7/7 тестов; devDep yaml (amendment).
 - Наряд [W01-002](../.tickets/W01-002-auth-skeleton.md) — REVIEW: auth-скелет, 8/8 тестов; ждёт аппрува владельца.
+- Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Наряды [W01-002](../.tickets/W01-002-auth-skeleton.md) (auth, ручной аппрув) и
-[W01-003](../.tickets/W01-003-artifacts-storage.md) (артефакты) — следующие по DAG.
-Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
+Аппрув владельца W01-002 → DONE → волна W01 закрыта полностью.
+Следующая волна: M2 (холст + инспектор блоков). Runtime healthcheck compose
+повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
 
 ---

@@ -8,7 +8,12 @@
     "node": ">=20"
   },
   "scripts": {
-    "check": "cd .. && bash .gates/01_syntax_check.sh && bash .gates/05_docs_links.sh"
+    "check": "cd .. && bash .gates/01_syntax_check.sh && bash .gates/05_docs_links.sh",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/canvas/canvas.test.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,6 +25,7 @@
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }

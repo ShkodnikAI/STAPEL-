@@ -24,6 +24,7 @@
 
 ## Волна W02 (2026-12-06)
 - Наряд [W02-001](../.tickets/W02-001-canvas-inspector.md) — DONE: холст + инспектор, 10/10 тестов, tsc чистый.
+- Наряд [W02-002](../.tickets/W02-002-preview.md) — DONE: превью vite 0.0.0.0:5173, build + HTTP-проверки зелёные.
 
 ## Волна W01 (2026-12-06)
 - Наряд [W01-001](../.tickets/W01-001-init-repo.md) — REVIEW: compose (healthcheck
@@ -39,8 +40,8 @@
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Волна W01 закрыта (6/6 DONE). Следующая волна: M2 (холст + инспектор блоков);
-старт по команде владельца, зависимости react/react-flow — открытым amendment.
+Волны W01 (6/6) и W02 (2/2) закрыты. Следующая волна: M3 (Model Router:
+manual + priority fallback + учёт токенов) — старт по команде владельца.
 Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
 

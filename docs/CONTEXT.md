@@ -22,6 +22,9 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W07_M6 (2026-12-06)
+- Наряд [W07-001](../.tickets/W07-001-mlog-sandbox.md) — DONE: песочница mlog (capability/fs/secret гейты), 5/5 тестов.
+
 ## Волна W06_M5 (2026-12-06)
 - Наряд [W06-001](../.tickets/W06-001-wave-planner.md) — DONE: планировщик волн DAG + анти-героизм precheck, 8/8 тестов.
 - Наряд [W06-002](../.tickets/W06-002-wave-runner.md) — DONE: runner волн, анти-героизм (pre+post budget), CONTEXT после шага, 6/6 тестов.

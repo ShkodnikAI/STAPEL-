@@ -2,6 +2,8 @@
 
 ## Волна W09_M8 (2026-12-06)
 
+- Наряд №W09-002 (волна W09_M8, P0): гейты честности docs_claims (реализован) + docs_no_hype (новый BLOCKING) — проверено: 06 checked=6/0, 08 OK, runner 8 гейтов PASS; инцидент преждевременного сообщения DONE раскрыт и исправлен follow-up.
+
 - Наряд №W09-001 (волна W09_M8, P0): Tech Writer пост-процессор (OUTPUT_SCHEMA, права docs-only, claims evidence, hype loud) — проверено: 8/8 тестов, tsc.
 
 ## Волна W08_M7 (2026-12-06)

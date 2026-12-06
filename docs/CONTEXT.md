@@ -24,6 +24,7 @@
 
 ## Волна W09_M8 (2026-12-06)
 - Наряд [W09-001](../.tickets/W09-001-tech-writer.md) — DONE: Tech Writer пост-процессор, 8/8 тестов.
+- Наряд [W09-002](../.tickets/W09-002-honesty-gates.md) — DONE: гейты docs_claims + docs_no_hype, runner 8 гейтов PASS.
 
 ## Волна W08_M7 (2026-12-06)
 - Наряд [W08-001](../.tickets/W08-001-autopsy-worker.md) — DONE: Патологоанатом, вердикт по коду, 7/7 тестов.

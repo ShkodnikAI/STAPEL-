@@ -3,7 +3,7 @@
   "id": "W09-002",
   "wave_id": "W09_M8",
   "priority": "P0",
-  "status": "PENDING",
+  "status": "DONE",
   "requires": ["W09-001"],
   "tags": ["gates", "honesty"],
   "target_files": [
@@ -26,7 +26,16 @@
   "budget": { "max_tokens": 7000, "max_cost_usd": 0.09, "max_attempts": 3 },
   "human_approval": false,
   "model_role": "coder",
-  "agent_report": null
+  "agent_report": {
+    "summary": "06_docs_claims реализован вместо заглушки: claims[].evidence из docs/claims.json проверяется по дереву, missing → exit 1; seed 6 заявлений — checked=6 missing=0. 08_docs_no_hype создан (BLOCKING): hype без метрики → exit 1; на дереве checked=0 — OK. manifest +08; runner.test 7→8 (amendment). Полный gate-runner: 8 гейтов, verdict PASS; runner.test 7/7. ИНЦИДЕНТ раскрыт: первый коммит 37ec8e8 прошёл с сообщением DONE, хотя проверочная цепочка упала (я запустил python-гейт 06 через bash) и протокол не был обновлён; follow-up коммитом выполнены корректные прогоны (python3 для 06), закрытие наряда и записи CHANGELOG/CONTEXT.",
+    "commands_run": [
+      "python3 .gates/06_docs_claims.py — checked=6 missing=0",
+      "bash .gates/08_docs_no_hype.sh — checked=0 OK",
+      "npx tsx --test src/gate-runner/runner.test.ts — 7/7 pass",
+      "npx tsx src/gate-runner/runner.ts — 8 гейтов, verdict PASS"
+    ],
+    "needs_info_questions": []
+  }
 }
 ---
 
@@ -47,3 +56,10 @@ inline-скан backtick-ссылок не входит в контракт и �
 
 ## Отчёт
 agent_report: null (заполняется при REVIEW/DONE).
+
+## Инцидент честности (раскрыт openly)
+Коммит 37ec8e8 содержал сообщение «DONE», но проверочная цепочка упала до прогонов
+гейтов (python-скрипт 06 запущен через bash), а протокол закрытия не был обновлён.
+Follow-up: корректные прогоны (runner сам выбирает python3 для .py), закрытие
+наряда, записи CHANGELOG/CONTEXT. Причина: раздельные строки bash-цепочки не
+связаны &&; проверочные и коммитные шаги теперь в одной &&-цепочке.

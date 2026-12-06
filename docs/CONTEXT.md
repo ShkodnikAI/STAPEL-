@@ -22,6 +22,9 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W08_M7 (2026-12-06)
+- Наряд [W08-001](../.tickets/W08-001-autopsy-worker.md) — DONE: Патологоанатом, вердикт по коду, 7/7 тестов.
+
 ## Волна W07_M6 (2026-12-06)
 - Наряд [W07-001](../.tickets/W07-001-mlog-sandbox.md) — DONE: песочница mlog (capability/fs/secret гейты), 5/5 тестов.
 - Наряд [W07-002](../.tickets/W07-002-project-preview.md) — DONE: превью проектов, guard путей, 4/4 тестов.

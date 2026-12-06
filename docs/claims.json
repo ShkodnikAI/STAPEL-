@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "claims": [
+    {
+      "claim": "Экспорт графа machine-graph-v1 из холста",
+      "evidence": "client/src/canvas/graph-utils.ts",
+      "verified_by": "W02-001"
+    },
+    {
+      "claim": "Агентный шаг использует нативный llm-блок mlog (failover/circuit_breaker)",
+      "evidence": "orchestrator/src/mlog/agent.ts",
+      "verified_by": "W05-002"
+    },
+    {
+      "claim": "Необратимые carriers без permit отклоняются до действия",
+      "evidence": "orchestrator/src/sandbox/mlog-sandbox.test.ts",
+      "verified_by": "W07-001"
+    },
+    {
+      "claim": "Вердикт Патологоанатома по коду с порогами ТЗ (4.0/2.5)",
+      "evidence": "workers/autopsy-worker/src/score.ts",
+      "verified_by": "W08-001"
+    },
+    {
+      "claim": "Регистрация паттернов только после human approval",
+      "evidence": "workers/autopsy-worker/src/patterns.ts",
+      "verified_by": "W08-002"
+    },
+    {
+      "claim": "Tech Writer не трогает код (права docs-only)",
+      "evidence": "workers/docs-worker/src/postprocess.ts",
+      "verified_by": "W09-001"
+    }
+  ]
+}

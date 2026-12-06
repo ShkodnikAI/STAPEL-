@@ -36,3 +36,8 @@ gates:
     timeout_sec: 60
     severity: WARNING
     description: "Стиль кода, авто-форматтер (ЗАГЛУШКА SKIP до наряда с форматтером)"
+  - id: "08_docs_no_hype"
+    script: "08_docs_no_hype.sh"
+    timeout_sec: 30
+    severity: BLOCKING
+    description: "Лексический скан: оценочные слова без метрики (реализован, M8)"

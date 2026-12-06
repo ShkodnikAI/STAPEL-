@@ -41,7 +41,8 @@ test('экранирование конфига с кавычками и пер�
   // JSON.stringify уже экранирует; esc удваивает обратные слэши для mlog-литерала:
   // кавычка внутри JSON (\") становится \\\" в .mlog, перенос (\n) становится \\n.
   assert.ok(src.includes('\\\\\\"да\\\\\\"'), src);
-  const line = src.split('\n').find((l) => l.startsWith(`entity cfg_${n.id}`))!;
+  const sid = n.id.replace(/[^A-Za-z0-9_]/g, '_');
+  const line = src.split('\n').find((l) => l.startsWith(`entity cfg_${sid}`))!;
   assert.ok(line.includes('\\\\n'));
   assert.ok(!line.slice(line.indexOf('=') + 1).includes('\n'));
 });

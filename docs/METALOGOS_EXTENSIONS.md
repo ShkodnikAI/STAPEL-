@@ -16,17 +16,18 @@ append-only `MEMORY.md`, атомарная запись (tmp+rename+fsync), `fl
 fsync до сжатия; пример pattern'а, читающего CONTEXT.md в контекст learnable-паттерна.
 **Временный адаптер Стапеля:** `orchestrator/src/memory/markdown.ts` (до доработки).
 
-## MX-002 — Цепочка провайдеров + circuit breaker по ТЗ §9 (P0)
-**Что:** fallback-цепочка провайдеров с retryable-набором {429, 403, 5xx, timeout},
-circuit breaker на провайдера (порог провалов → open → cooldown → half-open),
-события `fallback_used / provider_unavailable / provider_recovered` наружу (MCP/CLI).
-**Зачем:** в mlog retry-ladder трактует 403 как fatal (`src/llm.rs:317,425`), SmartRouter
-покрывает local fallback (ADR-0208), но цепочки удалённых провайдеров с breaker и
-событиями для UI нет; ТЗ Стапеля §9 требует именно её (боль B1).
-**Приёмка:** контракт-тесты по семантике `orchestrator/src/router/router.test.ts`
-(7 кейсов: manual/priority/403/503/timeout/400-стоп/breaker/cooldown/exhausted);
-события доступны MCP-клиенту.
-**Временный адаптер Стапеля:** `orchestrator/src/router/*` (до доработки).
+## MX-002 — Retryable-набор ТЗ §9 и UI-события failover (P1, сужен после исправления аудита)
+**Что:** (а) подтвердить прогонами или доработать: failover переходит к следующему
+провайдеру на {429, 403, 5xx, timeout} по ТЗ Стапеля §9 (retry-ladder сейчас считает
+403 fatal — `src/llm.rs:317,425`; поведение failover-петли на 403 не проверено прогонами);
+(б) события `fallback_used / provider_unavailable / provider_recovered` наружу (MCP/CLI)
+для UI-уведомлений (decision_trace.rs есть — проверить экспозицию).
+**Зачем:** цепочка + circuit breaker УЖЕ ЕСТЬ нативно (llm-блок, SmartRouter, наряд №4,
+tests/naryad_880_failover_coverage.rs) — первая версия аудита ошибочно объявила их
+отсутствующими; исправлено в W05-002. Остаются только непроверенные/недостающие части.
+**Приёмка:** контракт-тесты failover на 403/503/timeout по семантике
+`orchestrator/src/router/router.test.ts`; события видны MCP-клиенту.
+**Временный адаптер Стапеля:** `orchestrator/src/router/*` — только до подтверждения/доработки.
 
 ## MX-003 — Runtime-API волн и нарядов (DAG + анти-героизм) (P1)
 **Что:** runtime-планировщик: `wave_plan(tickets with requires)` → порядок/запрет

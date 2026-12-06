@@ -24,6 +24,7 @@
 
 ## Волна W05_REBASE (2026-12-06)
 - Наряд [W05-001](../.tickets/W05-001-mlog-runtime.md) — DONE: intake mlog v0.40.2 + MlogClient + аудит + MX-задания, 4/4 тестов.
+- Наряд [W05-002](../.tickets/W05-002-agent-on-mlog.md) — DONE: агентный шаг на mlog (нативные routing/breaker/compress), 5/5 тестов; аудит исправлен, MX-002 сужен.
 
 ## Волна W04 (2026-12-06)
 - Наряд [W04-001](../.tickets/W04-001-memory-markdown.md) — DONE: память Markdown + METALOGOS_EXTENSIONS, 4/4 тестов.

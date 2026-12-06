@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Волна W03_M3 (2026-12-06)
+
+- Наряд №W03-001 (волна W03_M3, P0): Model Router manual+priority, circuit breaker, события для UI — проверено: 7/7 тестов.
+
 ## Волна W02_M2 (2026-12-06)
 
 - Наряд №W02-002 (волна W02_M2, P1): живое превью холста (vite, точка входа, App с экспортом графа) — проверено: build, server-render smoke, HTTP 200 включая preview-host; браузерный рендер — у владельца (limitations #15).

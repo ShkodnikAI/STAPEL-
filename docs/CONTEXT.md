@@ -22,6 +22,9 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W03 (2026-12-06)
+- Наряд [W03-001](../.tickets/W03-001-router-core.md) — DONE: router manual+priority+circuit breaker, 7/7 тестов.
+
 ## Волна W02 (2026-12-06)
 - Наряд [W02-001](../.tickets/W02-001-canvas-inspector.md) — DONE: холст + инспектор, 10/10 тестов, tsc чистый.
 - Наряд [W02-002](../.tickets/W02-002-preview.md) — DONE: превью vite 0.0.0.0:5173, build + HTTP-проверки зелёные.

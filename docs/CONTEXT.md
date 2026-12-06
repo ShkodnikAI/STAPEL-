@@ -22,6 +22,9 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W09_M8 (2026-12-06)
+- Наряд [W09-001](../.tickets/W09-001-tech-writer.md) — DONE: Tech Writer пост-процессор, 8/8 тестов.
+
 ## Волна W08_M7 (2026-12-06)
 - Наряд [W08-001](../.tickets/W08-001-autopsy-worker.md) — DONE: Патологоанатом, вердикт по коду, 7/7 тестов.
 - Наряд [W08-002](../.tickets/W08-002-clean-room-patterns.md) — DONE: Техничка clean-room, human approval, 6/6 тестов.

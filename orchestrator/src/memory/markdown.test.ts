@@ -30,6 +30,17 @@ test('журнал append-only, порядок сохраняется', () => {
   assert.equal(m.readJournal(), 'шаг 1\nшаг 2\n');
 });
 
+test('rewriteJournal: атомарная перезапись, appendJournal после неё работает, .tmp не остаётся', () => {
+  const m = fresh();
+  m.appendJournal('строка 1');
+  m.appendJournal('строка 2');
+  m.rewriteJournal('очищено\n');
+  assert.equal(m.readJournal(), 'очищено\n');
+  m.appendJournal('строка 3');
+  assert.equal(m.readJournal(), 'очищено\nстрока 3\n');
+  assert.ok(!readdirSync(m.rootDir).some((f) => f.endsWith('.tmp')));
+});
+
 test('flush не падает на пустой памяти и fsyncит существующие файлы', () => {
   const m = fresh();
   m.flush();

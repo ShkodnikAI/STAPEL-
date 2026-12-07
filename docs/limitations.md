@@ -80,3 +80,17 @@
     запуска НЕ реализован — resumeAt возвращается как данные. Ошибка провайдера
     квоту не меняет (recordProviderError — no-op). Проверено: quota.test 14/14,
     router.test 7/7 без изменений поведения без quota-конфига.
+23. Verified checkpoint (W14-001): verifiedSwap вызывается явно (FactorySession),
+    автоматическая интеграция в runner волн/hot-swap UI НЕ реализована.
+    copyCheckpoint — только локальная ФС (сетевая передача с verify после
+    приёма — отдельным нарядом). Frontier журнала построчный: append после
+    чекпоинта допустим, изменение принятого префикса → frontier-fail.
+    Проверено: checkpoint.test 7/7, hot-swap.test 6/6 (вкл. провал verify →
+    старый роутер нетронут).
+24. Гигиена памяти (W14-002): классификатор эвристический (regex-маркеры
+    RU/EN), НЕ семантический; unknown-записи remember отклоняет (fail-closed),
+    но prune сохраняет (консервативно). MemoryHygiene — обёртка для вызывающего:
+    FactorySession.step пишет операционные события журнала напрямую (они
+    frontier-protected и памятью агента не считаются). После prune нужен новый
+    чекпоинт (frontier пересчитывается). Проверено: hygiene.test 7/7,
+    markdown.test 5/5.

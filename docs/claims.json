@@ -55,6 +55,16 @@
       "claim": "Quota-runway роутинг: тиры и runway в ModelRouter; ошибка провайдера не меняет квоту",
       "evidence": "orchestrator/src/router/quota.ts",
       "verified_by": "W13-002"
+    },
+    {
+      "claim": "Verified checkpoint: смена провайдера только после SHA-256-верификации нагрузок и frontier журнала",
+      "evidence": "orchestrator/src/memory/checkpoint.ts",
+      "verified_by": "W14-001"
+    },
+    {
+      "claim": "Гигиена памяти: work-log без руководства не принимается и удаляется prune; операционные события защищены",
+      "evidence": "orchestrator/src/memory/hygiene.ts",
+      "verified_by": "W14-002"
     }
   ]
 }

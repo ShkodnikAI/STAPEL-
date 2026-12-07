@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MarkdownMemory } from './markdown.ts';
@@ -73,4 +73,30 @@ test('swap на роутер с отказавшим старым провайд
 test('resume без снимка → NO_SNAPSHOT', () => {
   const { session } = setup();
   assert.throws(() => session.resume(), /NO_SNAPSHOT/);
+});
+
+test('verifiedSwap: checkpoint создан и проверен, swap состоялся, курсор цел', async () => {
+  const { memory, session } = setup();
+  await session.step(req);
+  const routerB = new ModelRouter(new Map([['b', new EchoProvider('b')]]), { mode: 'priority', chain: [B] });
+  session.verifiedSwap(routerB);
+  assert.ok(existsSync(join(memory.rootDir, 'checkpoint.json')));
+  const manifest = JSON.parse(readFileSync(join(memory.rootDir, 'checkpoint.json'), 'utf-8'));
+  assert.equal(manifest.cursor.step, 1);
+  assert.ok(manifest.entries.some((e: { file: string }) => e.file === 'state.json'));
+  const res = await session.step(req);
+  assert.deepEqual(res.modelUsed, B);
+  assert.equal(session.cursor.step, 2);
+});
+
+test('verifiedSwap: провал verify → CHECKPOINT_VERIFY_FAILED, старый роутер нетронут', async () => {
+  const { session } = setup();
+  await session.step(req);
+  const routerB = new ModelRouter(new Map([['b', new EchoProvider('b')]]), { mode: 'priority', chain: [B] });
+  assert.throws(
+    () => session.verifiedSwap(routerB, () => ({ ok: false, failures: ['CONTEXT.md:sha256'] })),
+    /CHECKPOINT_VERIFY_FAILED: CONTEXT\.md:sha256/,
+  );
+  const res = await session.step(req); // teardown не произошёл — работает старый провайдер
+  assert.deepEqual(res.modelUsed, A);
 });

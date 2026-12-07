@@ -8,6 +8,7 @@ import { MarkdownMemory } from './markdown.ts';
 import { BudgetLedger } from '../budget/ledger.ts';
 import { ModelRouter, type RouterResult } from '../router/router.ts';
 import type { ChatRequest } from '../router/types.ts';
+import { createCheckpoint, verifyCheckpoint, type CheckpointManifest, type VerifyResult } from './checkpoint.ts';
 
 export interface SessionCursor {
   step: number;
@@ -63,6 +64,24 @@ export class FactorySession {
   }
 
   swap(router: ModelRouter): void {
+    this.router = router;
+  }
+
+  /**
+   * Verified swap (W14-001, паттерн verified-checkpoint-move): pause →
+   * checkpoint → verify → swap ТОЛЬКО после ok. Провал verify →
+   * CHECKPOINT_VERIFY_FAILED, старый роутер нетронут (teardown после verify).
+   */
+  verifiedSwap(
+    router: ModelRouter,
+    verify: (rootDir: string, manifest: CheckpointManifest) => VerifyResult = verifyCheckpoint,
+  ): void {
+    this.pause();
+    const manifest = createCheckpoint(this.memory.rootDir, this.cursor);
+    const res = verify(this.memory.rootDir, manifest);
+    if (!res.ok) {
+      throw new Error('CHECKPOINT_VERIFY_FAILED: ' + res.failures.join(', '));
+    }
     this.router = router;
   }
 

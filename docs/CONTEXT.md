@@ -1,6 +1,6 @@
 # CONTEXT — сжатое состояние проекта
 
-Обновлён: 2026-12-06, волна W00 (скелет). Для модели: этот файл + нужный срез docs + тело наряда.
+Обновлён: 2026-12-07, волна W14_PATTERNS. Для модели: этот файл + нужный срез docs + тело наряда.
 
 ## Что есть
 - Репозиторий-скелет по Разделу 5 ТЗ: 4 уровня, 7 изолированных воркеров, компаньон.
@@ -21,6 +21,24 @@
 ## Чего нет (честно)
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
+
+## Волна W14_PATTERNS (2026-12-07)
+- Наряд [W14-001](../.tickets/W14-001-verified-checkpoint.md) — DONE: карточка №3
+  verified-checkpoint-move — checkpoint.ts (манифест + SHA-256 потоково чанками
+  64 KiB, allowlist нагрузок без секретов, frontier журнала: append допустим,
+  подмена префикса → fail) + FactorySession.verifiedSwap (teardown только после
+  verify; провал → CHECKPOINT_VERIFY_FAILED, старый роутер цел); 7/7 + 6/6 тестов.
+- Наряд [W14-002](../.tickets/W14-002-memory-hygiene.md) — DONE: карточка №5
+  agent-memory-hygiene — hygiene.ts (admission: только меняющее поведение;
+  work-log без руководства отклоняется и удаляется prune; операционные события
+  step N: frontier-protected) + MarkdownMemory.rewriteJournal (атомарно);
+  7/7 + 5/5 тестов.
+- Наряд [W14-003](../.tickets/W14-003-wave-docs.md) — DONE: docs волны
+  (API.md +19 export, limitations #19/#23/#24, ROADMAP, claims 13, CHANGELOG).
+- Параллельность доказана dry-run planWave + LockMatrix: батчи
+  [W14-001 ∥ W14-002] → [W14-003].
+- Проверено: полный suite 166/166, tsc OK, runner 10 гейтов PASS.
+- Осталось из аппрува all5_w13: только карточка №4 needs-attention-queue — с M10 (UI).
 
 ## Волна W13_PATTERNS (2026-12-07)
 - Аппрув владельца (чат, опция all5_w13): все 5 clean-room карточек mjolnir →
@@ -96,10 +114,9 @@
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Волны W01–W12 закрыты; W13_PATTERNS (3/3) закрыта.
-Следующая волна: W14 = карточка №3 verified-checkpoint-move (hot-swap) +
-№5 agent-memory-hygiene (MEMORY.md) — по очереди владельца all5_w13.
-Карточка №4 needs-attention-queue — вместе с M10 (UI).
+Волны W01–W13 закрыты; W14_PATTERNS (3/3) закрыта. Из аппрува all5_w13
+реализованы карточки №1, №2, №3, №5; осталась №4 needs-attention-queue —
+вместе с M10 (UI).
 M10 (Дизайн-Оркестратор, Монетизация, GTM, аналитика/бюджет) — старт по команде
 владельца. Открытые решения владельца:
 1) тарифы/провайдер/Free/триал (MONETIZATION.md §5) — до аппрува billing-код

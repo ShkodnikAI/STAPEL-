@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Волна W14_PATTERNS (2026-12-07, очередь владельца all5_w13)
+
+- Наряд №W14-003 (волна W14_PATTERNS, P1): docs волны — API.md (секции checkpoint и hygiene, 19 export), limitations #19 обновлён + #23/#24 (границы checkpoint и гигиены), ROADMAP (W14 DONE), claims.json 13 утверждений, CONTEXT — проверено: гейты 05/06/08/09/10, runner 10 гейтов PASS.
+- Наряд №W14-002 (волна W14_PATTERNS, P1): гигиена памяти агента (паттерн №5, clean-room) — admission rule (в память только меняющее поведение: предпочтения/факты/ограничения; work-log без руководства отклоняется), delete-on-completion (pruneCompleted; операционные события step N: frontier-protected), MemoryHygiene.remember/prune + MarkdownMemory.rewriteJournal (атомарно tmp+fsync+rename) — проверено: hygiene.test 7/7, markdown.test 5/5, полный suite 166/166, tsc OK.
+- Наряд №W14-001 (волна W14_PATTERNS, P1): verified-checkpoint-move (паттерн №3, clean-room) — манифест checkpoint.json с SHA-256 потоково (чанки 64 KiB, без материализации), allowlist нагрузок (секреты/.env в архив не попадают), frontier журнала (append допустим, подмена принятого префикса → fail), copyCheckpoint с verify после передачи, FactorySession.verifiedSwap (teardown только после ok; провал → CHECKPOINT_VERIFY_FAILED, старый роутер нетронут) — проверено: checkpoint.test 7/7, hot-swap.test 6/6, полный suite 166/166, tsc OK.
+- Параллельность волны доказана dry-run planWave + LockMatrix: батчи [W14-001 ∥ W14-002] → [W14-003]. Из аппрува all5_w13 реализованы №1/№2/№3/№5; №4 needs-attention-queue — с M10 (UI).
+
 ## Волна W13_PATTERNS (2026-12-07, вне очереди по решению владельца all5_w13)
 
 - Аппрув владельца: все 5 clean-room карточек mjolnir → approved-by-human (approvePattern ×5, patterns/_index.json + 5 yaml). Очереди: W13 = №1+№2, W14 = №3+№5, №4 — с M10.

@@ -42,6 +42,20 @@ export class MarkdownMemory {
     closeSync(fd);
   }
 
+  /**
+   * Атомарная перезапись журнала (W14-002, prune гигиены): tmp+fsync+rename.
+   * НЕ append — использовать только для авторизованных мутаций (prune);
+   * после перезаписи требуется новый чекпоинт (frontier пересчитывается).
+   */
+  rewriteJournal(md: string): void {
+    const tmp = this.journalPath + '.tmp';
+    writeFileSync(tmp, md, 'utf-8');
+    const fd = openSync(tmp, 'r');
+    fsyncSync(fd);
+    closeSync(fd);
+    renameSync(tmp, this.journalPath);
+  }
+
   /** Секции ## заголовка; возвращает Map имя → тело (без заголовка). */
   sections(md: string = this.readContext()): Map<string, string> {
     const out = new Map<string, string>();

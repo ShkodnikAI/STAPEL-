@@ -240,3 +240,28 @@
 - `RankResult` — orchestrator/src/router/quota.ts
 - `rankCandidates` — orchestrator/src/router/quota.ts
 - `QuotaTracker` — orchestrator/src/router/quota.ts
+
+## orchestrator/src/memory/checkpoint (W14-001)
+
+- `CHECKPOINT_PAYLOADS` — orchestrator/src/memory/checkpoint.ts
+- `CHUNK_BYTES` — orchestrator/src/memory/checkpoint.ts
+- `CheckpointEntry` — orchestrator/src/memory/checkpoint.ts
+- `JournalFrontier` — orchestrator/src/memory/checkpoint.ts
+- `CheckpointManifest` — orchestrator/src/memory/checkpoint.ts
+- `VerifyResult` — orchestrator/src/memory/checkpoint.ts
+- `sha256Stream` — orchestrator/src/memory/checkpoint.ts
+- `journalPrefixSha256` — orchestrator/src/memory/checkpoint.ts
+- `journalFrontier` — orchestrator/src/memory/checkpoint.ts
+- `createCheckpoint` — orchestrator/src/memory/checkpoint.ts
+- `verifyCheckpoint` — orchestrator/src/memory/checkpoint.ts
+- `copyCheckpoint` — orchestrator/src/memory/checkpoint.ts
+
+## orchestrator/src/memory/hygiene (W14-002)
+
+- `EntryKind` — orchestrator/src/memory/hygiene.ts
+- `AdmissionResult` — orchestrator/src/memory/hygiene.ts
+- `PruneResult` — orchestrator/src/memory/hygiene.ts
+- `classifyMemoryEntry` — orchestrator/src/memory/hygiene.ts
+- `admitEntry` — orchestrator/src/memory/hygiene.ts
+- `pruneCompleted` — orchestrator/src/memory/hygiene.ts
+- `MemoryHygiene` — orchestrator/src/memory/hygiene.ts

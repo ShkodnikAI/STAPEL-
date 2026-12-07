@@ -76,6 +76,24 @@
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
+Волны W01–W11 закрыты; W12_RECON (2/2) закрыта.
+Следующая волна: M10 (Дизайн-Оркестратор, Монетизация, GTM, аналитика/бюджет) —
+старт по команде владельца. Перед M10 — решения владельца:
+1) аппрув clean-room карточек mjolnir (какие из 5 реализовывать; рекомендация
+[ГИПОТЕЗА]: fail-closed-review-verdict → гейт 04, quota-runway-routing → Router);
+2) тарифы/провайдер/матрица монетизации (MONETIZATION.md §5) — до аппрува
+billing-код не пишется.
+Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).
+Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
+Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
+
+---
+Навигация: [Устав](PROJECT_CHARTER.md) · [Дизайн](DESIGN_SPECS.md) · [План](ROADMAP.md) ·
+[Состояние](CONTEXT.md) · [Ограничения](limitations.md) · [Приёмка](ADDENDUM_01_INTAKE.md) ·
+[ТЗ](../PROJECT_BRIEF.md)
+ дереве.
+
+## Следующий шаг
 Волны W01 (6/6), W02 (2/2), W03 (3/3), W04 (3/3), W05_REBASE (3/3), W06_M5 (3/3) закрыты.
 Следующая волна: M10 (документация + GTM-автоблоки) — старт по команде владельца.
 Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).

@@ -1,0 +1,14 @@
+id: verified-checkpoint-move
+name: VerifiedCheckpointMove
+version: 0.1
+origin_repo: https://github.com/BrokkAi/mjolnir
+origin_commit: 41e4a970c871a269404872092eb28a3843824233
+origin_file: mj-checkpoint/src/archive.rs
+origin_license: GPL-3.0-only
+legal: "clean-room: описание и собственная реализация; чужой код не копируется (B6)"
+status: pending-human-approval
+description: "Смена провайдера/перенос только после проверенного чекпоинта: архив с манифестом и хешами полезных нагрузок; SHA-256 сверяется после передачи; потоковая верификация каждой записи без материализации; teardown только после verify; учётные данные в архив не попадают; frontier журнала фиксирует принятый префикс событий."
+provides:
+  - "hot-swap: verify-before-teardown"
+  - "artifact: manifest + payload hashes"
+  - "rule: credentials excluded from archive"

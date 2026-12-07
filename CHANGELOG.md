@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Волна W12_RECON (2026-12-07, вне очереди по запросу владельца)
+
+- Наряд №W12-002 (волна W12_RECON, P0): аппрув владельца модели монетизации зафиксирован — Устав §5 [ГИПОТЕЗА] → [ЧЕЛОВЕК]; создан docs/MONETIZATION.md (тарифы/матрица — черновик [ГИПОТЕЗА], цены/провайдер NEEDS_INFO); billing-код не тронут — проверено: гейты 05/06/08, runner 10 гейтов PASS.
+- Наряд №W12-001 (волна W12_RECON, P1): конкурентная разведка BrokkAi/mjolnir (S2) — карантинный clone @41e4a970, вердикт Патологоанатома ЧАСТИЧНО 2.80/5 [ЭВРИСТИКА] с раскрытыми ограничениями npm-only runner; docs/COMPETITIVE_ANALYSIS.md + evidence-отчёт; 5 clean-room карточек pending-human-approval (fail-closed-review-verdict, quota-runway-routing, verified-checkpoint-move, needs-attention-queue, agent-memory-hygiene), cleanRoomCheck пройден, код не копировался (GPL-3.0-only) — проверено: autopsy-прогон, proposePattern ×5, гейты 01/05/06/08/09/10, orchestrator 125/125.
+
 ## Волна W11_M9 (2026-12-06)
 
 - Наряд №W11-003 (волна W11_M9, P1): планировщик параллельной волны (DAG + Intersection Check + worktree + атомарный мерж, эскалации) — проверено: parallel.test 6/6, полный suite 116/116; волна M9 закрыта (3/3).

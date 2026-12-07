@@ -1,0 +1,14 @@
+id: needs-attention-queue
+name: NeedsAttentionQueue
+version: 0.1
+origin_repo: https://github.com/BrokkAi/mjolnir
+origin_commit: 41e4a970c871a269404872092eb28a3843824233
+origin_file: docs/src/content/docs/sessions.md
+origin_license: GPL-3.0-only
+legal: "clean-room: описание и собственная реализация; чужой код не копируется (B6)"
+status: pending-human-approval
+description: "Очередь внимания пользователя: приоритет состояний failed > unreachable > needs-input > unread; работающая сессия внимания не требует; переход к следующему требующему внимания одной командой; прочтение снимает только unread, не ошибки и не вопросы."
+provides:
+  - "ui: attention priority order"
+  - "ui: next-attention navigation"
+  - "rule: read clears unread only"

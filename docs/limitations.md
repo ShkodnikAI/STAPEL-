@@ -16,8 +16,9 @@
 6. Тест компактности знака выполнен собственным растеризатором (SSAA ×4),
    НЕ в браузерных движках. Реализовано: marketing/brand/size-test.png.
 7. Аудит Metalogos НЕ проведён; Metalogos-first остаётся стратегическим риском (B7).
-8. docs/MONETIZATION.md, COMPETITIVE_ANALYSIS.md, TECH_STACK_DECISION.md,
-   METALOGOS_EXTENSIONS.md НЕ созданы — создаются соответствующими стадиями S2–S5.
+8. docs/MONETIZATION.md создан (W12-002, модель [ЧЕЛОВЕК], тарифы [ГИПОТЕЗА]);
+   docs/COMPETITIVE_ANALYSIS.md создан (W12-001, разведка mjolnir).
+   TECH_STACK_DECISION.md НЕ создан — создаётся стадией S4. Проверено: дерево docs/.
 9. Границы V1 (M1–M6) и волна M11 — рекомендации агента, НЕ утверждены владельцем.
 10. CI в GitHub Actions НЕ настроен: гейты запускаются локально оркестратором (M5).
 11. Runtime healthcheck PostgreSQL НИ РАЗУ не проверен: в песочнице агента нет Docker.
@@ -50,3 +51,17 @@
     (нет Windows-окружения/подписи). Реализовано: кроссплатформенный node-скелет
     local-companion с allowlist/confirm/журналом (6 тестов). Проверено: отчёт
     W07-003. Сборка/подпись инсталлятора — отдельное решение владельца.
+18. As-is runner Патологоанатома исполняет только npm-скрипты: для Rust/Go-репо
+    (mjolnir, W12-001) build/test дали exit 254/127 — артефакт runner, не
+    измерение качества; cargo-прогон НЕ выполнялся (нет тулчейна). Вердикт
+    «ЧАСТИЧНО 2.80/5» по mjolnir читать с поправками docs/research/mjolnir-autopsy.md.
+    Реализовано: npm-only as-is + честное раскрытие. НЕ реализовано: cargo/go
+    as-is. Проверено: отдельные npm-прогоны на корне и в web/ mjolnir.
+19. Clean-room карточки mjolnir (5 шт., patterns/) — pending-human-approval:
+    описания механизмов, реализации в Стапеле НЕТ. Проверено: cleanRoomCheck
+    против исходников пройден, provenance repo@commit:file в _index.json.
+    Реализация — отдельными нарядами после аппрува владельца.
+20. Монетизация: модель утверждена [ЧЕЛОВЕК] (W12-002), но тарифы, цены,
+    платёжный провайдер и entitlement-матрица — черновик [ГИПОТЕЗА]/NEEDS_INFO
+    (docs/MONETIZATION.md §5). Billing-код НЕ реализован. Проверено: текст
+    MONETIZATION.md, Устав §5.

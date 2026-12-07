@@ -30,6 +30,21 @@
       "claim": "Tech Writer не трогает код (права docs-only)",
       "evidence": "workers/docs-worker/src/postprocess.ts",
       "verified_by": "W09-001"
+    },
+    {
+      "claim": "Разведка mjolnir: вердикт по коду с раскрытыми ограничениями runner",
+      "evidence": "docs/research/mjolnir-autopsy.md",
+      "verified_by": "W12-001"
+    },
+    {
+      "claim": "5 clean-room карточек mjolnir pending-human-approval, код не копируется",
+      "evidence": "patterns/_index.json",
+      "verified_by": "W12-001"
+    },
+    {
+      "claim": "Модель монетизации утверждена владельцем; тарифы — черновик NEEDS_INFO",
+      "evidence": "docs/MONETIZATION.md",
+      "verified_by": "W12-002"
     }
   ]
 }

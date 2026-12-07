@@ -10,10 +10,11 @@ import { loadManifest, runGate, runGates, verdict, attemptsExhausted, GateResult
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..', '..');
 
-test('манифест загружается: 10 гейтов профиля Продакшн', () => {
+test('манифест загружается: 11 гейтов профиля Продакшн', () => {
   const gates = loadManifest(repo);
-  assert.equal(gates.length, 10);
+  assert.equal(gates.length, 11);
   assert.ok(gates.some((g) => g.id === '08_docs_no_hype'));
+  assert.ok(gates.some((g) => g.id === '11_gtm_honesty'));
   assert.ok(gates.every((g) => g.severity === 'BLOCKING' || g.severity === 'WARNING'));
 });
 

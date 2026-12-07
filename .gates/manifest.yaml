@@ -51,3 +51,8 @@ gates:
     timeout_sec: 60
     severity: "BLOCKING"
     description: "Каждый публичный export упомянут в docs/API.md (WARNING -> BLOCKING в профиле Продакшн, реализован M8)"
+  - id: "11_gtm_honesty"
+    script: "11_gtm_honesty.py"
+    timeout_sec: 30
+    severity: "BLOCKING"
+    description: "Маркетинг не обгоняет инженерию: утверждения лендинга только из verified claims с evidence, hype без метрики запрещён (реализован M10)"

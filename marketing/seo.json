@@ -1,0 +1,19 @@
+{
+  "title": "STAPEL — персональная фабрика софта",
+  "description": "STAPEL: 13 подтверждённых возможностей, каждая с evidence в репозитории.",
+  "evidence": [
+    "client/src/canvas/graph-utils.ts",
+    "orchestrator/src/mlog/agent.ts",
+    "orchestrator/src/sandbox/mlog-sandbox.test.ts",
+    "workers/autopsy-worker/src/score.ts",
+    "workers/autopsy-worker/src/patterns.ts",
+    "workers/docs-worker/src/postprocess.ts",
+    "docs/research/mjolnir-autopsy.md",
+    "patterns/_index.json",
+    "docs/MONETIZATION.md",
+    ".gates/04_ai_review.py",
+    "orchestrator/src/router/quota.ts",
+    "orchestrator/src/memory/checkpoint.ts",
+    "orchestrator/src/memory/hygiene.ts"
+  ]
+}

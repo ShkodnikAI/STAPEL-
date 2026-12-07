@@ -65,6 +65,31 @@
       "claim": "Гигиена памяти: work-log без руководства не принимается и удаляется prune; операционные события защищены",
       "evidence": "orchestrator/src/memory/hygiene.ts",
       "verified_by": "W14-002"
+    },
+    {
+      "claim": "Дизайн-Оркестратор: нормализация в токены DESIGN_SPECS, off-palette цвет отклоняется (brand guard)",
+      "evidence": "workers/design-worker/src/design.ts",
+      "verified_by": "M10-001"
+    },
+    {
+      "claim": "GTM только из verified claims с evidence; гейт 11 не даёт маркетингу обогнать инженерию",
+      "evidence": ".gates/11_gtm_honesty.py",
+      "verified_by": "M10-002"
+    },
+    {
+      "claim": "Бюджет-отчёт по волнам/тикетам/моделям с флагами превышений (семантика BudgetGuard)",
+      "evidence": "orchestrator/src/budget/report.ts",
+      "verified_by": "M10-003"
+    },
+    {
+      "claim": "Очередь внимания: failed > unreachable > needs-input > unread; прочтение снимает только unread",
+      "evidence": "client/src/components/attention.ts",
+      "verified_by": "M10-004"
+    },
+    {
+      "claim": "Entitlement-матрица и границы Free аппрувлены владельцем (2026-12-07); цены/провайдер/триал — NEEDS_INFO",
+      "evidence": "docs/MONETIZATION.md",
+      "verified_by": "M10-006"
     }
   ]
 }

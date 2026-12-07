@@ -22,6 +22,31 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна M10 (2026-12-07)
+- Наряд [M10-001](../.tickets/M10-001-design-orchestrator.md) — DONE: Дизайн-Оркестратор
+  (design-worker) — нормализация вывода движков в токены DESIGN_SPECS §1 и карту
+  компонентов; brand guard (off-palette → REJECTED), NEEDS_INFO для неизвестных
+  форматов; 10/10 тестов, tsc воркера чистый.
+- Наряд [M10-002](../.tickets/M10-002-gtm-honesty.md) — DONE: GTM-воркер — копирайтинг
+  только из verified claims с evidence; гейт 11_gtm_honesty (маркетинг не обгоняет
+  инженерию); landing.md + seo.json сгенерированы из claims.json; 8/8 тестов.
+- Наряд [M10-003](../.tickets/M10-003-budget-report.md) — DONE: бюджет-отчёт поверх
+  BudgetLedger — группировки по волнам/тикетам/моделям, флаги превышений (семантика
+  BudgetGuard), детерминированный Markdown; 6/6 тестов; docs/budget-report.md
+  (синтетический демо-прогон, помечен).
+- Наряд [M10-004](../.tickets/M10-004-attention-queue.md) — DONE: карточка №4
+  needs-attention-queue (clean-room) — приоритет failed > unreachable > needs-input >
+  unread, nextAttention одной командой, markRead снимает только unread;
+  attention.ts + AttentionQueue.tsx; 7/7 тестов; интеграция в app.tsx — отдельный наряд.
+- Наряд [M10-005](../.tickets/M10-005-billing-paywall.md) — NEEDS_INFO: матрица и границы
+  Free аппрувлены владельцем (matrix_free=approve), цены/провайдер/триал отложены
+  (defer_prices) → billing-код не пишется.
+- Наряд [M10-006](../.tickets/M10-006-wave-docs.md) — DONE: docs волны — API.md
+  (+31 export), claims 18, limitations #25–#28, MONETIZATION §3 → [ЧЕЛОВЕК],
+  ROADMAP M10 DONE (billing NEEDS_INFO), CHANGELOG, бюджет-отчёт.
+- Проверено: orchestrator suite 172/172, client 21/21, design 10/10, gtm 8/8,
+  tsc OK; runner 11 гейтов PASS; dry-run батчи [M10-001 ∥ M10-002 ∥ M10-003 ∥ M10-004] → [M10-006].
+
 ## Волна W14_PATTERNS (2026-12-07)
 - Наряд [W14-001](../.tickets/W14-001-verified-checkpoint.md) — DONE: карточка №3
   verified-checkpoint-move — checkpoint.ts (манифест + SHA-256 потоково чанками
@@ -114,14 +139,16 @@
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Волны W01–W13 закрыты; W14_PATTERNS (3/3) закрыта. Из аппрува all5_w13
-реализованы карточки №1, №2, №3, №5; осталась №4 needs-attention-queue —
-вместе с M10 (UI).
-M10 (Дизайн-Оркестратор, Монетизация, GTM, аналитика/бюджет) — старт по команде
-владельца. Открытые решения владельца:
-1) тарифы/провайдер/Free/триал (MONETIZATION.md §5) — до аппрува billing-код
-   не пишется;
-2) старт M10.
+Волны W01–W14 закрыты; M10 закрыт (5/6 нарядов DONE, M10-005 billing NEEDS_INFO).
+Из аппрува all5_w13 реализованы все 5 карточек: №1/№2 (W13), №3/№5 (W14),
+№4 needs-attention-queue (M10-004).
+Открытые решения владельца (billing, MONETIZATION.md §5): цены Maker/Studio/
+intake_diagnosis + валюта, платёжный провайдер для RU, триал. Матрица и границы
+Free уже аппрувлены (2026-12-07); до цен/провайдера/триала billing-код не пишется.
+Следующие технические шаги (без аппрува владельца): интеграция AttentionQueue
+в app.tsx; HTTP-сервисы design/gtm воркеров; адаптеры дизайн-движков; реальные
+записи BudgetLedger вместо демо-отчёта; приёмочный сценарий MVP «идея → сайт»
+(ТЗ §16) end-to-end.
 Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).
 Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.

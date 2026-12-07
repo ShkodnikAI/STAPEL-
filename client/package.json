@@ -10,7 +10,7 @@
   "scripts": {
     "check": "cd .. && bash .gates/01_syntax_check.sh && bash .gates/05_docs_links.sh",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/canvas/canvas.test.ts src/canvas/mlog-export.test.ts",
+    "test": "tsx --test src/canvas/canvas.test.ts src/canvas/mlog-export.test.ts src/components/attention.test.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

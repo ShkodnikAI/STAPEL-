@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## Волна M10 (2026-12-07, Дизайн-Оркестратор / GTM / аналитика-бюджет / карточка №4)
+
+- Наряд №M10-006 (волна M10, P1): docs волны — API.md (+31 export: design/gtm/report/attention), claims.json 18 утверждений (+5), limitations #20 обновлён + #25–#28 (границы design/gtm/budget/attention), MONETIZATION §3 матрица → [ЧЕЛОВЕК] (аппрув владельца), ROADMAP M10 DONE (billing NEEDS_INFO), CONTEXT, docs/budget-report.md (синтетический демо-прогон, помечен) — проверено: гейты 05/06/08/10/11, runner 11 гейтов PASS.
+- Наряд №M10-005 (волна M10, P1): billing-worker (PaywallGate) — NEEDS_INFO. Матрица и границы Free аппрувлены владельцем (matrix_free=approve); цены/провайдер/триал отложены (billing_values=defer_prices) → billing-код не пишется, цифры не выдумываются (§14).
+- Наряд №M10-004 (волна M10, P1): карточка №4 needs-attention-queue (clean-room, approved-by-human) — приоритет failed > unreachable > needs-input > unread, работающая сессия внимания не требует, nextAttention одной командой, markRead снимает только unread (не ошибки/вопросы); attention.ts (чистая логика) + AttentionQueue.tsx (палитра DESIGN_SPECS) — проверено: attention.test 7/7, client 21/21, tsc клиента чистый. Интеграция в app.tsx — отдельный наряд.
+- Наряд №M10-003 (волна M10, P1): аналитика/бюджет — buildBudgetReport поверх BudgetLedger (группировки по волнам/тикетам/моделям, доли стоимости, флаги превышений с семантикой BudgetGuard), renderBudgetMarkdown (детерминированный) — проверено: report.test 6/6, полный suite 172/172, tsc OK. ledger.ts read-only.
+- Наряд №M10-002 (волна M10, P1): GTM-воркер + гейт 11_gtm_honesty — копирайтинг только из verified claims с evidence (buildGtm/checkHonesty), marketing не обгоняет инженерию; landing.md + seo.json сгенерированы из claims.json; гейт 11 (BLOCKING) добавлен в манифест, счётчик гейтов в runner.test обновлён 10→11 — проверено: gtm.test 8/8, гейт 11 checked=22 violations=0, tsc воркера чистый.
+- Наряд №M10-001 (волна M10, P1): Дизайн-Оркестратор (design-worker) — нормализация вывода движков в токены DESIGN_SPECS §1 и карту компонентов (normalizeDesign/canonicalHex), brand guard (off-palette → REJECTED), NEEDS_INFO для неизвестных форматов, детерминированный выход — проверено: design.test 10/10, tsc воркера чистый.
+- Параллельность волны доказана dry-run planWave + LockMatrix: батчи [M10-001 ∥ M10-002 ∥ M10-003 ∥ M10-004] → [M10-006] (непересекающиеся targets; общие docs вынесены в M10-006). Реализация в основном дереве: worktree без node_modules не позволяет гонять тесты. Из аппрува all5_w13 реализованы все 5 карточек (№4 — здесь).
+
 ## Волна W14_PATTERNS (2026-12-07, очередь владельца all5_w13)
 
 - Наряд №W14-003 (волна W14_PATTERNS, P1): docs волны — API.md (секции checkpoint и hygiene, 19 export), limitations #19 обновлён + #23/#24 (границы checkpoint и гигиены), ROADMAP (W14 DONE), claims.json 13 утверждений, CONTEXT — проверено: гейты 05/06/08/09/10, runner 10 гейтов PASS.

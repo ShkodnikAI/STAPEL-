@@ -265,3 +265,46 @@
 - `admitEntry` — orchestrator/src/memory/hygiene.ts
 - `pruneCompleted` — orchestrator/src/memory/hygiene.ts
 - `MemoryHygiene` — orchestrator/src/memory/hygiene.ts
+
+## workers/design-worker/src/design (M10-001)
+
+- `PALETTE` — workers/design-worker/src/design.ts
+- `TokenName` — workers/design-worker/src/design.ts
+- `canonicalHex` — workers/design-worker/src/design.ts
+- `EngineComponent` — workers/design-worker/src/design.ts
+- `EngineDesignOutput` — workers/design-worker/src/design.ts
+- `NormalizedComponent` — workers/design-worker/src/design.ts
+- `NormalizeResult` — workers/design-worker/src/design.ts
+- `normalizeDesign` — workers/design-worker/src/design.ts
+
+## workers/gtm-worker/src/gtm (M10-002)
+
+- `GtmClaim` — workers/gtm-worker/src/gtm.ts
+- `GtmInput` — workers/gtm-worker/src/gtm.ts
+- `GtmFile` — workers/gtm-worker/src/gtm.ts
+- `GtmResult` — workers/gtm-worker/src/gtm.ts
+- `HYPE_WORDS` — workers/gtm-worker/src/gtm.ts
+- `hypeWithoutMetric` — workers/gtm-worker/src/gtm.ts
+- `isMarketingPath` — workers/gtm-worker/src/gtm.ts
+- `buildGtm` — workers/gtm-worker/src/gtm.ts
+- `checkHonesty` — workers/gtm-worker/src/gtm.ts
+
+## orchestrator/src/budget/report (M10-003)
+
+- `GroupTotals` — orchestrator/src/budget/report.ts
+- `BudgetFlag` — orchestrator/src/budget/report.ts
+- `BudgetReport` — orchestrator/src/budget/report.ts
+- `buildBudgetReport` — orchestrator/src/budget/report.ts
+- `renderBudgetMarkdown` — orchestrator/src/budget/report.ts
+
+## client/src/components/attention (M10-004)
+
+- `SessionState` — client/src/components/attention.ts
+- `SessionInfo` — client/src/components/attention.ts
+- `ATTENTION_PRIORITY` — client/src/components/attention.ts
+- `needsAttention` — client/src/components/attention.ts
+- `attentionQueue` — client/src/components/attention.ts
+- `nextAttention` — client/src/components/attention.ts
+- `markRead` — client/src/components/attention.ts
+- `AttentionQueueProps` — client/src/components/AttentionQueue.tsx
+- `AttentionQueue` — client/src/components/AttentionQueue.tsx

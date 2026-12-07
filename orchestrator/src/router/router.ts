@@ -1,6 +1,7 @@
 /**
  * Model Router (L2, ТЗ §9): manual | priority.
  * Fallback на 429/403/5xx/timeout, circuit breaker, события для UI-уведомлений.
+ * Quota-advisor (W13-002): проактивный выбор по квотным окнам в priority-режиме.
  * Smart Router (классификация задач) — отдельным нарядом после M3.
  */
 import {
@@ -8,12 +9,20 @@ import {
   type RouterEvent, type Attempt, ProviderError, RouterExhaustedError, ManualMappingMissingError,
 } from './types.ts';
 import { CircuitRegistry, type BreakerOpts } from './circuit.ts';
+import { rankCandidates, type QuotaTracker } from './quota.ts';
 
 export interface RouterConfig {
   mode: 'manual' | 'priority';
   manual?: Partial<Record<ModelRole, ModelRef>>;
   chain?: ModelRef[];
   breaker?: BreakerOpts;
+  /** Quota-advisor (W13-002): только priority-режим; manual не затрагивает. */
+  quota?: {
+    tracker: QuotaTracker;
+    /** Оценка задачи в % окна для runway-проверки. */
+    estimatedUsagePercent?: number;
+    now?: () => number;
+  };
 }
 
 export interface RouterResult {
@@ -41,7 +50,27 @@ export class ModelRouter {
       if (!ref) throw new ManualMappingMissingError(role);
       return [ref];
     }
-    return this.config.chain ?? [];
+    const chain = this.config.chain ?? [];
+    const q = this.config.quota;
+    if (!q || chain.length === 0) return chain;
+    const now = (q.now ?? Date.now)();
+    // Отчёт на провайдера (первый ref); нет данных → unknown-тир, не исключение.
+    const seen = new Set<string>();
+    const reports = [];
+    for (const ref of chain) {
+      if (seen.has(ref.provider)) continue;
+      seen.add(ref.provider);
+      reports.push(q.tracker.get(ref.provider) ?? { provider: ref.provider, billing: 'usage' as const, windows: [] });
+    }
+    const ranked = rankCandidates(reports, now, { estimatedUsagePercent: q.estimatedUsagePercent });
+    const deferred = new Set(ranked.deferred.map((d) => d.provider));
+    for (const d of ranked.deferred) {
+      this.onEvent({ type: 'quota_deferred', provider: d.provider, resumeAt: d.resumeAt });
+    }
+    const order = new Map(ranked.order.map((r, i) => [r.provider, i]));
+    return chain
+      .filter((ref) => !deferred.has(ref.provider))
+      .sort((a, b) => (order.get(a.provider) ?? 0) - (order.get(b.provider) ?? 0));
   }
 
   async execute(req: ChatRequest): Promise<RouterResult> {
@@ -68,6 +97,7 @@ export class ModelRouter {
         return { response, modelUsed: ref, attempts };
       } catch (e) {
         const pe = e instanceof ProviderError ? e : new ProviderError(String(e), 'network', ref.provider);
+        this.config.quota?.tracker.recordProviderError(ref.provider); // no-op: ошибка ≠ исчерпание квоты
         const opened = breaker.recordFailure();
         if (opened) this.onEvent({ type: 'provider_unavailable', provider: ref.provider, reason: String(pe.status) });
         attempts.push({ model: ref, ok: false, status: pe.status, error: pe.message });

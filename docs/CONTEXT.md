@@ -22,6 +22,26 @@
 Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
 холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
 
+## Волна W13_PATTERNS (2026-12-07)
+- Аппрув владельца (чат, опция all5_w13): все 5 clean-room карточек mjolnir →
+  approved-by-human (approvePattern ×5, patterns/_index.json). Очереди:
+  W13 = №1+№2; W14 = №3 verified-checkpoint-move + №5 agent-memory-hygiene;
+  №4 needs-attention-queue — с M10 (UI).
+- Наряд [W13-001](../.tickets/W13-001-fail-closed-review.md) — DONE: fail-closed
+  вердикт ревью (classifyReviewOutput + ReviewBase) + гейт 04 реализован
+  (CLEAN только сентинел, пустой ответ → FAILED, без ревьювера — явный SKIP);
+  10/10 тестов, включая subprocess-прогон гейта.
+- Наряд [W13-002](../.tickets/W13-002-quota-runway.md) — DONE: quota-runway
+  роутинг (окна/sustainable pace/runway/тиры/автопродолжение ≤16 часов) +
+  quota-advisor в ModelRouter (только priority; manual и режим без quota не
+  изменены); 14/14 новых тестов, router.test 7/7 зелёные.
+- Наряд [W13-003](../.tickets/W13-003-wave-docs.md) — DONE: docs волны
+  (API.md, limitations #2/#19/#21/#22, ROADMAP, claims, CHANGELOG).
+- Параллельность доказана dry-run planWave + LockMatrix: батчи
+  [W13-001 ∥ W13-002] → [W13-003]; реализация в основном дереве (worktree
+  без node_modules не позволяет гонять тесты — решение раскрыто в отчёте).
+- Проверено: полный suite 149/149, tsc OK, runner 10 гейтов PASS.
+
 ## Волна W09_M8 (2026-12-06)
 - Наряд [W09-001](../.tickets/W09-001-tech-writer.md) — DONE: Tech Writer пост-процессор, 8/8 тестов.
 - Наряд [W09-002](../.tickets/W09-002-honesty-gates.md) — DONE: гейты docs_claims + docs_no_hype.
@@ -76,26 +96,15 @@
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Волны W01–W11 закрыты; W12_RECON (2/2) закрыта.
-Следующая волна: M10 (Дизайн-Оркестратор, Монетизация, GTM, аналитика/бюджет) —
-старт по команде владельца. Перед M10 — решения владельца:
-1) аппрув clean-room карточек mjolnir (какие из 5 реализовывать; рекомендация
-[ГИПОТЕЗА]: fail-closed-review-verdict → гейт 04, quota-runway-routing → Router);
-2) тарифы/провайдер/матрица монетизации (MONETIZATION.md §5) — до аппрува
-billing-код не пишется.
-Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).
-Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
-Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
-
----
-Навигация: [Устав](PROJECT_CHARTER.md) · [Дизайн](DESIGN_SPECS.md) · [План](ROADMAP.md) ·
-[Состояние](CONTEXT.md) · [Ограничения](limitations.md) · [Приёмка](ADDENDUM_01_INTAKE.md) ·
-[ТЗ](../PROJECT_BRIEF.md)
- дереве.
-
-## Следующий шаг
-Волны W01 (6/6), W02 (2/2), W03 (3/3), W04 (3/3), W05_REBASE (3/3), W06_M5 (3/3) закрыты.
-Следующая волна: M10 (документация + GTM-автоблоки) — старт по команде владельца.
+Волны W01–W12 закрыты; W13_PATTERNS (3/3) закрыта.
+Следующая волна: W14 = карточка №3 verified-checkpoint-move (hot-swap) +
+№5 agent-memory-hygiene (MEMORY.md) — по очереди владельца all5_w13.
+Карточка №4 needs-attention-queue — вместе с M10 (UI).
+M10 (Дизайн-Оркестратор, Монетизация, GTM, аналитика/бюджет) — старт по команде
+владельца. Открытые решения владельца:
+1) тарифы/провайдер/Free/триал (MONETIZATION.md §5) — до аппрува billing-код
+   не пишется;
+2) старт M10.
 Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).
 Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.

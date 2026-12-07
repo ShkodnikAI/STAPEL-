@@ -39,7 +39,8 @@ export type RouterEvent =
   | { type: 'fallback_used'; from: ModelRef; to: ModelRef; reason: string }
   | { type: 'provider_unavailable'; provider: string; reason: string }
   | { type: 'provider_recovered'; provider: string }
-  | { type: 'attempt_skipped'; provider: string; reason: 'circuit_open' };
+  | { type: 'attempt_skipped'; provider: string; reason: 'circuit_open' }
+  | { type: 'quota_deferred'; provider: string; resumeAt?: number };
 
 export interface Attempt {
   model: ModelRef;

@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## Волна W13_PATTERNS (2026-12-07, вне очереди по решению владельца all5_w13)
+
+- Аппрув владельца: все 5 clean-room карточек mjolnir → approved-by-human (approvePattern ×5, patterns/_index.json + 5 yaml). Очереди: W13 = №1+№2, W14 = №3+№5, №4 — с M10.
+- Наряд №W13-003 (волна W13_PATTERNS, P1): docs волны — API.md (секции review-verdict и quota, 23 export), limitations #2/#19 обновлены + #21/#22 (SKIP гейта 04 без ревьювера; caller-supplied квоты, планировщик resume не реализован), ROADMAP (W13 DONE, W14 PENDING), claims.json 11 утверждений, CONTEXT — проверено: гейты 05/06/08/09/10, runner 10 гейтов PASS.
+- Наряд №W13-002 (волна W13_PATTERNS, P0): quota-runway роутинг (паттерн №2, clean-room) — окна квот, sustainable pace, runway с резервным полом 1%, тиры подписка→unknown→usage→без-runway, автопродолжение ≤16 часов, quota-advisor в ModelRouter (только priority; manual не затронут); ошибка провайдера квоту не меняет — проверено: quota.test 14/14, router.test 7/7, полный suite 149/149, tsc OK.
+- Наряд №W13-001 (волна W13_PATTERNS, P0): fail-closed вердикт ревью (паттерн №1, clean-room) — classifyReviewOutput (CLEAN только сентинел «No findings.», пустой ответ → FAILED, хвост ≤64 KiB) + ReviewBase (advance только на CLEAN, override с причинами базу не двигает) + гейт 04_ai_review реализован (без ревьювера — явный SKIP) — проверено: review-verdict.test 10/10 включая subprocess-прогон гейта, полный suite 149/149, tsc OK.
+- Параллельность волны доказана dry-run planWave + LockMatrix: батчи [W13-001 ∥ W13-002] → [W13-003] (непересекающиеся targets; общие docs вынесены в W13-003). Реализация в основном дереве: worktree без node_modules не позволяет гонять тесты.
+
 ## Волна W12_RECON (2026-12-07, вне очереди по запросу владельца)
 
 - Наряд №W12-002 (волна W12_RECON, P0): аппрув владельца модели монетизации зафиксирован — Устав §5 [ГИПОТЕЗА] → [ЧЕЛОВЕК]; создан docs/MONETIZATION.md (тарифы/матрица — черновик [ГИПОТЕЗА], цены/провайдер NEEDS_INFO); billing-код не тронут — проверено: гейты 05/06/08, runner 10 гейтов PASS.

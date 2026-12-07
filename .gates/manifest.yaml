@@ -20,7 +20,7 @@ gates:
     timeout_sec: 180
     severity: BLOCKING
     args: ["--role=reviewer", "--check=charters"]
-    description: "AI-ревью на соответствие Уставу и DESIGN_SPECS (ЗАГЛУШКА SKIP до M3)"
+    description: "AI-ревью fail-closed (реализован W13-001): CLEAN только сентинел «No findings.», пустой ответ → FAILED; без настроенного ревьювера — явный SKIP"
   - id: "05_docs_links"
     script: "05_docs_links.sh"
     timeout_sec: 30

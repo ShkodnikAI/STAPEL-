@@ -211,3 +211,32 @@
 - `ParallelOpts` — orchestrator/src/waves/parallel.ts
 - `ParallelResult` — orchestrator/src/waves/parallel.ts
 - `runWaveParallel` — orchestrator/src/waves/parallel.ts
+
+## orchestrator/src/gate-runner/review-verdict (W13-001)
+
+- `CLEAN_SENTINEL` — orchestrator/src/gate-runner/review-verdict.ts
+- `SYNTHESIS_LIMIT_BYTES` — orchestrator/src/gate-runner/review-verdict.ts
+- `VerdictKind` — orchestrator/src/gate-runner/review-verdict.ts
+- `ReviewVerdict` — orchestrator/src/gate-runner/review-verdict.ts
+- `classifyReviewOutput` — orchestrator/src/gate-runner/review-verdict.ts
+- `Finding` — orchestrator/src/gate-runner/review-verdict.ts
+- `OverrideEntry` — orchestrator/src/gate-runner/review-verdict.ts
+- `ReviewBase` — orchestrator/src/gate-runner/review-verdict.ts
+
+## orchestrator/src/router/quota (W13-002)
+
+- `RESERVE_FLOOR_PERCENT` — orchestrator/src/router/quota.ts
+- `SCORE_CAP` — orchestrator/src/router/quota.ts
+- `MAX_AUTO_RESUME_MS` — orchestrator/src/router/quota.ts
+- `RESUME_GRACE_MS` — orchestrator/src/router/quota.ts
+- `QuotaWindow` — orchestrator/src/router/quota.ts
+- `QuotaReport` — orchestrator/src/router/quota.ts
+- `windowRemainingPercent` — orchestrator/src/router/quota.ts
+- `windowScore` — orchestrator/src/router/quota.ts
+- `quotaScore` — orchestrator/src/router/quota.ts
+- `isExhausted` — orchestrator/src/router/quota.ts
+- `hasRunway` — orchestrator/src/router/quota.ts
+- `scheduleQuotaResume` — orchestrator/src/router/quota.ts
+- `RankResult` — orchestrator/src/router/quota.ts
+- `rankCandidates` — orchestrator/src/router/quota.ts
+- `QuotaTracker` — orchestrator/src/router/quota.ts

@@ -12,36 +12,36 @@
       "id": "fail-closed-review-verdict",
       "file": "fail-closed-review-verdict.yaml",
       "origin": "https://github.com/BrokkAi/mjolnir@41e4a970c871a269404872092eb28a3843824233:mj-review/src/verdict.rs",
-      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6)",
-      "status": "pending-human-approval"
+      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6); approved by владелец (чат Arena, опция all5_w13) at 2026-12-07",
+      "status": "approved-by-human"
     },
     {
       "id": "quota-runway-routing",
       "file": "quota-runway-routing.yaml",
       "origin": "https://github.com/BrokkAi/mjolnir@41e4a970c871a269404872092eb28a3843824233:mj-accounts/src/profile_scheduler.rs",
-      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6)",
-      "status": "pending-human-approval"
+      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6); approved by владелец (чат Arena, опция all5_w13) at 2026-12-07",
+      "status": "approved-by-human"
     },
     {
       "id": "verified-checkpoint-move",
       "file": "verified-checkpoint-move.yaml",
       "origin": "https://github.com/BrokkAi/mjolnir@41e4a970c871a269404872092eb28a3843824233:mj-checkpoint/src/archive.rs",
-      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6)",
-      "status": "pending-human-approval"
+      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6); approved by владелец (чат Arena, опция all5_w13) at 2026-12-07",
+      "status": "approved-by-human"
     },
     {
       "id": "needs-attention-queue",
       "file": "needs-attention-queue.yaml",
       "origin": "https://github.com/BrokkAi/mjolnir@41e4a970c871a269404872092eb28a3843824233:docs/src/content/docs/sessions.md",
-      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6)",
-      "status": "pending-human-approval"
+      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6); approved by владелец (чат Arena, опция all5_w13) at 2026-12-07",
+      "status": "approved-by-human"
     },
     {
       "id": "agent-memory-hygiene",
       "file": "agent-memory-hygiene.yaml",
       "origin": "https://github.com/BrokkAi/mjolnir@41e4a970c871a269404872092eb28a3843824233:AGENTS.md",
-      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6)",
-      "status": "pending-human-approval"
+      "legal": "clean-room: описание и собственная реализация; чужой код не копируется (B6); approved by владелец (чат Arena, опция all5_w13) at 2026-12-07",
+      "status": "approved-by-human"
     }
   ]
 }

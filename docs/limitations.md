@@ -57,11 +57,26 @@
     «ЧАСТИЧНО 2.80/5» по mjolnir читать с поправками docs/research/mjolnir-autopsy.md.
     Реализовано: npm-only as-is + честное раскрытие. НЕ реализовано: cargo/go
     as-is. Проверено: отдельные npm-прогоны на корне и в web/ mjolnir.
-19. Clean-room карточки mjolnir (5 шт., patterns/) — pending-human-approval:
-    описания механизмов, реализации в Стапеле НЕТ. Проверено: cleanRoomCheck
-    против исходников пройден, provenance repo@commit:file в _index.json.
-    Реализация — отдельными нарядами после аппрува владельца.
+19. Clean-room карточки mjolnir (5 шт., patterns/) — approved-by-human (владелец,
+    чат 2026-12-07, опция all5_w13). Реализованы №1 fail-closed-review-verdict
+    (W13-001) и №2 quota-runway-routing (W13-002); №3 verified-checkpoint-move и
+    №5 agent-memory-hygiene — очередь W14; №4 needs-attention-queue — с M10 (UI).
+    Проверено: cleanRoomCheck пройден, provenance repo@commit:file в _index.json,
+    approvePattern ×5. Аппрув карточки ≠ обязательство немедленной реализации.
 20. Монетизация: модель утверждена [ЧЕЛОВЕК] (W12-002), но тарифы, цены,
     платёжный провайдер и entitlement-матрица — черновик [ГИПОТЕЗА]/NEEDS_INFO
     (docs/MONETIZATION.md §5). Billing-код НЕ реализован. Проверено: текст
     MONETIZATION.md, Устав §5.
+21. Гейт 04_ai_review (W13-001): классификация выхода ревьювера реализована
+    (CLEAN только сентинел «No findings.», пустой ответ → FAILED, хвост ≤65536
+    байт). НЕ реализован сам вызов LLM-ревьювера: без настроенного выхода
+    (STAPEL_AI_REVIEW_OUTPUT / --output-file) гейт даёт явный SKIP exit 0 —
+    это НЕ проверка. ReviewBase хранится в памяти процесса, персистентность
+    базы между прогонами — отдельным нарядом. Проверено: review-verdict.test
+    10/10, включая subprocess-прогон гейта на реальных файлах.
+22. Quota-runway (W13-002): квотные отчёты подаются вызывающим (QuotaTracker.set),
+    авто-поллинг лимитов провайдеров НЕ реализован; автопродолжение после сброса
+    вычисляется (scheduleQuotaResume, окно ≤16 часов), но планировщик отложенного
+    запуска НЕ реализован — resumeAt возвращается как данные. Ошибка провайдера
+    квоту не меняет (recordProviderError — no-op). Проверено: quota.test 14/14,
+    router.test 7/7 без изменений поведения без quota-конфига.

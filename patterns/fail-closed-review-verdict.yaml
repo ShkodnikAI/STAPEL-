@@ -6,7 +6,7 @@ origin_commit: 41e4a970c871a269404872092eb28a3843824233
 origin_file: mj-review/src/verdict.rs
 origin_license: GPL-3.0-only
 legal: "clean-room: описание и собственная реализация; чужой код не копируется (B6)"
-status: pending-human-approval
+status: approved-by-human
 description: "Классификация ответа ревьювера fail-closed: чистым считается только явный сентинел; пустой ответ — FAILED; любой иной текст — findings с ограничением длины. База ревью двигается только после чистого вердикта; override с причинами базу не двигает и скрывает отклонённые findings от следующих ревью."
 provides:
   - "gate: 04_ai_review fail-closed verdict"

@@ -6,7 +6,7 @@ origin_commit: 41e4a970c871a269404872092eb28a3843824233
 origin_file: mj-accounts/src/profile_scheduler.rs
 origin_license: GPL-3.0-only
 legal: "clean-room: описание и собственная реализация; чужой код не копируется (B6)"
-status: pending-human-approval
+status: approved-by-human
 description: "Выбор провайдера по квотам: пулы окон (короткое/недельное) со временем сброса; sustainable pace = остаток / время до сброса; runway-проверка оцениваемой стоимости задачи; резервный пол процента; тиры подписка-с-запасом → unknown → pay-as-you-go → истощённые; автопродолжение после сброса только при надёжном времени сброса в пределах 16 ч; ошибка провайдера не считается доказательством исчерпания квоты."
 provides:
   - "router: quota-aware provider tiers"

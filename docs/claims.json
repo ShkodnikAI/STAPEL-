@@ -37,14 +37,24 @@
       "verified_by": "W12-001"
     },
     {
-      "claim": "5 clean-room карточек mjolnir pending-human-approval, код не копируется",
+      "claim": "5 clean-room карточек mjolnir approved-by-human (2026-12-07), код не копируется",
       "evidence": "patterns/_index.json",
-      "verified_by": "W12-001"
+      "verified_by": "W13-003"
     },
     {
       "claim": "Модель монетизации утверждена владельцем; тарифы — черновик NEEDS_INFO",
       "evidence": "docs/MONETIZATION.md",
       "verified_by": "W12-002"
+    },
+    {
+      "claim": "Гейт 04 fail-closed: CLEAN только сентинел «No findings.», пустой ответ ревьювера → FAILED",
+      "evidence": ".gates/04_ai_review.py",
+      "verified_by": "W13-001"
+    },
+    {
+      "claim": "Quota-runway роутинг: тиры и runway в ModelRouter; ошибка провайдера не меняет квоту",
+      "evidence": "orchestrator/src/router/quota.ts",
+      "verified_by": "W13-002"
     }
   ]
 }

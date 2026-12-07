@@ -18,7 +18,9 @@
 | W10_SKILLS (вне очереди) | Механизм скиллов (find/install/approve/use, MX-006) | DONE |
 | M9 | Параллельные worktree + матрица блокировок | DONE |
 | W12_RECON (вне очереди) | Разведка mjolnir (S2) + утверждение модели монетизации | DONE |
-| M10 | Дизайн-Оркестратор, Монетизация, GTM, аналитика/бюджет | PENDING |
+| W13_PATTERNS (вне очереди) | Карточки mjolnir №1 fail-closed-review (гейт 04) + №2 quota-runway (Router), аппрув всех 5 | DONE |
+| W14_PATTERNS | Карточки mjolnir №3 verified-checkpoint-move + №5 agent-memory-hygiene | PENDING |
+| M10 | Дизайн-Оркестратор, Монетизация, GTM, аналитика/бюджет (+ карточка №4 needs-attention-queue) | PENDING |
 | M11 | Приёмка на доработку: intake-worker, Реконструктор Устава, BASELINE, гейты 08–09 | [ГИПОТЕЗА] предложена |
 
 Рекомендация агента [ГИПОТЕЗА]: первый демо-цикл ограничить M1–M6; M7–M10 — после

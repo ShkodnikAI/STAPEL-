@@ -5,8 +5,9 @@
   "description": "Дизайн-Оркестратор: нормализация вывода движков в токены и карту компонентов.",
   "type": "module",
   "scripts": {
-    "test": "tsx --test src/design.test.ts",
-    "typecheck": "tsc --noEmit"
+    "test": "tsx --test src/design.test.ts src/server.test.ts",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx src/main.ts"
   },
   "dependencies": {},
   "devDependencies": {

@@ -41,11 +41,15 @@ export interface Totals {
 export class BudgetLedger {
   private records: UsageRecord[] = [];
 
-  record(r: Omit<UsageRecord, 'costUsd' | 'at'> & { costUsd?: number }): UsageRecord {
+  /**
+   * W15-004 amendment: опциональный at — replay журнала сохраняет исходные
+   * метки времени; без at поведение прежнее (метка ставится сейчас).
+   */
+  record(r: Omit<UsageRecord, 'costUsd' | 'at'> & { costUsd?: number; at?: string }): UsageRecord {
     const full: UsageRecord = {
       ...r,
       costUsd: r.costUsd ?? costFor(r.model, r.inputTokens, r.outputTokens),
-      at: new Date().toISOString(),
+      at: r.at ?? new Date().toISOString(),
     };
     this.records.push(full);
     return full;

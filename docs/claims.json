@@ -90,6 +90,26 @@
       "claim": "Entitlement-матрица и границы Free аппрувлены владельцем (2026-12-07); цены/провайдер/триал — NEEDS_INFO",
       "evidence": "docs/MONETIZATION.md",
       "verified_by": "M10-006"
+    },
+    {
+      "claim": "Очередь внимания в App: прочтение снимает только unread; сессии персистентны (localStorage) и импортируются fail-closed",
+      "evidence": "client/src/components/session-store.ts",
+      "verified_by": "W15-001"
+    },
+    {
+      "claim": "HTTP-сервис design-worker: POST /normalize, off-palette → 422 (brand guard), тело > 1 MiB → 413",
+      "evidence": "workers/design-worker/src/server.ts",
+      "verified_by": "W15-002"
+    },
+    {
+      "claim": "HTTP-сервис gtm-worker: /build только из verified claims, /check — honesty-проверка; exists инъектируется",
+      "evidence": "workers/gtm-worker/src/server.ts",
+      "verified_by": "W15-003"
+    },
+    {
+      "claim": "Бюджет-отчёт из реального append-only журнала usage (JSONL); replay сохраняет метки времени, повреждённая строка → ошибка",
+      "evidence": "orchestrator/src/budget/journal.ts",
+      "verified_by": "W15-004"
     }
   ]
 }

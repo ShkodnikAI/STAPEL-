@@ -1,20 +1,75 @@
 /**
- * App (L1): холст + инспектор + экспорт графа. Единственный источник истины графа —
- * docs/machine-graph.json (импорт без копии); правки живут в состоянии до экспорта.
- * Палитра — токены DESIGN_SPECS: graphite #1A1A1A, paper #F7F5F0, steel #8C8C8C, brass #D3A444.
+ * App (L1): холст + инспектор + экспорт графа + очередь внимания (W15-001).
+ * Единственный источник истины графа — docs/machine-graph.json (импорт без
+ * копии); правки живут в состоянии до экспорта. Сессии внимания — локальное
+ * состояние (localStorage + импорт/экспорт JSON); живой фид оркестратора не
+ * подключён (limitations #28). Палитра — токены DESIGN_SPECS: graphite
+ * #1A1A1A, paper #F7F5F0, steel #8C8C8C, brass #D3A444.
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MachineCanvas } from './canvas/MachineCanvas.tsx';
 import { BlockInspector } from './components/BlockInspector.tsx';
+import { AttentionQueue } from './components/AttentionQueue.tsx';
 import { loadGraph, nodeById, exportGraph, type MachineGraph } from './canvas/graph-utils.ts';
 import { applyConfigDraft } from './components/inspector.ts';
 import { toMlog } from './canvas/mlog-export.ts';
+import {
+  loadSessions,
+  saveSessions,
+  parseSessions,
+  serializeSessions,
+  openSession,
+  type SessionStorage,
+} from './components/session-store.ts';
+import type { SessionInfo } from './components/attention.ts';
 import defaultGraph from '../../docs/machine-graph.json';
+
+/** Вне браузера (SSR-smoke) localStorage нет — сессии живут только в памяти. */
+const storage: SessionStorage =
+  typeof localStorage !== 'undefined'
+    ? localStorage
+    : { getItem: () => null, setItem: () => {} };
+
+function download(name: string, content: string, type: string): void {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
 
 export function App() {
   const [graph, setGraph] = useState<MachineGraph>(() => loadGraph(defaultGraph));
   const [selected, setSelected] = useState<string | null>(null);
+  const [sessions, setSessions] = useState<SessionInfo[]>(() => loadSessions(storage));
+  const [currentSessionId, setCurrentSessionId] = useState<string | undefined>(undefined);
+  const sessionsFileRef = useRef<HTMLInputElement>(null);
   const node = selected ? nodeById(graph, selected) : null;
+
+  useEffect(() => {
+    saveSessions(storage, sessions);
+  }, [sessions]);
+
+  /** Открытие сессии: markRead снимает только unread (failed/вопросы остаются). */
+  const openSessionById = (id: string) => {
+    setCurrentSessionId(id);
+    setSessions((prev) => openSession(prev, id));
+  };
+
+  const importSessions = async (file: File) => {
+    try {
+      const parsed = parseSessions(JSON.parse(await file.text()));
+      if (parsed.errors.length > 0) {
+        alert('Импорт сессий отклонён:\n' + parsed.errors.join('\n'));
+        return;
+      }
+      setSessions(parsed.sessions);
+      setCurrentSessionId(undefined);
+    } catch (e) {
+      alert('Импорт сессий: ' + String(e));
+    }
+  };
 
   return (
     <div style={{ display: 'flex', height: '100vh', background: '#1A1A1A', color: '#F7F5F0', fontFamily: 'Inter, system-ui, sans-serif' }}>
@@ -26,6 +81,37 @@ export function App() {
         <p style={{ color: '#8C8C8C', fontSize: 12, marginTop: 0 }}>
           холст графа машины · профиль {graph.metadata.rigor_profile}
         </p>
+        <AttentionQueue
+          sessions={sessions}
+          currentId={currentSessionId}
+          onOpen={openSessionById}
+          onNext={openSessionById}
+        />
+        <div style={{ display: 'flex', gap: 8, margin: '8px 0 12px' }}>
+          <button
+            style={{ background: '#3A3A3A', color: '#F7F5F0', border: '1px solid #8C8C8C', padding: '6px 10px', cursor: 'pointer' }}
+            onClick={() => sessionsFileRef.current?.click()}
+          >
+            Импорт сессий (JSON)
+          </button>
+          <button
+            style={{ background: '#3A3A3A', color: '#F7F5F0', border: '1px solid #8C8C8C', padding: '6px 10px', cursor: 'pointer' }}
+            onClick={() => download('stapel-sessions.json', serializeSessions(sessions), 'application/json')}
+          >
+            Экспорт сессий
+          </button>
+          <input
+            ref={sessionsFileRef}
+            type="file"
+            accept="application/json,.json"
+            style={{ display: 'none' }}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void importSessions(file);
+              e.target.value = '';
+            }}
+          />
+        </div>
         <BlockInspector
           key={selected ?? 'none'}
           node={node}
@@ -39,14 +125,7 @@ export function App() {
         />
         <button
           style={{ marginTop: 12, background: '#D3A444', color: '#1A1A1A', border: 0, padding: '8px 12px', fontWeight: 700, cursor: 'pointer' }}
-          onClick={() => {
-            const blob = new Blob([exportGraph(graph)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `${graph.id}.json`;
-            a.click();
-            URL.revokeObjectURL(a.href);
-          }}
+          onClick={() => download(`${graph.id}.json`, exportGraph(graph), 'application/json')}
         >
           Экспорт графа (machine-graph-v1)
         </button>
@@ -54,12 +133,7 @@ export function App() {
           style={{ marginTop: 8, background: '#8C8C8C', color: '#1A1A1A', border: 0, padding: '8px 12px', fontWeight: 700, cursor: 'pointer' }}
           onClick={() => {
             try {
-              const blob = new Blob([toMlog(graph)], { type: 'text/plain' });
-              const a = document.createElement('a');
-              a.href = URL.createObjectURL(blob);
-              a.download = `${graph.id}.mlog`;
-              a.click();
-              URL.revokeObjectURL(a.href);
+              download(`${graph.id}.mlog`, toMlog(graph), 'text/plain');
             } catch (e) {
               alert(String(e));
             }

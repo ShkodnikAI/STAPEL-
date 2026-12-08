@@ -5,8 +5,9 @@
   "description": "GTM-копирайтинг с evidence. Только marketing/**, код и docs read-only.",
   "type": "module",
   "scripts": {
-    "test": "tsx --test src/gtm.test.ts",
-    "typecheck": "tsc --noEmit"
+    "test": "tsx --test src/gtm.test.ts src/server.test.ts",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx src/main.ts"
   },
   "dependencies": {},
   "devDependencies": {

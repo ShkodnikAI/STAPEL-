@@ -19,8 +19,10 @@
 - Тест компактности знака: marketing/brand/size-test.png (16/32/64/128 px).
 
 ## Чего нет (честно)
-Реализации кода, зависимостей, CI-прогонов в GitHub Actions, аутентификации,
-холста, роутера моделей. Полный реестр: [limitations.md](limitations.md).
+CI-прогонов в GitHub Actions; персистентности auth и HTTP-роутов; end-to-end
+приёмочного прогона «идея → сайт»; адаптеров дизайн-движков; живого фида сессий
+оркестратора в App; billing-кода (NEEDS_INFO); измеренных записей бюджета
+(журнал пуст до первого прогона). Полный реестр: [limitations.md](limitations.md).
 
 ## Волна M10 (2026-12-07)
 - Наряд [M10-001](../.tickets/M10-001-design-orchestrator.md) — DONE: Дизайн-Оркестратор
@@ -132,6 +134,32 @@
   lock-файлы client/orchestrator пусты (ML-пакетов нет), воспроизведено на чистом клоне.
 - НЕ проверено: runtime healthcheck PostgreSQL — в песочнице агента нет Docker
   (limitations.md #11; владелец принял статический критерий, W01-001 → DONE).
+- Наряд W01-006 — DONE: логотип в шапке README (распоряжение владельца).
+- Наряд [W01-004](../.tickets/W01-004-schema-validation.md) — DONE: валидатор схем, 7/7 тестов; devDeps typescript/tsx (amendment).
+- Наряд [W01-005](../.tickets/W01-005-first-gate.md) — DONE: gate-runner + гейт 01 с аргументами; 7/7 тестов; devDep yaml (amendment).
+- Наряд [W01-002](../.tickets/W01-002-auth-skeleton.md) — DONE: auth-скелет, 8/8 тестов; аппрув владельца в чате 2026-12-06.
+- Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
+
+## Следующий шаг
+Волны W01–W15 закрыты; M10 закрыт (5/6 нарядов DONE, M10-005 billing NEEDS_INFO).
+Техдолг M10 закрыт волной W15: attention в app.tsx, HTTP-сервисы design/gtm,
+реальный журнал бюджета (пуст до первого измеренного прогона).
+Открытые решения владельца (billing, MONETIZATION.md §5): цены Maker/Studio/
+intake_diagnosis + валюта, платёжный провайдер для RU, триал. Матрица и границы
+Free уже аппрувлены (2026-12-07); до цен/провайдера/триала billing-код не пишется.
+Следующие технические шаги (без аппрува владельца): приёмочный сценарий MVP
+«идея → сайт» (ТЗ §16) end-to-end — первая веха, которая наполнит журнал бюджета
+реальными записями; адаптеры дизайн-движков; живой фид сессий оркестратора в App;
+персистентность auth и HTTP-роуты (limitations #12).
+Metalogos: NEEDS_INFO — доступ от владельца (docs/METALOGOS_EXTENSIONS.md).
+Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
+Открытые решения владельца: [PROJECT_CHARTER.md](PROJECT_CHARTER.md) §7.
+
+---
+Навигация: [Устав](PROJECT_CHARTER.md) · [Дизайн](DESIGN_SPECS.md) · [План](ROADMAP.md) ·
+[Состояние](CONTEXT.md) · [Ограничения](limitations.md) · [Приёмка](ADDENDUM_01_INTAKE.md) ·
+[ТЗ](../PROJECT_BRIEF.md)
+инял статический критерий, W01-001 → DONE).
 - Наряд W01-006 — DONE: логотип в шапке README (распоряжение владельца).
 - Наряд [W01-004](../.tickets/W01-004-schema-validation.md) — DONE: валидатор схем, 7/7 тестов; devDeps typescript/tsx (amendment).
 - Наряд [W01-005](../.tickets/W01-005-first-gate.md) — DONE: gate-runner + гейт 01 с аргументами; 7/7 тестов; devDep yaml (amendment).

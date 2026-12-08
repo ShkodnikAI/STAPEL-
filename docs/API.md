@@ -308,3 +308,32 @@
 - `markRead` — client/src/components/attention.ts
 - `AttentionQueueProps` — client/src/components/AttentionQueue.tsx
 - `AttentionQueue` — client/src/components/AttentionQueue.tsx
+
+## client/src/components/session-store (W15-001)
+
+- `SESSIONS_STORAGE_KEY` — client/src/components/session-store.ts
+- `parseSessions` — client/src/components/session-store.ts
+- `serializeSessions` — client/src/components/session-store.ts
+- `openSession` — client/src/components/session-store.ts
+- `SessionStorage` — client/src/components/session-store.ts
+- `loadSessions` — client/src/components/session-store.ts
+- `saveSessions` — client/src/components/session-store.ts
+
+## workers/design-worker/src/server (W15-002)
+
+- `DesignServerOpts` — workers/design-worker/src/server.ts
+- `DesignServerHandle` — workers/design-worker/src/server.ts
+- `startDesignServer` — workers/design-worker/src/server.ts
+
+## workers/gtm-worker/src/server (W15-003)
+
+- `GtmServerOpts` — workers/gtm-worker/src/server.ts
+- `GtmServerHandle` — workers/gtm-worker/src/server.ts
+- `startGtmServer` — workers/gtm-worker/src/server.ts
+
+## orchestrator/src/budget/journal (W15-004)
+
+- `UsageJournalError` — orchestrator/src/budget/journal.ts
+- `validateUsageRecord` — orchestrator/src/budget/journal.ts
+- `UsageJournal` — orchestrator/src/budget/journal.ts
+- `replayLedger` — orchestrator/src/budget/journal.ts

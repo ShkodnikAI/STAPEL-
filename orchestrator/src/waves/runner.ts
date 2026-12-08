@@ -6,6 +6,7 @@
  */
 import { MarkdownMemory } from '../memory/markdown.ts';
 import { BudgetLedger, BudgetGuard, type Budget } from '../budget/ledger.ts';
+import type { UsageJournal } from '../budget/journal.ts';
 import type { WaveTicket } from './planner.ts';
 import type { ModelRef, ModelRole } from '../router/types.ts';
 
@@ -41,7 +42,8 @@ export interface WaveReport {
 }
 
 export class WaveRunner {
-  constructor(private opts: { memory: MarkdownMemory; ledger: BudgetLedger; onEvent?: (e: RunnerEvent) => void }) {}
+  /** journal (W15-004): опциональная персистентность usage — append-only JSONL. */
+  constructor(private opts: { memory: MarkdownMemory; ledger: BudgetLedger; journal?: UsageJournal; onEvent?: (e: RunnerEvent) => void }) {}
 
   async runWave(waveId: string, order: WaveTicket[], steps: Map<string, StepSpec>): Promise<WaveReport> {
     const entries: WaveEntry[] = [];
@@ -66,11 +68,12 @@ export class WaveRunner {
         try {
           const out = await step.run(attempt);
           if (out.model) {
-            this.opts.ledger.record({
+            const rec = this.opts.ledger.record({
               ticketId: t.id, waveId, project: 'stapel',
               model: out.model, role: out.role ?? 'coder',
               inputTokens: out.inputTokens ?? 0, outputTokens: out.outputTokens ?? 0,
             });
+            this.opts.journal?.append(rec);
           }
           this.opts.memory.appendJournal(`wave ${waveId} step ${t.id} attempt ${attempt}: DONE`);
           const post = out.model ? guard.check(budget, { ticketId: t.id }) : { exceeded: false as const, reason: undefined };

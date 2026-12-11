@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 62">
-  <title>Stapel — знак (угловая S, латунь)</title>
-  <g fill="#D3A444">
-    <path d="M24 0 H84 L70 14 H24 Z"/>
-    <path d="M24 0 L38 14 L28 24 H14 V10 Z"/>
-    <path d="M14 24 H74 V38 H14 Z"/>
-    <path d="M74 24 L84 34 V48 H70 L60 38 Z"/>
-    <path d="M14 48 H84 V62 H0 Z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 112" fill="none">
+  <title>STAPEL — hexagonal modular S mark</title>
+  <!-- Outer hex -->
+  <path fill="#D3A444" d="M52 4 L96 30 L96 82 L52 108 L8 82 L8 30 Z"/>
+  <!-- Inner dark to create frame -->
+  <path fill="#1A1A1A" d="M52 16 L84 35 L84 77 L52 96 L20 77 L20 35 Z"/>
+  <!-- Upper link -->
+  <path fill="#D3A444" d="M32 34 H72 L66 46 H44 L48 54 H70 L64 66 H32 V54 H54 L50 46 H32 Z"/>
+  <!-- Lower interlocking link -->
+  <path fill="#D3A444" d="M36 50 H68 L64 58 H46 L50 66 H72 V78 H36 L44 66 H62 L66 58 H36 Z"/>
 </svg>

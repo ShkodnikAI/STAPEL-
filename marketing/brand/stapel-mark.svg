@@ -1,11 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 125" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 144" fill="none">
   <title>STAPEL mark</title>
   <!-- Outer hex -->
-  <path fill="#D3A444" d="M54 0 L108 31.18 L108 93.54 L54 124.72 L0 93.54 L0 31.18 Z"/>
-  <!-- Inner hex (frame) -->
-  <path fill="#1A1A1A" d="M54 14 L94 37.1 L94 87.62 L54 110.72 L14 87.62 L14 37.1 Z"/>
-  <!-- Upper link -->
-  <path fill="#D3A444" d="M34 38 H78 L72 50 H48 L52 58 H76 L70 70 H34 V58 H58 L54 50 H34 Z"/>
-  <!-- Lower interlocking link -->
-  <path fill="#D3A444" d="M38 54 H74 L70 62 H50 L54 70 H78 V82 H38 L46 70 H66 L70 62 H38 Z"/>
+  <path fill="#D3A444" d="M62 0 L124 35.8 L124 107.4 L62 143.2 L0 107.4 L0 35.8 Z"/>
+  <!-- Inner hex (negative) -->
+  <path fill="#000000" d="M62 22 L102 45.2 L102 97.8 L62 121 L22 97.8 L22 45.2 Z"/>
+  <!-- Interlocking S -->
+  <path fill="#D3A444" d="
+    M36 40
+    H88
+    L82 52
+    H50
+    L54 62
+    H90
+    L84 74
+    H40
+    V62
+    H72
+    L68 52
+    H36
+    Z
+    M40 68
+    H84
+    L78 80
+    H46
+    L50 90
+    H92
+    V102
+    H36
+    L44 90
+    H76
+    L80 80
+    H40
+    Z"/>
 </svg>

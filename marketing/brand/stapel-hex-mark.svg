@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>STAPEL — hexagonal modular S mark</title>
+  <!-- Outer hexagon -->
+  <path d="M60 8 L104 34 L104 86 L60 112 L16 86 L16 34 Z" fill="#D3A444"/>
+  <!-- Inner cut for S formed by two interlocking modules -->
+  <path d="M42 38 L78 38 L78 52 L54 52 L54 68 L78 68 L78 82 L42 82 L42 68 L66 68 L66 52 L42 52 Z" fill="#1A1A1A"/>
+  <!-- Refined two-link interlocking S geometry inside hex -->
+  <path d="M48 42 H72 V50 H56 V58 H72 V66 H48 V58 H64 V50 H48 Z" fill="#1A1A1A"/>
+</svg>

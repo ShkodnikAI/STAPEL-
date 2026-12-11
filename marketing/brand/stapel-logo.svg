@@ -1,83 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" fill="none">
   <title>STAPEL</title>
   
-  <!-- Background (dark) -->
-  <rect width="600" height="200" fill="#000000"/>
+  <!-- Dark background -->
+  <rect width="640" height="200" fill="#000000"/>
   
-  <!-- === HEX MARK === -->
-  <g transform="translate(40, 38)">
+  <!-- HEX MARK -->
+  <g transform="translate(48, 30)">
     <!-- Outer hexagon -->
+    <path fill="#D3A444" d="M70 0 L140 40.41 L140 121.23 L70 161.64 L0 121.23 L0 40.41 Z"/>
+    
+    <!-- Inner hexagon (creates frame thickness) -->
+    <path fill="#000000" d="M70 18 L122 48.3 L122 113.34 L70 143.64 L18 113.34 L18 48.3 Z"/>
+    
+    <!-- The S formed by two interlocking modules -->
+    <!-- This is a continuous S path with modular character -->
     <path fill="#D3A444" d="
-      M62 0 
-      L124 35.8 
-      L124 107.4 
-      L62 143.2 
-      L0 107.4 
-      L0 35.8 
-      Z"/>
-    
-    <!-- Inner cut creating the S (negative space) -->
-    <path fill="#000000" d="
-      M62 22
-      L102 45.2
-      L102 97.8
-      L62 121
-      L22 97.8
-      L22 45.2
-      Z"/>
-    
-    <!-- The interlocking S shape (two modules) -->
-    <path fill="#D3A444" fill-rule="evenodd" d="
-      M38 42
-      H90
-      C96 42 100 48 100 54
-      L100 62
-      C100 68 96 72 90 72
-      H58
-      L62 80
+      M42 46
+      H98
+      L92 60
+      H56
+      L60 72
+      H100
+      L94 86
+      H46
+      V72
+      H80
+      L76 60
+      H42
+      Z
+      
+      M46 80
       H94
-      C102 80 108 86 108 94
-      L108 102
-      C108 110 102 116 94 116
-      H38
-      C30 116 24 110 24 102
-      L24 94
-      C24 86 30 80 38 80
-      H70
-      L66 72
-      H34
-      C26 72 20 66 20 58
-      L20 50
-      C20 44 26 42 32 42
-      H38
-      Z
-      M48 52
-      H84
-      L84 62
+      L88 94
       H52
-      L48 52
-      Z
-      M48 90
-      H84
-      L84 100
-      H52
-      L48 90
+      L56 106
+      H102
+      V120
+      H42
+      L50 106
+      H86
+      L90 94
+      H46
       Z"/>
   </g>
   
-  <!-- STAPEL wordmark -->
-  <g fill="#8C8C8C" transform="translate(210, 58)">
+  <!-- WORDMARK -->
+  <g fill="#A0A0A0" transform="translate(230, 55)">
     <!-- S -->
-    <path d="M0 0 H42 V12 H14 V28 H42 V72 H0 V60 H28 V44 H0 Z"/>
+    <path d="M0 0 H48 V14 H16 V32 H48 V80 H0 V66 H32 V48 H0 Z"/>
     <!-- T -->
-    <path d="M58 0 H108 V12 H90 V72 H76 V12 H58 Z"/>
+    <path d="M66 0 H122 V14 H102 V80 H86 V14 H66 Z"/>
     <!-- A -->
-    <path d="M122 72 L142 0 H158 L178 72 H160 L154 52 H146 L140 72 Z M148 40 H152 L150 22 Z" fill-rule="evenodd"/>
+    <path d="M138 80 L162 0 H180 L204 80 H182 L174 56 H168 L160 80 Z M170 44 H176 L173 24 Z" fill-rule="evenodd"/>
     <!-- P -->
-    <path d="M194 0 H232 L246 12 V36 L232 48 H210 V72 H194 Z M210 12 H230 L234 16 V32 L230 36 H210 Z" fill-rule="evenodd"/>
+    <path d="M220 0 H264 L280 14 V40 L264 54 H240 V80 H220 Z M240 14 H262 L268 18 V36 L262 40 H240 Z" fill-rule="evenodd"/>
     <!-- E -->
-    <path d="M262 0 H310 V12 H278 V30 H304 V42 H278 V60 H310 V72 H262 Z"/>
+    <path d="M296 0 H352 V14 H316 V34 H344 V48 H316 V66 H352 V80 H296 Z"/>
     <!-- L -->
-    <path d="M326 0 H342 V60 H380 V72 H326 Z"/>
+    <path d="M370 0 H390 V66 H434 V80 H370 Z"/>
   </g>
 </svg>

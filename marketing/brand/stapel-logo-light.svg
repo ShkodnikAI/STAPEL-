@@ -1,19 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" fill="none">
-  <title>STAPEL — light lockup (hex modular S)</title>
-  <!-- Hexagonal mark -->
-  <g transform="translate(28, 28)">
-    <path fill="#A87F2F" d="M52 4 L96 30 L96 82 L52 108 L8 82 L8 30 Z"/>
-    <path fill="#F7F5F0" d="M52 16 L84 35 L84 77 L52 96 L20 77 L20 35 Z"/>
-    <path fill="#A87F2F" d="M32 34 H72 L66 46 H44 L48 54 H70 L64 66 H32 V54 H54 L50 46 H32 Z"/>
-    <path fill="#A87F2F" d="M36 50 H68 L64 58 H46 L50 66 H72 V78 H36 L44 66 H62 L66 58 H36 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" fill="none">
+  <title>STAPEL light</title>
+  <g transform="translate(40, 38)">
+    <path fill="#A87F2F" d="M62 0 L124 35.8 L124 107.4 L62 143.2 L0 107.4 L0 35.8 Z"/>
+    <path fill="#F7F5F0" d="M62 22 L102 45.2 L102 97.8 L62 121 L22 97.8 L22 45.2 Z"/>
+    <path fill="#A87F2F" d="M36 40 H88 L82 52 H50 L54 62 H90 L84 74 H40 V62 H72 L68 52 H36 Z M40 68 H84 L78 80 H46 L50 90 H92 V102 H36 L44 90 H76 L80 80 H40 Z"/>
   </g>
-  <rect x="160" y="48" width="2" height="64" fill="#1A1A1A" opacity="0.35"/>
-  <g fill="#1A1A1A" transform="translate(190, 52)">
-    <path d="M0 0 H36 V10 H12 V22 H36 V56 H0 V46 H24 V34 H0 Z"/>
-    <path d="M50 0 H90 V10 H75 V56 H65 V10 H50 Z"/>
-    <path d="M104 56 L118 0 H130 L144 56 H132 L128 42 H116 L112 56 Z M120 32 H124 L122 18 Z" fill-rule="evenodd"/>
-    <path d="M158 0 H188 L198 10 V26 L188 36 H168 V56 H158 Z M168 10 H186 L188 12 V24 L186 26 H168 Z" fill-rule="evenodd"/>
-    <path d="M212 0 H250 V10 H222 V23 H246 V33 H222 V46 H250 V56 H212 Z"/>
-    <path d="M264 0 H274 V46 H302 V56 H264 Z"/>
+  <g fill="#1A1A1A" transform="translate(210, 58)">
+    <path d="M0 0 H42 V12 H14 V28 H42 V72 H0 V60 H28 V44 H0 Z"/>
+    <path d="M58 0 H108 V12 H90 V72 H76 V12 H58 Z"/>
+    <path d="M122 72 L142 0 H158 L178 72 H160 L154 52 H146 L140 72 Z M148 40 H152 L150 22 Z" fill-rule="evenodd"/>
+    <path d="M194 0 H232 L246 12 V36 L232 48 H210 V72 H194 Z M210 12 H230 L234 16 V32 L230 36 H210 Z" fill-rule="evenodd"/>
+    <path d="M262 0 H310 V12 H278 V30 H304 V42 H278 V60 H310 V72 H262 Z"/>
+    <path d="M326 0 H342 V60 H380 V72 H326 Z"/>
   </g>
 </svg>

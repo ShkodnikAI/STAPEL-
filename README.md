@@ -1,7 +1,7 @@
 # STAPEL (Стапель)
 
 <p align="center">
-  <img src="marketing/brand/stapel-logo.svg" alt="Stapel — Стапель" width="420">
+  <img src="marketing/brand/stapel-logo.png" alt="Stapel — Стапель" width="420">
 </p>
 
 Персональная фабрика софта: визуальная среда сборки AI-агентов, доводящая идею

@@ -110,6 +110,31 @@
       "claim": "Бюджет-отчёт из реального append-only журнала usage (JSONL); replay сохраняет метки времени, повреждённая строка → ошибка",
       "evidence": "orchestrator/src/budget/journal.ts",
       "verified_by": "W15-004"
+    },
+    {
+      "claim": "Runtime Metalogos запинен на v0.42.0 (SHA256 9fba6295e7c1…), intake сверяет SHA256SUMS и фактический хеш бинаря",
+      "evidence": "scripts/fetch-mlog.sh",
+      "verified_by": "W16-001"
+    },
+    {
+      "claim": "MX-001…006 сверены живыми прогонами mlog 0.42.0 (md-память, wave-планы, skill-реестр, graph round-trip)",
+      "evidence": "docs/METALOGOS_EXTENSIONS.md",
+      "verified_by": "W16-004"
+    },
+    {
+      "claim": "Наряды ticket-v1 проецируются в закрытую схему волн ADR-0235 и планируются нативным mlog wave plan/report; без MLOG_BIN работает локальный планировщик",
+      "evidence": "orchestrator/src/waves/mlog-wave.ts",
+      "verified_by": "W16-002"
+    },
+    {
+      "claim": "Фронтматтер SKILL.md пишется YAML (name/description) и читается реестром Metalogos; исторические JSON-фронтматтеры остаются читаемыми",
+      "evidence": "orchestrator/src/skills/registry.ts",
+      "verified_by": "W16-003"
+    },
+    {
+      "claim": "Схема холста machine-graph-v1 НЕ совместима с экспортом ADR-0236: mlog отвергает docs/machine-graph.json ([GRAPH_VERSION]); решение за владельцем",
+      "evidence": "docs/METALOGOS_EXTENSIONS.md",
+      "verified_by": "W16-005"
     }
   ]
 }

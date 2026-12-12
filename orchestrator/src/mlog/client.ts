@@ -62,4 +62,42 @@ export class MlogClient {
   auditSource(source: string): Promise<MlogResult> {
     return this.withSource(source, (f) => this.exec(['audit', f]));
   }
+
+  /**
+   * MX-003 (наряд mlog №1063, ADR-0235): план волны по carrier-файлу.
+   * Код возврата: 0 planned / 1 refusal / 2 usage / 3 planned-but-PAUSED.
+   */
+  wavePlan(carrier: string, extra: string[] = []): Promise<MlogResult> {
+    return this.exec(['wave', 'plan', carrier, ...extra]);
+  }
+  /** MX-003: отчёт волны в Markdown. */
+  waveReport(carrier: string, name: string, extra: string[] = []): Promise<MlogResult> {
+    return this.exec(['wave', 'report', carrier, '--name', name, ...extra]);
+  }
+
+  /**
+   * MX-006 (наряд mlog №1067): реестр скиллов Metalogos. Ставимся в
+   * METALOGOS_SKILL_REGISTRY (путь задаёт вызывающий), бинарь пишет packs рядом.
+   */
+  skillAdd(pack: string): Promise<MlogResult> {
+    return this.exec(['skill', 'add', pack]);
+  }
+  skillFind(query: string): Promise<MlogResult> {
+    return this.exec(['skill', 'find', query]);
+  }
+  skillApprove(name: string, actor: string): Promise<MlogResult> {
+    return this.exec(['skill', 'approve', name, '--actor', actor]);
+  }
+  skillList(): Promise<MlogResult> {
+    return this.exec(['skill', 'list']);
+  }
+
+  /** MX-005 (наряд mlog №1065, ADR-0236): экспорт графа машины в .mlog flows. */
+  graphCompile(graphFile: string, outFile: string): Promise<MlogResult> {
+    return this.exec(['graph', 'compile', graphFile, '--out', outFile]);
+  }
+  graphParse(mlogFile: string, outFile: string): Promise<MlogResult> {
+    return this.exec(['graph', 'parse', mlogFile, '--out', outFile]);
+  }
+
 }

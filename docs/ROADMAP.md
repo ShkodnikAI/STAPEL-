@@ -22,6 +22,7 @@
 | W14_PATTERNS (вне очереди) | Карточки mjolnir №3 verified-checkpoint-move + №5 agent-memory-hygiene | DONE |
 | M10 | Дизайн-Оркестратор, GTM, аналитика/бюджет (+ карточка №4 needs-attention-queue); Монетизация — матрица аппрувлена, billing NEEDS_INFO | DONE (billing NEEDS_INFO) |
 | W15 (вне очереди) | Техдолг M10: attention → app.tsx, HTTP-сервисы design/gtm, реальный журнал бюджета | DONE |
+| W16 (вне очереди) | Сверка Metalogos 0.42.0: пин intake, MX-001…006 проверены, проектор нарядов → ADR-0235, SKILL.md читаемый mlog; MX-007/MX-008 заведены | DONE (W16-005 NEEDS_INFO) |
 | M11 | Приёмка на доработку: intake-worker, Реконструктор Устава, BASELINE, гейты 08–09 | [ГИПОТЕЗА] предложена |
 
 Рекомендация агента [ГИПОТЕЗА]: первый демо-цикл ограничить M1–M6; M7–M10 — после

@@ -2,8 +2,12 @@
 # Intake runtime Metalogos: pin tag + SHA256, сверка, бинарь вне git.
 # Использование: bash scripts/fetch-mlog.sh [MLOG_DIR]   (по умолчанию ../mlog-dist)
 set -euo pipefail
-TAG="v0.40.2"
-SHA256="f828a286589b9db525b470478e9a1d42a0f4411b588a09277161d6147c45a688"
+# v0.42.0 (source commit 4b1eadbde89b, 2026-12-11) — первый пин, в который вошли все
+# строки MX-001…MX-006 из docs/METALOGOS_EXTENSIONS.md: №1061 (MX-001) и №1065 (MX-005)
+# вышли ещё в 0.41.0, №1062 (MX-002), №1063 (MX-003), №1064 (MX-004), №1067 (MX-006) —
+# в 0.42.0. Прежний пин v0.40.2 (2026-11-29) не содержал ни одной из этих строк.
+TAG="v0.42.0"
+SHA256="9fba6295e7c12aae3c8c8c5dac2d3f68131c6af0e301f8c9718954d4245e9806"
 DIR="${1:-${MLOG_DIR:-$(cd "$(dirname "$0")/.." && pwd)/../mlog-dist}}"
 mkdir -p "$DIR"
 BASE="https://github.com/ShkodnikAI/Metalogos-/releases/download/${TAG}"

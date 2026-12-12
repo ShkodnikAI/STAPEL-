@@ -21,10 +21,10 @@ const LEAK = `pattern Send(data: String) -> String {
 }
 `;
 
-test('version: релизный pin 0.40.2', { skip }, async () => {
+test('version: релизный pin 0.42.0 (W16-001: все строки MX-001…006 в пине)', { skip }, async () => {
   const r = await client().version();
   assert.equal(r.code, 0);
-  assert.ok(r.stdout.includes('0.40.2'), r.stdout);
+  assert.ok(r.stdout.includes('0.42.0'), r.stdout);
 });
 
 test('run: flow исполняется в mlog', { skip }, async () => {

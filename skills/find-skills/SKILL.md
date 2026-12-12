@@ -1,24 +1,20 @@
 ---
-{
-  "id": "find-skills",
-  "name": "find-skills",
-  "description": "Meta-skill for skill discovery: teaches the agent to use the Skills CLI (npx skills find/add/update) mid-task; package manager client for the open agent skills ecosystem (skills.sh).",
-  "triggers": [
-    "find skill",
-    "search skills",
-    "skill discovery",
-    "npx skills",
-    "extend capabilities"
-  ],
-  "origin": {
-    "repo": "https://github.com/vercel-labs/skills",
-    "commit": "773fb2c7bbf16781670a3520affc4abd0c6151ae",
-    "path": "skills/find-skills/SKILL.md"
-  },
-  "license": "unknown",
-  "status": "pending-human-approval",
-  "sha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
-}
+id: "find-skills"
+name: "find-skills"
+description: "Meta-skill for skill discovery: teaches the agent to use the Skills CLI (npx skills find/add/update) mid-task; package manager client for the open agent skills ecosystem (skills.sh)."
+triggers:
+  - "find skill"
+  - "search skills"
+  - "skill discovery"
+  - "npx skills"
+  - "extend capabilities"
+origin:
+  repo: "https://github.com/vercel-labs/skills"
+  commit: "773fb2c7bbf16781670a3520affc4abd0c6151ae"
+  path: "skills/find-skills/SKILL.md"
+license: "unknown"
+status: "pending-human-approval"
+sha256: "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
 ---
 ---
 name: find-skills

@@ -337,3 +337,32 @@
 - `validateUsageRecord` — orchestrator/src/budget/journal.ts
 - `UsageJournal` — orchestrator/src/budget/journal.ts
 - `replayLedger` — orchestrator/src/budget/journal.ts
+
+## orchestrator/src/mlog/client (W16-001, W16-002)
+
+Методы `MlogClient` поверх CLI 0.42.0 (экспорт класса уже перечислен выше):
+`wavePlan`, `waveReport` (MX-003), `skillAdd`, `skillFind`, `skillApprove`, `skillList`
+(MX-006), `graphCompile`, `graphParse` (MX-005).
+
+## orchestrator/src/waves/mlog-wave (W16-002)
+
+- `MLOG_WAVE_FIELDS` — orchestrator/src/waves/mlog-wave.ts
+- `MlogWaveStatus` — orchestrator/src/waves/mlog-wave.ts
+- `MlogPauseReason` — orchestrator/src/waves/mlog-wave.ts
+- `MlogWaveTicket` — orchestrator/src/waves/mlog-wave.ts
+- `TicketSource` — orchestrator/src/waves/mlog-wave.ts
+- `UsageSource` — orchestrator/src/waves/mlog-wave.ts
+- `ProjectOpts` — orchestrator/src/waves/mlog-wave.ts
+- `projectWaveTickets` — orchestrator/src/waves/mlog-wave.ts
+- `unprojectStatus` — orchestrator/src/waves/mlog-wave.ts
+- `MlogWavePlan` — orchestrator/src/waves/mlog-wave.ts
+- `WaveCall` — orchestrator/src/waves/mlog-wave.ts
+- `parseWaveError` — orchestrator/src/waves/mlog-wave.ts
+- `AttemptEvent` — orchestrator/src/waves/mlog-wave.ts
+- `MlogWaveRuntime` — orchestrator/src/waves/mlog-wave.ts
+
+## orchestrator/src/skills/registry (W16-003)
+
+Фронтматтер SKILL.md: запись YAML (`name:`/`description:` читаются реестром Metalogos),
+чтение обеих форм — YAML и исторической JSON. Экспорты `parseSkillMd`, `renderSkillMd`
+перечислены в секции W10-001 выше; поведение изменено нарядом W16-003.

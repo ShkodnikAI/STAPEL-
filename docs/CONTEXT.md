@@ -1,6 +1,6 @@
 # CONTEXT — сжатое состояние проекта
 
-Обновлён: 2026-12-13, волна W16 (сверка Metalogos 0.42.0). Для модели: этот файл + нужный срез docs + тело наряда.
+Обновлён: 2026-12-13, волна W17 (техдолг: персистентность auth + HTTP-роуты, фид сессий, живой фид в App). Для модели: этот файл + нужный срез docs + тело наряда.
 
 ## Что есть
 - Репозиторий-скелет по Разделу 5 ТЗ: 4 уровня, 7 изолированных воркеров, компаньон.
@@ -19,10 +19,55 @@
 - Тест компактности знака: marketing/brand/size-test.png (16/32/64/128 px).
 
 ## Чего нет (честно)
-CI-прогонов в GitHub Actions; персистентности auth и HTTP-роутов; end-to-end
-приёмочного прогона «идея → сайт»; адаптеров дизайн-движков; живого фида сессий
-оркестратора в App; billing-кода (NEEDS_INFO); измеренных записей бюджета
-(журнал пуст до первого прогона). Полный реестр: [limitations.md](limitations.md).
+CI-прогонов в GitHub Actions; end-to-end приёмочного прогона «идея → сайт»;
+адаптеров дизайн-движков; billing-кода (NEEDS_INFO); измеренных записей бюджета
+(журнал пуст до первого прогона); разделения фида сессий по пользователям (фид
+глобальный, без auth) и его персистентности; клиентской формы AuthGate,
+подключённой к HTTP-роутам auth. Полный реестр: [limitations.md](limitations.md).
+
+## Волна W17 (2026-12-13, техдолг по решению владельца)
+- Наряд [W17-001](../.tickets/W17-001-auth-persistence-http.md) — DONE:
+  персистентность auth (JSON-файлы, атомарная запись tmp+fsync+rename, fail-closed
+  загрузка PERSIST_LOAD_FAILED) + HTTP-роуты startAuthServer: POST
+  /auth/register|login|logout, GET /auth/me; cookie HttpOnly+SameSite=Lax,
+  серверная инвалидация; 409/401/400/413/404/405 детерминированы; main.ts
+  (PORT 8783, STAPEL_AUTH_DIR → .data/auth вне git); UserStore/SessionStore
+  расширены аддитивно (seed/onChange/records), in-memory дефолт сохранён —
+  проверено: persist.test 11/11, server.test 12/12, auth.test 8/8 без изменений,
+  интеграционный smoke по HTTP, на диске только scrypt-хеш.
+- Наряд [W17-002](../.tickets/W17-002-session-feed.md) — DONE: SessionFeed —
+  реестр состояний (контракт L1 attention.ts) + append-only журнал с монотонным
+  seq (cap 1000); transition в read только из unread; applyRouterEvent пишет все
+  5 типов RouterEvent (MX-002) без изменения состояния; routerFeedBridge
+  (NOT_FOUND проглатывается, onExhausted → failed); startSessionServer: GET
+  /sessions {sessions,seq}, GET /events?since=N, POST /sessions,
+  /sessions/transition, /sessions/router-event; main.ts (PORT 8784, in-memory) —
+  проверено: feed.test 13/13 (2 интеграционных на реальном ModelRouter:
+  fallback_used виден в фиде, exhausted → failed), server.test 11/11.
+- Наряд [W17-003](../.tickets/W17-003-client-live-feed.md) — DONE: живой фид в
+  App — client feed.ts (pollFeed/parseFeedSnapshot/mergeFeedSessions, транспорт
+  инъектируется, fail-closed: unreachable/invalid не роняют App); app.tsx: опрос
+  VITE_FEED_URL (дефолт /api/sessions) каждые 5 секунд, индикатор «фид: live/off»,
+  AttentionQueue на слитом списке, read-overlay при открытии фидовой сессии;
+  vite dev-proxy /api → ORCH_SESSIONS_URL (127.0.0.1:8784); attention.ts и
+  session-store.ts не тронуты — проверено: feed.test 8/8, client 39/39, tsc
+  чистый, vite build зелёный.
+- Наряд [W17-004](../.tickets/W17-004-w16-005-decision-record.md) — DONE:
+  решение владельца по W16-005 (вариант B, «Металогос расширен», чат 2026-12-13)
+  зафиксировано + fail-closed сверка: релиза с расширением нет (последний
+  v0.42.0 от 2026-12-11; issues MX-007 — 0; коммиты main после тега — N1 specs),
+  W16-005 остаётся NEEDS_INFO до релиза; схема/граф/экспорт не изменены.
+- Наряд [W17-005](../.tickets/W17-005-wave-docs.md) — DONE: docs волны —
+  API.md (+36 export), claims.json 35 (+8), limitations #1/#12/#13/#16/#28/#29
+  приведены к факту, ROADMAP (W17 DONE), METALOGOS_EXTENSIONS MX-007 (решение B +
+  сверка), CHANGELOG, README.
+- Проверено: orchestrator 247/247 с MLOG_BIN (229 pass / 18 skip без него),
+  client 39/39, design 18, gtm 19, autopsy 13, docs 8, companion 6; tsc
+  оркестратора и клиента чистый; runner 11 гейтов PASS.
+- Параллельность волны доказана dry-run planWave + LockMatrix: батчи
+  [W17-001 ∥ W17-002 ∥ W17-004] → [W17-003] → [W17-005] (непересекающиеся
+  targets). Реализация в основном дереве — то же решение, что в W13–W15 (worktree
+  без node_modules не позволяет гонять тесты).
 
 ## Волна M10 (2026-12-07)
 - Наряд [M10-001](../.tickets/M10-001-design-orchestrator.md) — DONE: Дизайн-Оркестратор
@@ -141,20 +186,21 @@ CI-прогонов в GitHub Actions; персистентности auth и HT
 - Наряд [W01-003](../.tickets/W01-003-artifacts-storage.md) — DONE: артефакты в репозитории проекта, 4/4 тестов, гейт 05 на сгенерированном дереве.
 
 ## Следующий шаг
-Волны W01–W16 закрыты; M10 закрыт (5/6 нарядов DONE, M10-005 billing NEEDS_INFO).
+Волны W01–W17 закрыты; M10 закрыт (5/6 нарядов DONE, M10-005 billing NEEDS_INFO).
 Metalogos: пин 0.42.0, MX-001…006 сверены, wave-планирование доступно нативно
 (W16-002), формат скиллов совместим с реестром mlog (W16-003).
-Открытые решения владельца: (1) цены/провайдер/триал — MONETIZATION.md §5; (2) сведения
-схемы холста с ADR-0236 — наряд W16-005 (MX-007); (3) подтверждение аудита готовности
-Metalogos (риск B7) и границ V1 — PROJECT_CHARTER.md §7.
+Открытые решения владельца: (1) цены/провайдер/триал — MONETIZATION.md §5;
+(2) MX-007 — решение B принято 2026-12-13, ждём релиз Metalogos с расширением
+схемы холста (сверка: на 2026-12-13 релиза нет), затем round-trip на реальном
+бинаре закроет W16-005; (3) подтверждение аудита готовности Metalogos (риск B7)
+и границ V1 — PROJECT_CHARTER.md §7.
 Следующие технические шаги (без аппрува владельца): приёмочный сценарий MVP
 «идея → сайт» (ТЗ §16) end-to-end через mlog wave-поверхность — первая веха, которая
-наполнит журнал бюджета реальными записями; адаптеры дизайн-движков; живой фид сессий
-оркестратора в App (в него же события failover MX-002); персистентность auth и
-HTTP-роутов (limitations #12); HTTP-прогон `mlog serve` с session_auth (MX-004).
-Metalogos: доступ есть (public-репозиторий, релизный intake по SHA256) — прежний
-NEEDS_INFO закрыт волной W16. Runtime healthcheck compose повторить при первом
-реальном прогоне (limitations #11).
+наполнит журнал бюджета реальными записями (фид сессий W17-002 готов показывать её
+шаги); адаптеры дизайн-движков; клиентская форма AuthGate к HTTP-роутам auth
+(limitations #13); фид с разделением по пользователям + персистентность фида
+(limitations #28); HTTP-прогон `mlog serve` с session_auth (MX-004).
+Runtime healthcheck compose повторить при первом реальном прогоне (limitations #11).
 
 ---
 Навигация: [Устав](PROJECT_CHARTER.md) · [Дизайн](DESIGN_SPECS.md) · [План](ROADMAP.md) ·

@@ -135,6 +135,46 @@
       "claim": "Схема холста machine-graph-v1 НЕ совместима с экспортом ADR-0236: mlog отвергает docs/machine-graph.json ([GRAPH_VERSION]); решение за владельцем",
       "evidence": "docs/METALOGOS_EXTENSIONS.md",
       "verified_by": "W16-005"
+    },
+    {
+      "claim": "Персистентность auth: пользователи и сессии переживают перезапуск хранилища, запись атомарная (tmp+fsync+rename), повреждённый файл → PERSIST_LOAD_FAILED",
+      "evidence": "orchestrator/src/auth/persist.test.ts",
+      "verified_by": "W17-001"
+    },
+    {
+      "claim": "Пароли в plaintext на диск не попадают: в файле хранилища только scrypt-хеш",
+      "evidence": "orchestrator/src/auth/persist.test.ts",
+      "verified_by": "W17-001"
+    },
+    {
+      "claim": "HTTP-роуты auth (register/login/logout/me) с cookie HttpOnly+SameSite=Lax и серверной инвалидацией сессии",
+      "evidence": "orchestrator/src/auth/server.test.ts",
+      "verified_by": "W17-001"
+    },
+    {
+      "claim": "Фид сессий: append-only журнал с монотонным seq (cap 1000), переход в read только из unread, снимок детерминирован",
+      "evidence": "orchestrator/src/sessions/feed.test.ts",
+      "verified_by": "W17-002"
+    },
+    {
+      "claim": "События failover ModelRouter (MX-002) пишутся в фид без изменения состояния; exhausted-цепочка через мост → failed",
+      "evidence": "orchestrator/src/sessions/feed.test.ts",
+      "verified_by": "W17-002"
+    },
+    {
+      "claim": "HTTP-сервис фида: GET /sessions {sessions,seq}, GET /events?since=N, POST upsert/transition/router-event с детерминированными кодами 400/404/409/413",
+      "evidence": "orchestrator/src/sessions/server.test.ts",
+      "verified_by": "W17-002"
+    },
+    {
+      "claim": "Клиентский фид fail-closed: сетевая ошибка → unreachable, мусор в теле → invalid; слияние авторитетно фидом с overlay локального прочтения",
+      "evidence": "client/src/components/feed.test.ts",
+      "verified_by": "W17-003"
+    },
+    {
+      "claim": "Живой фид в App: опрос /api/sessions каждые 5 секунд через dev-proxy, индикатор live/off, AttentionQueue на слитом списке",
+      "evidence": "client/src/app.tsx",
+      "verified_by": "W17-003"
     }
   ]
 }

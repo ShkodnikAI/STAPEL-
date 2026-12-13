@@ -366,3 +366,88 @@
 Фронтматтер SKILL.md: запись YAML (`name:`/`description:` читаются реестром Metalogos),
 чтение обеих форм — YAML и исторической JSON. Экспорты `parseSkillMd`, `renderSkillMd`
 перечислены в секции W10-001 выше; поведение изменено нарядом W16-003.
+
+## orchestrator/src/auth/persist (W17-001)
+
+Персистентность auth: JSON-файлы, атомарная запись (tmp+fsync+rename), fail-closed
+загрузка (повреждённый файл → `PERSIST_LOAD_FAILED` с путём; отсутствующий →
+пустое хранилище). Пароли на диск не попадают (только scrypt-хеш).
+
+- `PersistLoadError` — orchestrator/src/auth/persist.ts
+- `JsonFileStore` — orchestrator/src/auth/persist.ts
+- `jsonFileStore` — orchestrator/src/auth/persist.ts
+- `parseUserRecords` — orchestrator/src/auth/persist.ts
+- `parseSessionRecords` — orchestrator/src/auth/persist.ts
+- `openPersistentUserStore` — orchestrator/src/auth/persist.ts
+- `openPersistentSessionStore` — orchestrator/src/auth/persist.ts
+
+## orchestrator/src/auth/server (W17-001)
+
+HTTP-сервис auth (node:http, без runtime-зависимостей): GET /health;
+POST /auth/register → 201 + cookie (409 дубликат, 400 слабый ввод);
+POST /auth/login → 200 + cookie / 401; POST /auth/logout — идемпотентный,
+серверная инвалидация; GET /auth/me → 200 / 401. Cookie: HttpOnly + SameSite=Lax
++ Path=/ + Max-Age (+Secure). Тело > 1 MiB → 413, невалидный JSON → 400,
+404/405. Entry: `main.ts` (PORT 8783, STAPEL_AUTH_DIR → .data/auth).
+
+- `AuthServerOpts` — orchestrator/src/auth/server.ts
+- `AuthServerHandle` — orchestrator/src/auth/server.ts
+- `validateCredentialsInput` — orchestrator/src/auth/server.ts
+- `startAuthServer` — orchestrator/src/auth/server.ts
+
+## orchestrator/src/auth/users, session (W17-001, аддитивно)
+
+Хранилища расширяются опциями seed/onChange (+ `records()`); in-memory
+поведение по умолчанию сохранено (auth.test 8/8 без изменений).
+
+- `UserStoreOpts` — orchestrator/src/auth/users.ts
+- `SessionStoreOpts` — orchestrator/src/auth/session.ts
+
+## orchestrator/src/sessions/feed (W17-002)
+
+Реестр состояний сессий (контракт L1 attention.ts) + append-only журнал
+событий с монотонным seq (cap 1000). События failover ModelRouter (MX-002)
+записываются без изменения состояния; transition в 'read' только из 'unread';
+мост `routerFeedBridge` проглатывает FEED_SESSION_NOT_FOUND (фид не роняет
+роутер), onExhausted → failed.
+
+- `SessionState` — orchestrator/src/sessions/feed.ts
+- `SESSION_STATES` — orchestrator/src/sessions/feed.ts
+- `FeedSession` — orchestrator/src/sessions/feed.ts
+- `FeedEventKind` — orchestrator/src/sessions/feed.ts
+- `FeedEvent` — orchestrator/src/sessions/feed.ts
+- `FeedInputError` — orchestrator/src/sessions/feed.ts
+- `SessionNotFoundError` — orchestrator/src/sessions/feed.ts
+- `ReadNotUnreadError` — orchestrator/src/sessions/feed.ts
+- `ROUTER_EVENT_TYPES` — orchestrator/src/sessions/feed.ts
+- `SessionFeedOpts` — orchestrator/src/sessions/feed.ts
+- `SessionFeed` — orchestrator/src/sessions/feed.ts
+- `routerFeedBridge` — orchestrator/src/sessions/feed.ts
+
+## orchestrator/src/sessions/server (W17-002)
+
+HTTP-сервис фида (node:http): GET /health; GET /sessions → {sessions, seq};
+GET /events?since=N → {events, seq} (невалидный since → 400);
+POST /sessions (upsert); POST /sessions/transition (404/409);
+POST /sessions/router-event (400/404). 413/400/404/405 — семантика
+design/gtm-сервисов. Entry: `main.ts` (PORT 8784, фид in-memory).
+
+- `SessionServerOpts` — orchestrator/src/sessions/server.ts
+- `SessionServerHandle` — orchestrator/src/sessions/server.ts
+- `parseSince` — orchestrator/src/sessions/server.ts
+- `startSessionServer` — orchestrator/src/sessions/server.ts
+
+## client/src/components/feed (W17-003)
+
+Живой фид в App: опрос GET /sessions (транспорт инъектируется), fail-closed
+разбор снимка (валидация сессий переиспользует parseSessions), слияние с
+локальным состоянием: фид авторитетен, локальный 'read' не перезаписывается
+фидовым 'unread' (overlay прочтения), локальные-only сессии сохраняются.
+
+- `FeedSnapshot` — client/src/components/feed.ts
+- `FeedPoll` — client/src/components/feed.ts
+- `FeedResponse` — client/src/components/feed.ts
+- `FeedFetcher` — client/src/components/feed.ts
+- `parseFeedSnapshot` — client/src/components/feed.ts
+- `pollFeed` — client/src/components/feed.ts
+- `mergeFeedSessions` — client/src/components/feed.ts

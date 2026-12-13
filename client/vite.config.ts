@@ -7,6 +7,15 @@ export default defineConfig({
     strictPort: true,
     allowedHosts: true,
     fs: { allow: ['..'] },
+    // Живой фид сессий (W17-003): браузер ходит только относительными URL,
+    // dev-proxy ведёт /api на сервис фида оркестратора (preview-среда).
+    proxy: {
+      '/api': {
+        target: process.env.ORCH_SESSIONS_URL ?? 'http://127.0.0.1:8784',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api/, ''),
+      },
+    },
   },
   preview: { host: '0.0.0.0', port: 5174, allowedHosts: true },
   build: { outDir: 'dist' },

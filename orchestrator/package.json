@@ -9,6 +9,9 @@
   },
   "scripts": {
     "check": "cd .. && bash .gates/01_syntax_check.sh && bash .gates/05_docs_links.sh",
+    "test": "tsx --test src/*/*.test.ts",
+    "start:auth": "tsx src/auth/main.ts",
+    "start:sessions": "tsx src/sessions/main.ts",
     "compose:config": "cd .. && docker compose config -q",
     "compose:up": "cd .. && docker compose up -d --wait",
     "compose:down": "cd .. && docker compose down"

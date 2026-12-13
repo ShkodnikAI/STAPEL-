@@ -44,8 +44,21 @@ export function verifyPassword(password: string, stored: string): boolean {
 // Выравнивание времени ответа для несуществующих email (защита от enumeration по таймингу).
 const DUMMY_HASH = hashPassword('timing-equalization-dummy');
 
+export interface UserStoreOpts {
+  /** Засев записями из персистентного хранилища (W17-001); записи валидируются хранилищем до конструирования. */
+  seed?: readonly UserRecord[];
+  /** Вызывается после каждой мутации — крючок персистентности (атомарная запись файла). */
+  onChange?: (users: readonly UserRecord[]) => void;
+}
+
 export class UserStore {
   private users = new Map<string, UserRecord>();
+  private onChange?: (users: readonly UserRecord[]) => void;
+
+  constructor(opts: UserStoreOpts = {}) {
+    this.onChange = opts.onChange;
+    for (const u of opts.seed ?? []) this.users.set(u.email, u);
+  }
 
   register(email: string, password: string): UserRecord {
     const key = email.trim().toLowerCase();
@@ -57,6 +70,7 @@ export class UserStore {
       createdAt: new Date().toISOString(),
     };
     this.users.set(key, record);
+    this.emitChange();
     return record;
   }
 
@@ -78,7 +92,16 @@ export class UserStore {
     return null;
   }
 
+  /** Текущие записи (для персистентности, W17-001); новый массив. */
+  records(): UserRecord[] {
+    return [...this.users.values()];
+  }
+
   get size(): number {
     return this.users.size;
+  }
+
+  private emitChange(): void {
+    this.onChange?.(this.records());
   }
 }

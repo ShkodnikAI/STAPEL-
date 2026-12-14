@@ -55,8 +55,13 @@
   "human_approval": true,
   "model_role": "coder",
   "agent_report": {
-    "summary": "NEEDS_INFO: проверка 0.42.0 показала, что MX-005 (graph_compile, наряд mlog №1065) реализован по схеме ADR-0236 §2.2, а не по canvas-схеме Стапеля: реальный docs/machine-graph.json отвергнут с [GRAPH_VERSION] (version '1.0.0' против 'machine-graph-v1'), у узлов нет kind/body, рёбра id/source/target против from/to, id 'node-initializer' не является идентификатором .mlog. Требуется решение владельца (A/B/C).",
-    "commands_run": []
+    "summary": "NEEDS_INFO: решение владельца — вариант B (2026-12-13, зафиксировано W17-004). Сверка 2026-12-14 (W16-006): расширение смержено в main Metalogos (№1106, коммит c40a98d4f0f6, ADR-0238 canvas-диалект; наш docs/machine-graph.json — байт-в-байт intake-фикстура их теста n1106_stapel_instance_exports_and_round_trips_without_canvas_changes, CI merge-коммита зелёный — 63 проверки), но релиза с ним НЕТ (последний v0.42.0 от 11.12, строки в [Unreleased]; публикация — акт владельца, поезд пн 21.12 либо внеочередной cut). Решение владельца 2026-12-14: ждать поезд. Статус остаётся NEEDS_INFO до релизного intake по SHA256 + зелёного round-trip на реальном бинаре; схема/граф/экспорт не меняются. Переход подготовлен: docs/research/mlog-release-intake-runbook.md.",
+    "commands_run": [
+      "GET releases/latest + /tags?per_page=100 + git ls-remote --tags → последний v0.42.0 (2026-12-11), релиза/тега с расширением нет",
+      "GET compare/v0.42.0...main → №1106 (c40a98d4f0f6, MX-007) смержен 2026-12-14; issues/2310 closed 08:54:20Z",
+      "Байт-сравнение: константа STAPEL_MACHINE_GRAPH теста №1106 == docs/machine-graph.json (blob sha 6110989f900b…); check-runs merge-коммита — 63, blocking success",
+      "Подробности и полный список команд — в agent_report наряда W16-006"
+    ]
   }
 }
 ---
@@ -91,6 +96,22 @@ Metalogos с расширением; схема, граф-экземпляр и 
 (ADR-0236 §3: молчаливое расширение запрещено). Приёмка закрытия: релизный
 intake по SHA256 + зелёный round-trip `mlog graph compile|parse` на
 docs/machine-graph.json без изменений холста.
+
+## Сверка 2026-12-14 (наряд W16-006)
+Расширение **смержено в main**, релиза ещё нет:
+- №1106 (issue #2310, закрыт 2026-12-14T08:54:20Z), коммит `c40a98d4f0f6`,
+  ADR-0238 — canvas-диалект `1.0.0` (девять ролей, kebab `node-*` id, ветвления,
+  типизированный input, полный стабильный round-trip; ядро ADR-0236 §2.2 не тронуто).
+- Наш `docs/machine-graph.json` — байт-в-байт intake-фикстура их теста
+  `n1106_stapel_instance_exports_and_round_trips_without_canvas_changes`
+  (blob sha `6110989f900b…`); CI merge-коммита зелёный (63 check-runs, blocking success).
+- Релиза с расширением НЕТ: последний v0.42.0 (2026-12-11), строки в `[Unreleased]`;
+  «the machine never publishes» — публикация акт владельца (поезд: rc сб 19.12 →
+  пн 21.12, либо внеочередной cut). Живой прогон в песочнице до релизного бинаря
+  невозможен (glibc 2.36 против CI-артефактов ubuntu-latest 2.43).
+- **Решение владельца 2026-12-14 (чат): ждать поезд.** Статус остаётся NEEDS_INFO;
+  пин intake v0.42.0 не меняется. Переход подготовлен:
+  [intake-runbook](../docs/research/mlog-release-intake-runbook.md).
 
 ## Отчёт
 См. agent_report во frontmatter.

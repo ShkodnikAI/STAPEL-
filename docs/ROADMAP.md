@@ -22,7 +22,7 @@
 | W14_PATTERNS (вне очереди) | Карточки mjolnir №3 verified-checkpoint-move + №5 agent-memory-hygiene | DONE |
 | M10 | Дизайн-Оркестратор, GTM, аналитика/бюджет (+ карточка №4 needs-attention-queue); Монетизация — матрица аппрувлена, billing NEEDS_INFO | DONE (billing NEEDS_INFO) |
 | W15 (вне очереди) | Техдолг M10: attention → app.tsx, HTTP-сервисы design/gtm, реальный журнал бюджета | DONE |
-| W16 (вне очереди) | Сверка Metalogos 0.42.0: пин intake, MX-001…006 проверены, проектор нарядов → ADR-0235, SKILL.md читаемый mlog; MX-007/MX-008 заведены | DONE (W16-005 NEEDS_INFO) |
+| W16 (вне очереди) | Сверка Metalogos 0.42.0: пин intake, MX-001…006 проверены, проектор нарядов → ADR-0235, SKILL.md читаемый mlog; MX-007/MX-008 заведены; сверка 14.12 (W16-006): расширение в main, ждём релиз | DONE (W16-005 NEEDS_INFO: расширение в main 14.12, релиз ожидается) |
 | W17 (вне очереди) | Техдолг: персистентность auth + HTTP-роуты, фид сессий (мост failover MX-002), живой фид в App; решение владельца по W16-005 (B) зафиксировано + сверка | DONE (W16-005 ждёт релиз Metalogos) |
 | M11 | Приёмка на доработку: intake-worker, Реконструктор Устава, BASELINE, гейты 08–09 | [ГИПОТЕЗА] предложена |
 

@@ -107,6 +107,36 @@ NEEDS_INFO до релиза с расширением; схема, граф-э�
 изменяются. Приёмка закрытия: релизный intake по SHA256 + зелёный round-trip
 `mlog graph compile|parse` на нашем `docs/machine-graph.json` без изменений холста.
 
+**Сверка 2026-12-14 (наряд W16-006): расширение смержено в main, релиза ещё нет.**
+- №1106 (issue #2310, MX-007) закрыт 2026-12-14T08:54:20Z; коммит `c40a98d4f0f6` —
+  canvas-диалект `1.0.0` (**ADR-0238**, extends ADR-0236): девять ролей W02-001
+  (`CANVAS_ROLES`, неизвестная роль → `[GRAPH_SHAPE]`), kebab `node-*` id обратимо
+  ↔ имена паттернов .mlog (`-`↔`_`, иначе `[GRAPH_ID]`), `data.body` verbatim либо
+  документированный pass-through `return input`, структурный carrier `// canvas: {…}`
+  (type/position/config/label восстанавливаются при parse), ветвления легальны —
+  один flow на путь entry→terminal (`Main`, `Main_2`, …; fan-in несколькими flow;
+  ровно один entry; циклы/висячие острова/multi-entry → `[GRAPH_SHAPE]`, cap 1024),
+  `input_type` String|Int|Float|Bool с типизированной сигнатурой; round-trip полный
+  и стабильный (`compile(parse(compile(doc))) == compile(doc)`). Ядро ADR-0236 §2.2
+  байт-в-байт не тронуто; BREAKING: нет (аддитивно).
+- Наш `docs/machine-graph.json` — **байт-в-байт intake-фикстура** их теста
+  `n1106_stapel_instance_exports_and_round_trips_without_canvas_changes`
+  (blob sha `6110989f900b64459ca931e139f4190fc75014a5`, fetched 2026-12-14);
+  CI merge-коммита зелёный (63 check-runs, blocking success).
+- **Релиза с расширением НЕТ**: последний v0.42.0 (2026-12-11), draft нет; строки
+  №1106–1108 в `[Unreleased]`. Правило Metalogos «the machine never publishes»
+  (ADR-0179/0189 §5): rc сб 12:00 MSK → стенд вс → публикация владельцем пн;
+  ближайшие даты — rc 19.12, публикация **21.12**; либо внеочередной cut владельца
+  (прецедент v0.42.0 11.12).
+- Живой прогон в песочнице до релиза невозможен: glibc 2.36; CI-артефакты
+  build.yml/ci.yml (ubuntu-latest) требуют glibc 2.43 (hard) — не запускаются;
+  релизный бинарь (ubuntu-24.04, weak 2.39) запускается — проверено на v0.42.0
+  (fetch + smoke OK). Dry-run release.yml недоступен: PAT без actions:write (403).
+- **Решение владельца 2026-12-14 (чат): ждать поезд.** W16-005 остаётся NEEDS_INFO
+  до релиза; пин intake v0.42.0, схема/граф/экспорт не меняются. Переход подготовлен:
+  [intake-runbook](research/mlog-release-intake-runbook.md) (TAG/SHA256, round-trip,
+  suite, закрытие W16-005, docs, issue #2).
+
 ## MX-008 — Уточнить тип `evidence` в ADR-0235 §2.2 (P3)
 
 **Что:** в схеме билета `evidence` — список строк, а событие попытки принимает
@@ -117,6 +147,14 @@ NEEDS_INFO до релиза с расширением; схема, граф-э�
 `асимметрия evidence` в `orchestrator/src/waves/mlog-wave.test.ts`).
 **Просьба:** либо документировать тип строки, либо принимать оба варианта. Стапель
 уже подстраховался: `AttemptEvent.evidence?: string`.
+
+**Сверка 2026-12-14 (наряд W16-006):** №1107 (issue #2311, коммит `202e59f7ac71`)
+смержен в main — выбран вариант **(а) docs-only**: ADR-0235 §2.2 уточняет строковый
+тип evidence события попытки и намеренную асимметрию с накопительным списком билета,
+`tests/naryad_1107_evidence_type.rs` пинит отказ `[WAVE_CONTRACT]` на обеих lane;
+валидатор/грамматика/builtin'ы не менялись. В релизе ещё нет (`[Unreleased]`).
+Наш `AttemptEvent.evidence?: string` уже соответствует; тест «асимметрия evidence»
+в `orchestrator/src/waves/mlog-wave.test.ts` остаётся зелёным.
 
 ## Что осталось адаптерами (после W16)
 

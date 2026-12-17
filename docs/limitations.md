@@ -163,7 +163,13 @@
     в песочнице до релизного бинаря невозможен (glibc 2.36 против CI-артефактов
     ubuntu-latest 2.43); решение владельца 2026-12-14 — ждать поезд; W16-005 остаётся
     NEEDS_INFO (MX-007), переход подготовлен
-    ([intake-runbook](research/mlog-release-intake-runbook.md));
+    ([intake-runbook](research/mlog-release-intake-runbook.md)). Сверка 2026-12-17
+    (W18-000): расширение в main цело (`src/graph_compile.rs` — только №1106,
+    `c40a98d` предок HEAD), но main RED с 16.12 по одному blocking-гейту
+    `Honest boundary protocol (№604)` — ложное срабатывание словаря в строке
+    CHANGELOG №1116; внеочередной P1 фикс PR #2367 открыт (mergeable, 59 success /
+    0 fail / 3 pending). Пока main RED, релизный тег не режется (В111 §2) — поезд
+    rc 19.12 → публикация 21.12 под риском; пин v0.42.0 не меняется;
     (б) `mlog serve` с `session_auth` не поднимался (MX-004 проверен чтением исходников);
     (в) проектор волн теряет поля наряда, которых нет в закрытой схеме ADR-0235
     (target_files, forbidden_files, acceptance_criteria, model_role) — они остаются

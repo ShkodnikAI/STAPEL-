@@ -52,11 +52,18 @@ test('таймаут гейта: timedOut=true, BLOCKING => FAILED', async () =>
   assert.equal(verdict([r]), 'FAILED');
 });
 
-test('runGates only: заглушки SKIP возвращают exit 0', async () => {
+test('runGates only: гейты 02/07 — реальные проверки (W18-001), на дереве репо PASS/SKIP без заглушек', async () => {
   const results = await runGates(repo, { only: ['02_lint', '07_formatting'] });
   assert.equal(results.length, 2);
-  assert.ok(results.every((r) => r.exitCode === 0));
-  assert.ok(results.every((r) => r.stdout.includes('SKIP')));
+  assert.ok(results.every((r) => !/ЗАГЛУШКА|skeleton/i.test(r.stdout)), 'пометки заглушек из вывода исчезли');
+  // 02 (BLOCKING): дерево репо обязано проходить типы; без зависимостей — явный SKIP, не FAILED.
+  const lint = results.find((r) => r.id === '02_lint')!;
+  assert.equal(lint.exitCode, 0, `02_lint: ${lint.stdout}${lint.stderr}`);
+  assert.match(lint.stdout, /02_lint: (projects_checked=[1-9]|SKIP)/);
+  // 07 (WARNING): гейт реально сканирует дерево; находки не блокируют вердикт (проверено в gates-real.test.ts).
+  const fmt = results.find((r) => r.id === '07_formatting')!;
+  assert.match(fmt.stdout, /07_formatting: files_checked=[1-9]\d* findings=\d+/);
+  assert.equal(verdict(results), 'PASS');
 });
 
 test('контракт попыток: budget.max_attempts исчерпан => эскалация', () => {

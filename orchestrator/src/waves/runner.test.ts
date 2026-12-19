@@ -91,3 +91,63 @@ test('totals волны накапливаются; порядок сохран�
   assert.equal(r.totals.attempts, 2);
   assert.equal(r.totals.costUsd, 0);
 });
+
+// --- W19-005: opt-in verifiedSwap в WaveRunner --------------------------------
+
+import { FactorySession } from '../memory/hot-swap.ts';
+import { ModelRouter } from '../router/router.ts';
+import { EchoProvider } from '../router/providers.ts';
+
+const swapSetup = () => {
+  const memory = new MarkdownMemory(mkdtempSync(join(tmpdir(), 'stapel-wave-swap-')));
+  const ledger = new BudgetLedger();
+  const events: RunnerEvent[] = [];
+  const routerA = new ModelRouter(new Map([['a', new EchoProvider('a')]]), { mode: 'priority', chain: [{ provider: 'a', model: 'm1' }] });
+  const routerB = new ModelRouter(new Map([['b', new EchoProvider('b')]]), { mode: 'priority', chain: [{ provider: 'b', model: 'm2' }] });
+  const session = new FactorySession(memory, ledger, routerA, { step: 0, ticketId: 'W06-001', waveId: 'W06_M5', project: 'stapel' });
+  const runner = new WaveRunner({ memory, ledger, onEvent: (e) => events.push(e), swap: { session, nextRouter: (t) => (t.id === 'W06-002' ? routerB : null) } });
+  return { memory, ledger, events, runner, session, routerA, routerB };
+};
+
+test('W19-005 opt-in: смена провайдера на наряде → verifiedSwap до шага, swap_done', async () => {
+  const { events, runner, session, routerB } = swapSetup();
+  const r = await runner.runWave('W06_M5', [T('W06-001'), T('W06-002')], new Map([['W06-001', ok('h1')], ['W06-002', ok('h2')]]));
+  assert.deepEqual(r.entries.map((e) => e.status), ['DONE', 'DONE']);
+  assert.equal(session.currentRouter(), routerB);
+  assert.ok(events.some((e) => e.type === 'swap_done' && e.ticketId === 'W06-002'));
+});
+
+test('W19-005: провал verify → волна остановлена честно, старый роутер цел, шаг не исполнен', async () => {
+  const memory = new MarkdownMemory(mkdtempSync(join(tmpdir(), 'stapel-wave-swap-')));
+  const ledger = new BudgetLedger();
+  const events: RunnerEvent[] = [];
+  const routerA = new ModelRouter(new Map([['a', new EchoProvider('a')]]), { mode: 'priority', chain: [{ provider: 'a', model: 'm1' }] });
+  const routerB = new ModelRouter(new Map([['b', new EchoProvider('b')]]), { mode: 'priority', chain: [{ provider: 'b', model: 'm2' }] });
+  const session = new FactorySession(memory, ledger, routerA, { step: 0, ticketId: 'W06-002', waveId: 'W06_M5', project: 'stapel' });
+  let ranB = 0;
+  const runner = new WaveRunner({
+    memory, ledger, onEvent: (e) => events.push(e),
+    swap: { session, nextRouter: (t) => (t.id === 'W06-002' ? routerB : null), verify: () => ({ ok: false, failures: ['CONTEXT.md:sha256'] }) },
+  });
+  const r = await runner.runWave('W06_M5', [T('W06-001'), T('W06-002'), T('W06-003')], new Map([
+    ['W06-001', ok('h1')],
+    ['W06-002', { run: async () => { ranB++; return { evidence: 'never' }; } }],
+    ['W06-003', ok('h3')],
+  ]));
+  assert.equal(ranB, 0); // шаг нарядa после провала verify не исполняется
+  assert.equal(session.currentRouter(), routerA); // старый роутер нетронут
+  assert.equal(r.entries[0].status, 'DONE');
+  assert.equal(r.entries[1].status, 'PAUSED_ESCALATION');
+  assert.match(r.entries[1].reason ?? '', /CHECKPOINT_VERIFY_FAILED/);
+  assert.equal(r.entries[2].status, 'PAUSED_ESCALATION');
+  assert.match(r.entries[2].reason ?? '', /WAVE_STOPPED/);
+  assert.ok(events.some((e) => e.type === 'swap_verify_failed'));
+});
+
+test('W19-005: без swap-конфига поведение прежнее (смены роутера нет)', async () => {
+  const { memory, events, runner } = setup();
+  const r = await runner.runWave('W06_M5', [T('W06-001'), T('W06-002')], new Map([['W06-001', ok('h1')], ['W06-002', ok('h2')]]));
+  assert.deepEqual(r.entries.map((e) => e.status), ['DONE', 'DONE']);
+  assert.equal(events.filter((e) => e.type === 'swap_done' || e.type === 'swap_verify_failed').length, 0);
+  assert.ok(memory.readJournal().includes('step W06-002 attempt 1: DONE'));
+});

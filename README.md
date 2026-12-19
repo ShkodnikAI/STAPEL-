@@ -15,7 +15,13 @@
 — нужен человек), W18-007 BLOCKED (requires W18-002); billing — NEEDS_INFO
 (решение владельца о ценах), W16-005 — NEEDS_INFO (решение владельца — вариант B:
 ждём релиз Metalogos с расширением схемы холста; на 2026-12-19 09:40 UTC релиза
-с расширением нет — main Metalogos GREEN, очередь исполняется, поезд 19→21.12).**
+с расширением нет — main Metalogos GREEN, очередь исполняется, поезд 19→21.12).
+W19 исполнена по диспатчу (docs/DISPATCH.md, 2026-12-19): DONE W19-001 CI GitHub
+Actions (гейты 01–11 + suite на push/PR), W19-002 живой LLM-ревьювер гейта 04 +
+персистентная review-база, W19-003 общий пакет валидации схем, W19-004 quota
+opt-in поллинг + планировщик resume, W19-005 verifiedSwap opt-in в WaveRunner,
+W19-006 лого владельца в README, W19-007 docs; orchestrator 292 pass / 0 fail,
+client 61/61, runner 11 гейтов PASS.**
 Реализованы: auth (персистентность + HTTP-роуты register/login/logout/me +
 форма входа/регистрации AuthGate в App), холст + инспектор,
 model router (manual/priority/quota-runway), память Markdown + hot-swap,
@@ -28,8 +34,9 @@ model router (manual/priority/quota-runway), память Markdown + hot-swap,
 нативный wave-runtime Metalogos 0.42.0 (проектор нарядов → ADR-0235), MX-004
 (session_auth mlog serve) проверен живым прогоном 16/16.
 Приёмочный сценарий «идея → сайт» end-to-end НЕ прогонялся (W18-002 — нужен
-человек: Docker/DEC-002/визуальная приёмка); гейт 04 без настроенного ревьювера —
-явный SKIP (LLM-ревью — W19-002).
+человек: Docker/DEC-002/визуальная приёмка); гейт 04 с W19-002 вызывает живого
+LLM-ревьювера через ModelRouter (STAPEL_AI_REVIEWER=router, конфиг из env), а без
+настроенного ревьювера по-прежнему даёт явный SKIP (это не проверка).
 Полный реестр границ: [docs/limitations.md](docs/limitations.md);
 состояние и чем проверено: [docs/CONTEXT.md](docs/CONTEXT.md).
 

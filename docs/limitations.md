@@ -27,9 +27,15 @@
    docs/COMPETITIVE_ANALYSIS.md создан (W12-001, разведка mjolnir).
    TECH_STACK_DECISION.md НЕ создан — создаётся стадией S4. Проверено: дерево docs/.
 9. Границы V1 (M1–M6) и волна M11 — рекомендации агента, НЕ утверждены владельцем.
-10. CI в GitHub Actions НЕ настроен: гейты запускаются локально оркестратором (M5).
-11. Runtime healthcheck PostgreSQL НИ РАЗУ не проверен: в песочнице агента нет Docker.
+10. CI в GitHub Actions настроен (W19-001): .github/workflows/ci.yml — гейты 01–11
+    + suite на push/PR (Node 20, npm ci по lock-файлам, permissions contents:read),
+    compose healthcheck и mlog-бинарь — отдельные job (см. ниже #11). Ранее:
+    гейты запускались только локально оркестратором (M5).
+11. Runtime healthcheck PostgreSQL НЕ проверен живьём: в песочнице агента нет Docker.
     Владелец распорядился продолжать (2026-12-06), принят статический критерий.
+    W19-001 дал площадку: job compose-healthcheck в CI (docker compose up -d --wait),
+    но до настройки владельцем секрета CI_POSTGRES_PASSWORD job даёт явный SKIP —
+    живого подтверждения по-прежнему нет (первый зелёный healthcheck закроет пункт).
     Проверено: yaml-парс конфига + 8 утверждений. Повторить при первом реальном прогоне compose.
 
 ---
@@ -50,9 +56,10 @@
 13. AuthGate.tsx — контракты и логика без JSX-рендера; серверные роуты auth есть
     (W17-001, #12), клиентская форма не подключена. Проверено: 6 проверок логики
     через tsx.
-14. Валидатор JSON-схем дублируется в client и orchestrator (уровни L1/L2 не
-    смешиваются). Общий пакет валидации — отдельным нарядом (patterns/).
-    Проверено: тексты обоих validator.ts, тесты 10/10 и 7/7.
+14. Дубль валидатора УСТРАНЁН (W19-003): единая реализация packages/validator/src/
+    validator.ts (без зависимостей и сборки), client и orchestrator — тонкие обёртки
+    с прежним API; уровни L1/L2 не смешиваются. Проверено: orchestrator validator.test
+    7/7 без изменений, client validator.test 4/4, tsc/vite чистые.
 15. Браузерный рендер холста агентом НЕ проверяется (нет браузера в песочнице).
     Реализовано: vite build, server-render smoke, HTTP-проверки dev-сервера (200,
     включая preview-host). Проверено: отчёт наряда W02-002. Визуальный контроль —
@@ -87,26 +94,30 @@
     провайдер и триал — NEEDS_INFO (отложены владельцем, docs/MONETIZATION.md §5).
     Billing-код НЕ реализован (наряд M10-005 NEEDS_INFO). Проверено: текст
     MONETIZATION.md, Устав §5.
-21. Гейт 04_ai_review (W13-001): классификация выхода ревьювера реализована
-    (CLEAN только сентинел «No findings.», пустой ответ → FAILED, хвост ≤65536
-    байт). НЕ реализован сам вызов LLM-ревьювера: без настроенного выхода
-    (STAPEL_AI_REVIEW_OUTPUT / --output-file) гейт даёт явный SKIP exit 0 —
-    это НЕ проверка. ReviewBase хранится в памяти процесса, персистентность
-    базы между прогонами — отдельным нарядом. Проверено: review-verdict.test
-    10/10, включая subprocess-прогон гейта на реальных файлах.
-22. Quota-runway (W13-002): квотные отчёты подаются вызывающим (QuotaTracker.set),
-    авто-поллинг лимитов провайдеров НЕ реализован; автопродолжение после сброса
-    вычисляется (scheduleQuotaResume, окно ≤16 часов), но планировщик отложенного
-    запуска НЕ реализован — resumeAt возвращается как данные. Ошибка провайдера
-    квоту не меняет (recordProviderError — no-op). Проверено: quota.test 14/14,
-    router.test 7/7 без изменений поведения без quota-конфига.
-23. Verified checkpoint (W14-001): verifiedSwap вызывается явно (FactorySession),
-    автоматическая интеграция в runner волн/hot-swap UI НЕ реализована.
-    copyCheckpoint — только локальная ФС (сетевая передача с verify после
-    приёма — отдельным нарядом). Frontier журнала построчный: append после
-    чекпоинта допустим, изменение принятого префикса → frontier-fail.
-    Проверено: checkpoint.test 7/7, hot-swap.test 6/6 (вкл. провал verify →
-    старый роутер нетронут).
+21. Гейт 04_ai_review: классификация выхода ревьювера (W13-001) НЕ менялась
+    (CLEAN только сентинел «No findings.», пустой ответ → FAILED, хвост ≤65536 байт).
+    W19-002 добавил живой вызов LLM-ревьювера через ModelRouter (роль reviewer,
+    STAPEL_AI_REVIEWER=router, конфиг из env) и персистентность ReviewBase между
+    прогонами (review-base.ts: JSON, атомарная запись, fail-closed загрузка; на CLEAN
+    база двигается на HEAD). Без настроенного ревьювера — прежний явный SKIP exit 0
+    (это НЕ проверка). Проверено: review-verdict.test + review-base.test 16/16
+    (mock-HTTP провайдер, subprocess-прогоны гейта, битая база → FAILED).
+22. Quota-runway (W13-002) + W19-004: opt-in авто-поллинг лимитов провайдеров
+    (QuotaPoller: HTTP-опрос, QuotaTracker.set из реальных ответов; ошибка/мусор квоту
+    не меняют) и планировщик отложенного запуска (QuotaResumeScheduler: scheduleQuotaResume
+    ≤16 ч → реальный таймер с onResume и отменой). Без start()/schedule() поведение
+    прежнее: отчёты подаются вызывающим, recordProviderError — no-op, resumeAt без
+    планировщика — данные. Проверено: quota-scheduler.test 13/13 (фейковые часы/таймеры,
+    mock-fetch), quota.test/router.test без изменений.
+23. Verified checkpoint (W14-001) + W19-005: verifiedSwap авто-интегрирован в
+    WaveRunner opt-in (RunnerSwapConfig: verify перед сменой; провал → волна честно
+    остановлена, старый роутер цел) и типизирован для вызывающего
+    (CheckpointVerifyFailedError); prune журнала → новый чекпоинт
+    (pruneAndRecheckpoint, frontier пересчитан, W14-002). НЕ реализовано: сетевая
+    передача чекпоинта (copyCheckpoint — только локальная ФС) и клиентский hot-swap UI —
+    отдельные наряды. Frontier журнала построчный: append после чекпоинта допустим,
+    изменение принятого префикса → frontier-fail. Проверено: checkpoint.test 7/7,
+    hot-swap.test 8/8, runner.test 9/9 (вкл. провал verify → старый роутер нетронут).
 24. Гигиена памяти (W14-002): классификатор эвристический (regex-маркеры
     RU/EN), НЕ семантический; unknown-записи remember отклоняет (fail-closed),
     но prune сохраняет (консервативно). MemoryHygiene — обёртка для вызывающего:

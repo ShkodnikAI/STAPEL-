@@ -210,6 +210,41 @@
       "claim": "Разведка OpenSpec v2.4.1 (SHA b63cc4f): модель specs/changes/delta-спеков сопоставлена со STAPEL, рекомендации R1-R5 с решениями владельца; чужой код не копировался",
       "evidence": "docs/research/openspec-recon.md",
       "verified_by": "W18-009"
+    },
+    {
+      "claim": "Общий пакет валидации схем: одна реализация, обёртки L1/L2 без изменения поведения",
+      "evidence": "packages/validator/src/validator.ts",
+      "verified_by": "W19-003"
+    },
+    {
+      "claim": "Гейт 04: живой LLM-ревьювер через ModelRouter (роль reviewer) и персистентная review-база",
+      "evidence": "orchestrator/src/gate-runner/llm-reviewer.ts",
+      "verified_by": "W19-002"
+    },
+    {
+      "claim": "ReviewBase персистентна между прогонами: атомарная запись, fail-closed загрузка",
+      "evidence": "orchestrator/src/gate-runner/review-base.ts",
+      "verified_by": "W19-002"
+    },
+    {
+      "claim": "Quota: opt-in авто-поллинг лимитов и планировщик отложенного resume (≤16 ч)",
+      "evidence": "orchestrator/src/router/quota-scheduler.ts",
+      "verified_by": "W19-004"
+    },
+    {
+      "claim": "verifiedSwap авто-интегрирован в WaveRunner opt-in; провал verify честно останавливает волну",
+      "evidence": "orchestrator/src/waves/runner.ts",
+      "verified_by": "W19-005"
+    },
+    {
+      "claim": "CI GitHub Actions: гейты 01–11 + suite на push/PR, compose healthcheck и mlog — отдельные job",
+      "evidence": ".github/workflows/ci.yml",
+      "verified_by": "W19-001"
+    },
+    {
+      "claim": "Растровый локап бренда в README/GitHub предоставлен владельцем и закоммичен",
+      "evidence": "marketing/brand/stapel-logo.png",
+      "verified_by": "W19-006"
     }
   ]
 }

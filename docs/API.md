@@ -568,3 +568,99 @@ off-palette HEX отклоняет brand guard нормализатора. Вн�
 - `createAdapterRegistry` — workers/design-worker/src/adapters.ts
 - `REFERENCE_ADAPTER` — workers/design-worker/src/adapters.ts
 - `adaptDesign` — workers/design-worker/src/adapters.ts
+
+## packages/validator (W19-003, общий пакет; обёртки client/orchestrator)
+
+Единая реализация валидатора JSON-схем контрактов (подмножество draft-07 для
+machine-graph-v1 и ticket-v1): без runtime-зависимостей и без сборки, подключается
+как исходник тонкими обёртками уровней L1/L2 (ТЗ Раздел 5): `client/src/schemas/
+validator.ts` и `orchestrator/src/schemas/validator.ts` — только реэкспорт
+прежнего публичного API (`validate`, `assertValid`, `SchemaValidationError`,
+типы `ValidationIssue`, `Schema`); поведение валидации не менялось, дубль
+устранён (limitations #14). Инварианты и регрессия — `packages/validator/README.md`.
+
+## orchestrator/src/gate-runner/review-base (W19-002)
+
+Персистентность ReviewBase между прогонами (limitations #21): JSON-состояние
+`ReviewBaseState` {base, declined, updated_at, last_commit, last_verdict};
+атомарная запись tmp+fsync+rename; fail-closed загрузка — битый файл/поля →
+`ReviewBaseLoadError` (код REVIEW_BASE_LOAD_FAILED), отсутствие файла → дефолт
+(base null); in-memory ReviewBase (W13-001) сохранена аддитивно. База двигается
+только на CLEAN (`advanceReviewBaseFile`), override только с непустой причиной.
+CLI для гейта 04 (python): `show` / `advance --commit --verdict`.
+
+- `ReviewBaseState` — orchestrator/src/gate-runner/review-base.ts
+- `ReviewBaseLoadError` — orchestrator/src/gate-runner/review-base.ts
+- `defaultReviewBaseState` — orchestrator/src/gate-runner/review-base.ts
+- `loadReviewBaseState` — orchestrator/src/gate-runner/review-base.ts
+- `saveReviewBaseState` — orchestrator/src/gate-runner/review-base.ts
+- `reviewBaseFromState` — orchestrator/src/gate-runner/review-base.ts
+- `stateFromReviewBase` — orchestrator/src/gate-runner/review-base.ts
+- `advanceReviewBaseFile` — orchestrator/src/gate-runner/review-base.ts
+
+## orchestrator/src/gate-runner/llm-reviewer (W19-002)
+
+Живой LLM-ревьювер гейта 04 через ModelRouter (роль reviewer): конфигурация
+только из окружения (STAPEL_REVIEW_PROVIDER_BASE_URL, STAPEL_REVIEW_PROVIDER_KEY_ENV
+— имя переменной с ключом, STAPEL_REVIEW_MODEL, STAPEL_REVIEW_TIMEOUT_MS,
+STAPEL_REVIEW_MAX_TOKENS); manual-роутер поверх OpenAI-совместимого HttpProvider
+(роутер используется как есть); диф от персистентной review-базы до HEAD
+(base=null → патч HEAD-коммита); сырой ответ пишется в --output=PATH, а
+классифицируется прежним fail-closed гейта 04 (W13-001): сентинел «No findings.»,
+пустой ответ → FAILED, авария транспорта/роутера → FAILED (молчание ≠ CLEAN).
+
+- `REVIEWER_ROLE` — orchestrator/src/gate-runner/llm-reviewer.ts
+- `ReviewerEnv` — orchestrator/src/gate-runner/llm-reviewer.ts
+- `readReviewerEnv` — orchestrator/src/gate-runner/llm-reviewer.ts
+- `buildReviewerRouter` — orchestrator/src/gate-runner/llm-reviewer.ts
+- `REVIEWER_SYSTEM_PROMPT` — orchestrator/src/gate-runner/llm-reviewer.ts
+- `runLlmReview` — orchestrator/src/gate-runner/llm-reviewer.ts
+- `collectDiff` — orchestrator/src/gate-runner/llm-reviewer.ts
+
+## orchestrator/src/router/quota-scheduler (W19-004)
+
+Opt-in авто-поллинг лимитов провайдеров и планировщик отложенного resume
+(limitations #22). `QuotaPoller`: периодический HTTP-опрос целей, parse ответа в
+QuotaReport и `QuotaTracker.set` из реальных ответов; ошибка провайдера или
+неparsable payload квоту НЕ меняют (события quota_poll_error/rejected); секрет —
+из env по имени переменной, без ключа запрос не отправляется (SECRET_MISSING).
+`QuotaResumeScheduler`: scheduleQuotaResume (окно ≤16 ч, W13-002) → РЕАЛЬНЫЙ
+отложенный таймер на resumeAt с колбэком onResume и отменой cancel/cancelAll;
+окно дальше 16 ч или ненадёжный сброс → отказ без таймера
+(quota_resume_rejected). Часы, таймеры и fetch инъектируются. Без start()/
+schedule() поведение прежнее: recordProviderError — no-op, тиры и sustainable
+pace не менялись (W13-002).
+
+- `QuotaPollTarget` — orchestrator/src/router/quota-scheduler.ts
+- `QuotaPollEvent` — orchestrator/src/router/quota-scheduler.ts
+- `parseQuotaReportJson` — orchestrator/src/router/quota-scheduler.ts
+- `QuotaPollerOpts` — orchestrator/src/router/quota-scheduler.ts
+- `PollSummary` — orchestrator/src/router/quota-scheduler.ts
+- `QuotaPoller` — orchestrator/src/router/quota-scheduler.ts
+- `ResumeSchedulerEvent` — orchestrator/src/router/quota-scheduler.ts
+- `ResumeSchedulerOpts` — orchestrator/src/router/quota-scheduler.ts
+- `QuotaResumeScheduler` — orchestrator/src/router/quota-scheduler.ts
+
+## orchestrator/src/memory/hot-swap (W19-005, аддитивно)
+
+Типизированный провал verify чекпоинта: `CheckpointVerifyFailedError` (код
+CHECKPOINT_VERIFY_FAILED, failures внутри; сообщение совместимо с проверками
+W14-001, семантика не менялась: teardown только после verify, старый роутер
+нетронут). `currentRouter()` — текущий роутер сессии для сравнения провайдеров.
+`pruneAndRecheckpoint(hygiene)` — prune work-log гигиены (W14-002) и НОВЫЙ
+чекпоинт сразу после перезаписи журнала (frontier пересчитывается); нечего
+удалять → журнал не переписывается, чекпоинт не пересоздаётся. checkpoint.ts и
+hygiene.ts используются как есть.
+
+- `CheckpointVerifyFailedError` — orchestrator/src/memory/hot-swap.ts
+
+## orchestrator/src/waves/runner (W19-005, opt-in)
+
+`RunnerSwapConfig` — авто-интеграция verifiedSwap в WaveRunner (limitations #23):
+сессия + nextRouter(наряд) + инъекция verify; если роутер наряда отличается от
+текущего роутера сессии — verifiedSwap до шага (verify перед сменой, W14-001);
+провал verify → волна останавливается честно: наряд и остаток —
+PAUSED_ESCALATION (WAVE_STOPPED), события swap_done / swap_verify_failed, старый
+роутер цел, шаг не исполняется. Без конфига поведение WaveRunner прежнее.
+
+- `RunnerSwapConfig` — orchestrator/src/waves/runner.ts

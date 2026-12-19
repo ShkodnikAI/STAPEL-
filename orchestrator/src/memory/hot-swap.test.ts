@@ -100,3 +100,39 @@ test('verifiedSwap: провал verify → CHECKPOINT_VERIFY_FAILED, стары
   const res = await session.step(req); // teardown не произошёл — работает старый провайдер
   assert.deepEqual(res.modelUsed, A);
 });
+
+// --- W19-005: типизированный провал verify + prune с новым чекпоинтом ---------
+
+import { CheckpointVerifyFailedError } from './hot-swap.ts';
+import { MemoryHygiene } from './hygiene.ts';
+import { verifyCheckpoint } from './checkpoint.ts';
+
+test('W19-005: провал verify → CheckpointVerifyFailedError типом, failures внутри', () => {
+  const { session } = setup();
+  const routerB = new ModelRouter(new Map([['b', new EchoProvider('b')]]), { mode: 'priority', chain: [B] });
+  assert.throws(
+    () => session.verifiedSwap(routerB, () => ({ ok: false, failures: ['state.json:sha256', 'MEMORY.md:frontier'] })),
+    (e: unknown) => e instanceof CheckpointVerifyFailedError
+      && e.code === 'CHECKPOINT_VERIFY_FAILED'
+      && e.failures.length === 2,
+  );
+  assert.equal(session.currentRouter().candidates('coder')[0].provider, 'a'); // старый цел
+});
+
+test('W19-005: pruneAndRecheckpoint — work-log удалён, новый чекпоинт верифицируется', async () => {
+  const { memory, session } = setup();
+  await session.step(req);
+  const hygiene = new MemoryHygiene(memory);
+  // work-log попадает в журнал сырым append (admission remember его отклоняет);
+  // prune гигиены удаляет именно такие строки завершённой работы
+  memory.appendJournal('fix: сделана интеграция verifiedSwap');
+  const first = session.pruneAndRecheckpoint(hygiene);
+  assert.deepEqual(first.removed, ['fix: сделана интеграция verifiedSwap']);
+  assert.ok(first.manifest);
+  assert.ok(!memory.readJournal().includes('fix: сделана интеграция'));
+  assert.ok(memory.readJournal().includes('step 0:'));
+  assert.equal(verifyCheckpoint(memory.rootDir, first.manifest).ok, true);
+  const second = session.pruneAndRecheckpoint(hygiene);
+  assert.deepEqual(second.removed, []);
+  assert.equal(second.manifest, null); // нечего удалять — журнал не переписывается
+});

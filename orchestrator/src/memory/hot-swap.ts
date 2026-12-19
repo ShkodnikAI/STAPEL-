@@ -9,12 +9,26 @@ import { BudgetLedger } from '../budget/ledger.ts';
 import { ModelRouter, type RouterResult } from '../router/router.ts';
 import type { ChatRequest } from '../router/types.ts';
 import { createCheckpoint, verifyCheckpoint, type CheckpointManifest, type VerifyResult } from './checkpoint.ts';
+import { MemoryHygiene } from './hygiene.ts';
 
 export interface SessionCursor {
   step: number;
   ticketId: string;
   waveId: string;
   project: string;
+}
+
+/**
+ * Типизированный провал verify чекпоинта (W14-001 → W19-005): вызывающий видит
+ * ошибку типом, а не разбором строки; сообщение сохраняет префикс
+ * CHECKPOINT_VERIFY_FAILED для совместимости с проверками W14-001.
+ */
+export class CheckpointVerifyFailedError extends Error {
+  readonly code = 'CHECKPOINT_VERIFY_FAILED';
+  constructor(public readonly failures: string[]) {
+    super('CHECKPOINT_VERIFY_FAILED: ' + failures.join(', '));
+    this.name = 'CheckpointVerifyFailedError';
+  }
 }
 
 export class FactorySession {
@@ -67,10 +81,17 @@ export class FactorySession {
     this.router = router;
   }
 
+  /** Текущий роутер сессии (W19-005): вызывающий сравнивает провайдеры без замены. */
+  currentRouter(): ModelRouter {
+    return this.router;
+  }
+
   /**
    * Verified swap (W14-001, паттерн verified-checkpoint-move): pause →
    * checkpoint → verify → swap ТОЛЬКО после ok. Провал verify →
-   * CHECKPOINT_VERIFY_FAILED, старый роутер нетронут (teardown после verify).
+   * CheckpointVerifyFailedError (CHECKPOINT_VERIFY_FAILED), старый роутер
+   * нетронут (teardown после verify). Семантика W14-001 не менялась; W19-005
+   * сделал ошибку типизированной для вызывающего.
    */
   verifiedSwap(
     router: ModelRouter,
@@ -80,9 +101,21 @@ export class FactorySession {
     const manifest = createCheckpoint(this.memory.rootDir, this.cursor);
     const res = verify(this.memory.rootDir, manifest);
     if (!res.ok) {
-      throw new Error('CHECKPOINT_VERIFY_FAILED: ' + res.failures.join(', '));
+      throw new CheckpointVerifyFailedError(res.failures);
     }
     this.router = router;
+  }
+
+  /**
+   * Prune журнала гигиены (W14-002) + НОВЫЙ чекпоинт сразу после перезаписи:
+   * frontier пересчитывается, прежний манифест больше не описывает журнал.
+   * checkpoint.ts и hygiene.ts используются как есть (не меняются).
+   * Нечего удалять → журнал не переписывается, чекпоинт не пересоздаётся.
+   */
+  pruneAndRecheckpoint(hygiene: MemoryHygiene): { removed: string[]; manifest: CheckpointManifest | null } {
+    const { removed } = hygiene.prune();
+    if (removed.length === 0) return { removed, manifest: null };
+    return { removed, manifest: createCheckpoint(this.memory.rootDir, this.cursor) };
   }
 
   resume(): void {

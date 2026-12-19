@@ -38,6 +38,7 @@
 | `marketing/brand/stapel-mono.svg` | монохромный локап, `currentColor` (печать, гравировка, штамп) |
 | `marketing/brand/size-test.png` | evidence: рендеры знака 16/32/64/128 px + увеличения |
 | `marketing/brand/ref-cell2.png` | кроп ячейки-референса №2 (2×), источник геометрии и проб |
+| `marketing/brand/stapel-logo.png` | растровый локап для README/GitHub (предоставлен владельцем 2026-12-19, 2172×724): знак + wordmark на светлом фоне |
 
 Правила:
 1. Минимальный размер знака — 16 px по ширине (проверено, §4). Локап — не ниже

@@ -9,6 +9,9 @@ import { BudgetLedger, BudgetGuard, type Budget } from '../budget/ledger.ts';
 import type { UsageJournal } from '../budget/journal.ts';
 import type { WaveTicket } from './planner.ts';
 import type { ModelRef, ModelRole } from '../router/types.ts';
+import type { ModelRouter } from '../router/router.ts';
+import { CheckpointVerifyFailedError, type FactorySession } from '../memory/hot-swap.ts';
+import type { CheckpointManifest, VerifyResult } from '../memory/checkpoint.ts';
 
 export interface StepOutcome {
   evidence: string;
@@ -25,7 +28,25 @@ export interface StepSpec {
 export type RunnerEvent =
   | { type: 'step_done'; ticketId: string; attempt: number }
   | { type: 'step_failed'; ticketId: string; attempt: number; reason: string }
-  | { type: 'paused_escalation'; ticketId: string; reason: string };
+  | { type: 'paused_escalation'; ticketId: string; reason: string }
+  | { type: 'swap_done'; ticketId: string }
+  | { type: 'swap_verify_failed'; ticketId: string; reason: string };
+
+/**
+ * Opt-in авто-интеграция verifiedSwap (W19-005, limitations #23): без этого
+ * конфига поведение WaveRunner прежнее (смены роутера нет). С конфигом —
+ * перед нарядом спрашиваем nextRouter; если он отличается от текущего роутера
+ * сессии — verifiedSwap (verify перед сменой, W14-001). Провал verify →
+ * волна останавливается честно: наряд и остаток — PAUSED_ESCALATION, старый
+ * роутер нетронут, никакого «героизма».
+ */
+export interface RunnerSwapConfig {
+  session: FactorySession;
+  /** Роутер для следующего наряда; null/undefined — смены не требуется. */
+  nextRouter?: (ticket: WaveTicket) => ModelRouter | null;
+  /** Инъекция verify для тестов; по умолчанию verifyCheckpoint внутри сессии. */
+  verify?: (rootDir: string, manifest: CheckpointManifest) => VerifyResult;
+}
 
 export interface WaveEntry {
   ticketId: string;
@@ -43,11 +64,45 @@ export interface WaveReport {
 
 export class WaveRunner {
   /** journal (W15-004): опциональная персистентность usage — append-only JSONL. */
-  constructor(private opts: { memory: MarkdownMemory; ledger: BudgetLedger; journal?: UsageJournal; onEvent?: (e: RunnerEvent) => void }) {}
+  constructor(private opts: {
+    memory: MarkdownMemory;
+    ledger: BudgetLedger;
+    journal?: UsageJournal;
+    onEvent?: (e: RunnerEvent) => void;
+    swap?: RunnerSwapConfig;
+  }) {}
 
   async runWave(waveId: string, order: WaveTicket[], steps: Map<string, StepSpec>): Promise<WaveReport> {
     const entries: WaveEntry[] = [];
-    for (const t of order) {
+    for (let oi = 0; oi < order.length; oi++) {
+      const t = order[oi];
+      // Opt-in verifiedSwap (W19-005): смена провайдера только через проверенный
+      // чекпоинт; провал verify останавливает волну честно (анти-героизм).
+      if (this.opts.swap) {
+        const cfg = this.opts.swap;
+        const next = cfg.nextRouter?.(t) ?? null;
+        if (next && next !== cfg.session.currentRouter()) {
+          let reason: string | null = null;
+          try {
+            cfg.session.verifiedSwap(next, cfg.verify);
+            this.opts.onEvent?.({ type: 'swap_done', ticketId: t.id });
+          } catch (e) {
+            reason = e instanceof CheckpointVerifyFailedError
+              ? e.code + ': ' + e.failures.join(', ')
+              : 'SWAP_FAILED: ' + String(e);
+            this.opts.onEvent?.({ type: 'swap_verify_failed', ticketId: t.id, reason });
+          }
+          if (reason) {
+            entries.push({ ticketId: t.id, status: 'PAUSED_ESCALATION', attempts: 0, reason });
+            for (const rest of order.slice(oi + 1)) {
+              const stopReason = 'WAVE_STOPPED: ' + reason;
+              entries.push({ ticketId: rest.id, status: 'PAUSED_ESCALATION', attempts: 0, reason: stopReason });
+              this.opts.onEvent?.({ type: 'paused_escalation', ticketId: rest.id, reason: stopReason });
+            }
+            return { waveId, entries, totals: this.opts.ledger.totals({ waveId }) };
+          }
+        }
+      }
       const step = steps.get(t.id);
       if (!step) {
         entries.push({ ticketId: t.id, status: 'PAUSED_ESCALATION', attempts: 0, reason: 'NO_STEP_SPEC' });

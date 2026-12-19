@@ -273,6 +273,19 @@ W18-005 DONE (контракт адаптеров + референсный ад�
 в агентской песочнице неисполним (Docker/DEC-002/визуальная приёмка — нужен
 человек); W18-007 BLOCKED (в requires W18-002); limitations #28 (фид) и #29б
 (MX-004) приведены к факту.
+Волна W19 (исполнена по диспатчу docs/DISPATCH.md, 2026-12-19): W19-006 DONE
+(лого владельца 2172×724 в marketing/brand/stapel-logo.png — путь ссылки README;
+факт в DESIGN_SPECS §3); W19-001 DONE (CI GitHub Actions: .github/workflows/ci.yml —
+гейты 01–11 + suite на push/PR, compose healthcheck и mlog-job отдельные; отклонение
+от DoD раскрыто: зелёный прогон на push в main, политика сессии запрещает тестовые
+ветки; compose-job — явный SKIP до секрета CI_POSTGRES_PASSWORD); W19-003 DONE
+(общий пакет packages/validator, обёртки L1/L2, дубль устранён); W19-002 DONE
+(гейт 04: живой LLM-ревьювер через ModelRouter + персистентная review-база,
+классификация W13-001 не менялась); W19-004 DONE (quota opt-in поллинг +
+планировщик resume ≤16 ч); W19-005 DONE (verifiedSwap opt-in в WaveRunner,
+типизированный провал verify, prune → новый чекпоинт); W19-007 DONE (docs волны).
+Suite оркестратора 292 pass / 0 fail, client 61/61, гейты 01–11 PASS вердиктом
+runner'а. Заблокированная полоса и следующий шаг — в docs/DISPATCH.md.
 Metalogos: пин 0.42.0, MX-001…006 сверены (последний «проверено чтением» пункт
 MX-004 закрыт живым прогоном W18-006), wave-планирование доступно нативно
 (W16-002), формат скиллов совместим с реестром mlog (W16-003). Сверка 2026-12-19

@@ -74,7 +74,7 @@
       "orchestrator/src/gate-runner/llm-reviewer.ts"
     ],
     "verification": "review-base.test.ts 16/16 (round-trip, битый JSON → ReviewBaseLoadError, advance только на CLEAN, CLI show/advance, subprocess-прогоны гейта 04 с mock-HTTP провайдером: CLEAN/FINDINGS/EMPTY/недоступный транспорт, персистентность базы через прогон, битая база → FAILED); suite оркестратора 274 pass/0 fail/18 skip; tsc чистый; без STAPEL_AI_REVIEWER/OUTPUT гейт даёт прежний явный SKIP exit 0.",
-    "notes": "Роутер не менялся (используется как есть); секреты только из env по имени переменной; авария транспорта/роутера = FAILED exit 1 (fail-closed, молчание ≠ CLEAN)."
+    "notes": "Роутер не менялся (используется как есть); секреты только из env по имени переменной; авария транспорта/роутера = FAILED exit 1 (fail-closed, молчание ≠ CLEAN). CI-followup (bfaf748): collectDiff получил maxBuffer 64 MiB и потолок DIFF_CAP_BYTES 512 KiB с явной нотой усечения — в shallow-клонах CI (fetch-depth=1) патч HEAD = всё дерево, дефолтный maxBuffer 1 MiB убивал git (ENOBUFS); проверено shallow-клоном 16/16 и зелёным run 50517548545."
   }
 }
 ---

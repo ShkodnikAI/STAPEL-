@@ -1,6 +1,8 @@
 /**
  * App (L1): холст + инспектор + экспорт графа + очередь внимания (W15-001)
- * + живой фид сессий оркестратора (W17-003). Единственный источник истины
+ * + живой фид сессий оркестратора (W17-003) + гейт аутентификации (W18-003:
+ * AuthGate оборачивает App, сессия проверяется через GET /auth/me; отказ
+ * сервера — fail-closed на форме входа). Единственный источник истины
  * графа — docs/machine-graph.json (импорт без копии); правки живут в состоянии
  * до экспорта. Локальные сессии — localStorage + импорт/экспорт JSON; фид
  * опрашивает GET /sessions каждые 5 секунд (VITE_FEED_URL, по умолчанию
@@ -26,6 +28,8 @@ import {
 } from './components/session-store.ts';
 import { pollFeed, mergeFeedSessions, type FeedPoll } from './components/feed.ts';
 import type { SessionInfo } from './components/attention.ts';
+import { AuthGate, gateDecision, authErrorText, type AuthState, type Credentials } from './components/AuthGate.tsx';
+import { login as authLogin, register as authRegister, logout as authLogout, fetchMe, type AuthUser } from './components/auth-api.ts';
 import defaultGraph from '../../docs/machine-graph.json';
 
 /** Вне браузера (SSR-smoke) localStorage нет — сессии живут только в памяти. */
@@ -57,9 +61,37 @@ export function App() {
   const node = selected ? nodeById(graph, selected) : null;
   const isBrowser = typeof window !== 'undefined';
 
+  /** Auth-состояние (W18-003): fail-closed — старт с show-login, сессия только через /auth/me. */
+  const [authState, setAuthState] = useState<AuthState>('anonymous');
+  const [sessionValid, setSessionValid] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authMessage, setAuthMessage] = useState<string | null>(null);
+  const [authBusy, setAuthBusy] = useState(false);
+
   useEffect(() => {
     saveSessions(storage, sessions);
   }, [sessions]);
+
+  /** Проверка существующей cookie-сессии при загрузке (GET /auth/me). */
+  useEffect(() => {
+    if (!isBrowser) return;
+    let stopped = false;
+    void (async () => {
+      const me = await fetchMe();
+      if (stopped) return;
+      if (me.ok) {
+        setAuthUser(me.user);
+        setAuthState('authenticated');
+        setSessionValid(true);
+      } else if (me.code !== 'UNAUTHENTICATED') {
+        // Сервер недоступен/мусор — остаёмся на форме входа с причиной (App не падает).
+        setAuthMessage(authErrorText(me.code));
+      }
+    })();
+    return () => {
+      stopped = true;
+    };
+  }, [isBrowser]);
 
   /** Живой фид (W17-003): опрос оркестратора; сбой не роняет App (feed → off). */
   useEffect(() => {
@@ -109,6 +141,65 @@ export function App() {
     }
   };
 
+  /**
+   * Вход/регистрация (W18-003): после успеха сессия ПРОВЕРЯЕТСЯ через
+   * GET /auth/me (клиент не граница безопасности); любой отказ —
+   * детерминированный текст authErrorText, форма входа сохраняется.
+   */
+  const submitAuth = async (mode: 'login' | 'register', c: Credentials): Promise<void> => {
+    setAuthBusy(true);
+    setAuthMessage(null);
+    try {
+      const res = mode === 'login' ? await authLogin(c.email, c.password) : await authRegister(c.email, c.password);
+      if (!res.ok) {
+        setAuthState('anonymous');
+        setSessionValid(false);
+        setAuthMessage(authErrorText(res.code, res.fields));
+        return;
+      }
+      const me = await fetchMe();
+      if (me.ok) {
+        setAuthUser(me.user);
+        setAuthState('authenticated');
+        setSessionValid(true);
+      } else {
+        setAuthState('anonymous');
+        setSessionValid(false);
+        setAuthMessage(authErrorText(me.ok ? 'UNAUTHENTICATED' : me.code));
+      }
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  /** Выход: идемпотентный серверный + локальный сброс; сеть недоступна — честное сообщение. */
+  const doLogout = async (): Promise<void> => {
+    setAuthBusy(true);
+    try {
+      const res = await authLogout();
+      setAuthState('anonymous');
+      setSessionValid(false);
+      setAuthUser(null);
+      setAuthMessage(res.ok ? null : 'Сервер недоступен — локальный выход выполнен; серверная сессия истечёт по TTL');
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const decision = gateDecision(authState, sessionValid);
+  if (decision !== 'show-app') {
+    return (
+      <AuthGate
+        state={authState}
+        sessionValid={sessionValid}
+        busy={authBusy}
+        message={authMessage}
+        onLogin={(c) => void submitAuth('login', c)}
+        onRegister={(c) => void submitAuth('register', c)}
+      />
+    );
+  }
+
   return (
     <div style={{ display: 'flex', height: '100vh', background: '#1A1A1A', color: '#F7F5F0', fontFamily: 'Inter, system-ui, sans-serif' }}>
       <main style={{ flex: 1, minWidth: 0 }}>
@@ -121,6 +212,19 @@ export function App() {
           <span style={{ color: feed?.ok ? '#D3A444' : '#8C8C8C' }} title={feed?.ok ? `seq ${feed.snapshot.seq}` : feed ? feed.reason : 'опрос…'}>
             {!isBrowser || feed === null ? '…' : feed.ok ? 'live' : 'off'}
           </span>
+        </p>
+        <p style={{ color: '#8C8C8C', fontSize: 12, margin: '0 0 8px', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={authUser?.email ?? ''}>
+            {authUser?.email ?? 'сессия'}
+          </span>
+          <button
+            type="button"
+            disabled={authBusy}
+            onClick={() => void doLogout()}
+            style={{ background: '#3A3A3A', color: '#F7F5F0', border: '1px solid #8C8C8C', padding: '2px 8px', cursor: authBusy ? 'wait' : 'pointer', fontSize: 12 }}
+          >
+            Выйти
+          </button>
         </p>
         <AttentionQueue
           sessions={visibleSessions}

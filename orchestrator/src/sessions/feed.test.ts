@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   SessionFeed, FeedInputError, SessionNotFoundError, ReadNotUnreadError,
-  routerFeedBridge, SESSION_STATES, ROUTER_EVENT_TYPES,
+  routerFeedBridge, SESSION_STATES, ROUTER_EVENT_TYPES, FEED_EVENT_KINDS,
 } from './feed.ts';
 import { ModelRouter } from '../router/router.ts';
 import { ProviderError, type Provider, type ChatResponse } from '../router/types.ts';
@@ -186,4 +186,46 @@ test('интеграция: exhausted-цепочка → onExhausted → failed 
 
 test('контракт состояний совпадает с L1 attention.ts', () => {
   assert.deepEqual([...SESSION_STATES], ['running', 'failed', 'unreachable', 'needs-input', 'unread', 'read', 'done']);
+});
+
+// ---- W18-004: restore/exportState (аддитивно; in-memory дефолт не меняется) ----
+
+test('restore: засев сессий и событий; snapshot детерминирован; eventsSince работает', () => {
+  const feed = new SessionFeed({
+    now: () => 100,
+    restore: {
+      sessions: [
+        { id: 'b', title: 'Б', state: 'unread', updatedAt: 1 },
+        { id: 'a', title: 'А', state: 'running', updatedAt: 2 },
+      ],
+      events: [
+        { seq: 1, at: 1, sessionId: 'b', kind: 'upsert' },
+        { seq: 2, at: 2, sessionId: 'a', kind: 'upsert' },
+      ],
+      seq: 2,
+    },
+  });
+  assert.deepEqual(feed.snapshot().map((s) => s.id), ['a', 'b']);
+  assert.equal(feed.currentSeq, 2);
+  assert.equal(feed.size, 2);
+  assert.deepEqual(feed.eventsSince(1).map((e) => e.seq), [2]);
+  const next = feed.upsert({ id: 'c', title: 'В' });
+  assert.equal(next.updatedAt, 100);
+  assert.equal(feed.currentSeq, 3); // seq продолжается, не сбрасывается
+});
+
+test('restore: вход копируется — мутация переданных массивов не влияет на фид', () => {
+  const sessions = [{ id: 's1', title: 'Первая', state: 'running' as const, updatedAt: 1 }];
+  const events = [{ seq: 1, at: 1, sessionId: 's1', kind: 'upsert' as const, detail: { title: 'Первая' } }];
+  const feed = new SessionFeed({ restore: { sessions, events, seq: 1 } });
+  sessions[0].title = 'МУСОР';
+  events[0].sessionId = 'МУСОР';
+  (events[0].detail as Record<string, unknown>).title = 'МУСОР';
+  assert.equal(feed.snapshot()[0].title, 'Первая');
+  assert.equal(feed.eventsSince(0)[0].sessionId, 's1');
+  assert.equal((feed.eventsSince(0)[0].detail as Record<string, unknown>).title, 'Первая');
+});
+
+test('FEED_EVENT_KINDS: закрытый набор из 6 видов (контракт FeedEventKind)', () => {
+  assert.deepEqual([...FEED_EVENT_KINDS], ['upsert', 'transition', 'read', 'router', 'failed', 'needs-input']);
 });

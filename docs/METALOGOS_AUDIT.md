@@ -18,7 +18,7 @@ Runtime: release **v0.40.2**, source commit `952eb93bd3d54bf963e9fd8800a94e5f188
 | Транспорт MCP/serve | ЕСТЬ | `metalogos-server/src/mcp_server.rs`: stdio/http/sse, allowlist, bearer | Оркестратор и клиент ходят в mlog через MCP/CLI |
 | Процесс наряды/волны | ЕСТЬ как governance | коммиты «Naryad №… volna …», `docs/GOVERNANCE.md`, `newcomer-contract.md` | Дисциплина фабрики = процесс Metalogos; runtime DAG-планировщик волн — **MX-003** |
 | Песочница/capabilities | ЕСТЬ | `capability.rs`, `grants.rs`, `fs_gate.rs` | Переиспользовать вместо плана Docker-песочницы |
-| Web-auth пользователей PWA | НЕТ (только MCP bearer) | `mcp_server.rs --auth-token` | Продуктовый слой Стапеля остаётся (обосновано: auth продукта ≠ security агентов); опционально **MX-004** |
+| Web-auth пользователей PWA | ЕСТЬ с 0.42.0 (№1064): `/_auth/register`, `/_auth/login`, `/_auth/logout`; `_mlog_session` HttpOnly + CSRF №125 | `metalogos-server/src/session_auth.rs` | Продуктовый слой Стапеля остаётся своим (обосновано: auth продукта ≠ security агентов); **MX-004** проверен живым прогоном serve (W18-006, 16/16): [research/mlog-serve-session-auth.md](research/mlog-serve-session-auth.md) |
 | machine-graph → .mlog | НЕТ | компилятора графа машины в flows нет | **MX-005**; временно генерация .mlog из графа — слой клиента (W05-003) |
 
 ## Что переделывается в Стапеле (волна W05_REBASE)

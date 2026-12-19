@@ -143,13 +143,22 @@
     /sessions, /events?since=N, порт 8784), App опрашивает /api/sessions каждые
     5 секунд через vite dev-proxy (VITE_FEED_URL), слияние fail-closed (фид
     авторитетен, локальное прочтение — overlay), при сбое фида App продолжает
-    работу с локальными сессиями (индикатор «фид: off»). НЕ реализовано: фид
-    глобальный (без авторизации и разделения по пользователям), in-memory (без
-    персистентности), SSE/long-polling нет; браузерный рендер агентом не
-    проверяется (см. #15). Проверено: feed.test (orchestrator) 13/13, sessions
-    server.test 11/11, client feed.test 8/8, client 39/39, tsc + vite build,
-    интеграционный smoke оркестратор↔клиент (upsert→router-event→transition→
-    events?since=1).
+    работу с локальными сессиями (индикатор «фид: off»). Обновление W18-004
+    (2026-12-19): серверный фид ПЕРСОНАЛЬНЫЙ и ПЕРСИСТЕНТНЫЙ — все роуты кроме
+    GET /health требуют cookie-сессию stapel_sid (без валидной → 401
+    UNAUTHENTICATED; SessionStore W17-001 используется импортом, auth-код не
+    менялся), фиды изолированы по пользователям (чужой sessionId → 404 тем же
+    кодом, что для несуществующего), состояние — JSON на пользователя в
+    STAPEL_FEED_DIR (.data/sessions, вне git) с атомарной записью tmp+fsync+rename
+    и fail-closed загрузкой (FEED_PERSIST_LOAD_FAILED с путём → 500, отказ
+    локален); seq монотонен после перезапуска; in-memory дефолт сохранён
+    (аддитивно: opts.restore/exportState). НЕ реализовано: SSE/long-polling нет;
+    клиентский опрос фида (feed.ts W17-003) пока БЕЗ credentials — до e2e-связки
+    «логин → свой фид» (отдельная задача после W18-003/W18-004) сервер отвечает
+    ему 401 и App показывает «фид: off»; браузерный рендер агентом не проверяется
+    (см. #15). Проверено: sessions feed.test 16/16, server.test 17/17,
+    persist.test 10/10, orchestrator 258 pass / 0 fail (18 skip без MLOG_BIN),
+    client 57/57, tsc + vite build.
 
 29. Реализована сверка Metalogos 0.42.0 и переход wave-runtime на нативный путь
     (W16-001…004). НЕ реализовано/не проверено: (а) холстовая схема graph не сводится с
@@ -173,7 +182,20 @@
     68 success / 2 skipped / 1 failure `coverage (non-blocking)` — flake одного
     юнит-теста в неблокирующем lane, не регресс). Поезд rc 19.12 → публикация
     21.12 по расписанию (RED-риск В111 §2 снят); пин v0.42.0 не меняется;
-    (б) `mlog serve` с `session_auth` не поднимался (MX-004 проверен чтением исходников);
+    (б) `mlog serve` с `session_auth` — проверен ЖИВЫМ прогоном (W18-006,
+    2026-12-19, бинарь v0.42.0 intake SHA256 W16-001): матрица 16/16 совпала с
+    эталоном REFERENCE §«Session auth»/контракт-теста №1064 — register 201
+    (дубль 409), неизвестный пользователь и неверный пароль — идентичные 401,
+    login 200 + `_mlog_session` (HttpOnly; Secure; SameSite=Strict; Max-Age=86400),
+    роли из регистрации доходят до `requires=[admin]`, CSRF №125 (403 без пары)
+    и session-binding №262 (403 с несвязанным токеном), logout убивает сессию
+    серверно (тот же cookie → 401); воспроизведение — `scripts/mlog-serve-check.sh`,
+    отчёт — [research/mlog-serve-session-auth.md](research/mlog-serve-session-auth.md).
+    Остались непроверенными: персистентность между перезапусками (без
+    METALOGOS_HMAC_KEY ключ случайный, сессии не переживают рестарт — WARN
+    стартового лога; LIM-SAUTH-1..3 upstream), форма argon2id-хеша в хранилище,
+    пороги валидации (пароль 8+, username charset, потолок 10 000), rate-limit
+    100 req/min, boot-guard зарезервированного префикса `/_auth/`;
     (в) проектор волн теряет поля наряда, которых нет в закрытой схеме ADR-0235
     (target_files, forbidden_files, acceptance_criteria, model_role) — они остаются
     только у локального планировщика/гейтов; (г) приёмочный сценарий «идея → сайт»
@@ -184,8 +206,3 @@
     GitHub API (releases/tags/compare v0.42.0...main/check-runs/issue #2310),
     байт-сравнение фикстуры №1106 с нашим графом — совпадает; fetch v0.42.0 + smoke OK;
     прогон расширения НЕ выполнялся (релизного бинаря нет, CI-артефакт не запускается).
- приёмочный сценарий «идея → сайт»
-    end-to-end через mlog wave-поверхность не прогонялся.
-    Проверено: mlog-wave.test 15/15 и skills.test 10/10 на реальном бинаре 0.42.0
-    (MLOG_BIN задан), без бинаря те же наряды снимаются как SKIP; полный suite
-    orchestrator 200/200 с бинарем, 182 pass / 18 skip без него.

@@ -175,6 +175,41 @@
       "claim": "Живой фид в App: опрос /api/sessions каждые 5 секунд через dev-proxy, индикатор live/off, AttentionQueue на слитом списке",
       "evidence": "client/src/app.tsx",
       "verified_by": "W17-003"
+    },
+    {
+      "claim": "Клиентский auth-api fail-closed: инъектируемый транспорт, credentials:'include', детерминированные коды INVALID_INPUT/DUPLICATE_REGISTRATION/INVALID_CREDENTIALS/UNAUTHENTICATED/UNREACHABLE/INVALID_RESPONSE по ответам W17-001",
+      "evidence": "client/src/components/auth-api.test.ts",
+      "verified_by": "W18-003"
+    },
+    {
+      "claim": "AuthGate: детерминированные русские сообщения на все 6 кодов ошибок, gateDecision-матрица 6 кейсов, контракты M1 сохранены (AUTH_COOKIE stapel_sid, компонент-функция)",
+      "evidence": "client/src/components/AuthGate.test.ts",
+      "verified_by": "W18-003"
+    },
+    {
+      "claim": "Фид сессий персональный и персистентный: без cookie-сессии 401 UNAUTHENTICATED, чужой sessionId 404 без утечки, JSON на пользователя с атомарной записью tmp+fsync+rename, fail-closed FEED_PERSIST_LOAD_FAILED, seq монотонен после перезапуска",
+      "evidence": "orchestrator/src/sessions/server.test.ts",
+      "verified_by": "W18-004"
+    },
+    {
+      "claim": "Персистентность фида: round-trip save/load, 11 fail-closed проверок формы состояния, повреждённый файл отказывает локально (другие пользователи работают), копии exportState",
+      "evidence": "orchestrator/src/sessions/persist.test.ts",
+      "verified_by": "W18-004"
+    },
+    {
+      "claim": "Контракт адаптеров дизайн-движков: реестр с fail-fast на дубликат id, неизвестный движок NEEDS_INFO, референсный адаптер детерминирован (без Date/random), off-palette проходит сквозь адаптер и отклоняется brand guard нормализатора (REJECTED)",
+      "evidence": "workers/design-worker/src/adapters.test.ts",
+      "verified_by": "W18-005"
+    },
+    {
+      "claim": "MX-004 проверен живым прогоном: mlog serve v0.42.0 c session_auth поднят (intake SHA256), матрица 16/16 совпала с эталоном REFERENCE/№1064 — register 201, login 200 + _mlog_session HttpOnly/Secure/SameSite=Strict, идентичные 401, CSRF №125/№262 403, logout убивает сессию серверно",
+      "evidence": "scripts/mlog-serve-check.sh",
+      "verified_by": "W18-006"
+    },
+    {
+      "claim": "Разведка OpenSpec v2.4.1 (SHA b63cc4f): модель specs/changes/delta-спеков сопоставлена со STAPEL, рекомендации R1-R5 с решениями владельца; чужой код не копировался",
+      "evidence": "docs/research/openspec-recon.md",
+      "verified_by": "W18-009"
     }
   ]
 }

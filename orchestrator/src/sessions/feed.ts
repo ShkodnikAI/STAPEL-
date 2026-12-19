@@ -6,6 +6,8 @@
  * БЕЗ изменения состояния — видимость; состояние меняют явные переходы.
  * Кольцо llm_failover_events самого mlog не читается (раскрыто в limitations).
  * Чистая логика: now() инъектируется, вход не мутируется, snapshot детерминирован.
+ * W18-004 (аддитивно): restore-засев из персистентности + exportState();
+ * in-memory дефолт сохранён — без opts.restore поведение W17-002 не меняется.
  */
 import type { RouterEvent } from '../router/types.ts';
 
@@ -31,6 +33,11 @@ export interface FeedSession {
 }
 
 export type FeedEventKind = 'upsert' | 'transition' | 'read' | 'router' | 'failed' | 'needs-input';
+
+/** Закрытый набор FeedEventKind — для fail-closed валидации персистентности (persist.ts). */
+export const FEED_EVENT_KINDS: readonly FeedEventKind[] = [
+  'upsert', 'transition', 'read', 'router', 'failed', 'needs-input',
+];
 
 export interface FeedEvent {
   seq: number;
@@ -70,10 +77,23 @@ export const ROUTER_EVENT_TYPES: readonly RouterEvent['type'][] = [
   'fallback_used', 'provider_unavailable', 'provider_recovered', 'attempt_skipped', 'quota_deferred',
 ];
 
+/**
+ * Состояние для восстановления из персистентности (W18-004). Валидацию
+ * выполняет caller (persist.ts: parseFeedState) — SessionFeed доверяет типам,
+ * но защищается от превышения cap и немонотонного seq.
+ */
+export interface FeedRestoreState {
+  sessions: readonly FeedSession[];
+  events: readonly FeedEvent[];
+  seq: number;
+}
+
 export interface SessionFeedOpts {
   now?: () => number;
   /** Вместимость журнала событий; по умолчанию 1000. */
   cap?: number;
+  /** Засев состоянием из хранилища (W18-004); по умолчанию — пустой in-memory фид. */
+  restore?: FeedRestoreState;
 }
 
 export class SessionFeed {
@@ -86,6 +106,26 @@ export class SessionFeed {
   constructor(opts: SessionFeedOpts = {}) {
     this.now = opts.now ?? Date.now;
     this.cap = opts.cap ?? 1000;
+    if (opts.restore) {
+      for (const s of opts.restore.sessions) this.sessions.set(s.id, { ...s });
+      // Хвост не длиннее cap; seq — не меньше максимального seq событий (монотонность).
+      const tail = opts.restore.events.slice(-this.cap);
+      this.events = tail.map((e) => ({ ...e, ...(e.detail ? { detail: { ...e.detail } } : {}) }));
+      const maxEventSeq = this.events.reduce((m, e) => (e.seq > m ? e.seq : m), 0);
+      this.seq = Math.max(opts.restore.seq, maxEventSeq, 0);
+    }
+  }
+
+  /**
+   * Полное состояние для персистентности (W18-004): глубокие копии —
+   * результат можно сериализовать и мутировать без влияния на фид.
+   */
+  exportState(): { sessions: FeedSession[]; events: FeedEvent[]; seq: number } {
+    return {
+      sessions: this.snapshot(),
+      events: this.events.map((e) => ({ ...e, ...(e.detail ? { detail: { ...e.detail } } : {}) })),
+      seq: this.seq,
+    };
   }
 
   get currentSeq(): number {

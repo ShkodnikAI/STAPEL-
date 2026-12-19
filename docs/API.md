@@ -451,3 +451,120 @@ design/gtm-сервисов. Entry: `main.ts` (PORT 8784, фид in-memory).
 - `parseFeedSnapshot` — client/src/components/feed.ts
 - `pollFeed` — client/src/components/feed.ts
 - `mergeFeedSessions` — client/src/components/feed.ts
+
+## client/src/components/auth-api (W18-003)
+
+Клиентские обёртки auth-роутов W17-001: POST /auth/register|login|logout и
+GET /auth/me c credentials:'include' (HttpOnly-cookie stapel_sid); инъектируемый
+транспорт AuthFetcher (тесты без сети); база — VITE_AUTH_URL ?? '/auth'
+(DEFAULT_AUTH_BASE); типизированные коды AuthErrorCode по ответам сервера
+(INVALID_INPUT 400 / DUPLICATE_REGISTRATION 409 / INVALID_CREDENTIALS 401 /
+UNAUTHENTICATED 401) плюс UNREACHABLE (сеть) и INVALID_RESPONSE (форма ответа) —
+fail-closed, без догадок; пароль не сохраняется в localStorage.
+
+- `AuthUser` — client/src/components/auth-api.ts
+- `AuthErrorCode` — client/src/components/auth-api.ts
+- `AuthResult` — client/src/components/auth-api.ts
+- `LogoutResult` — client/src/components/auth-api.ts
+- `AuthResponse` — client/src/components/auth-api.ts
+- `AuthRequestInit` — client/src/components/auth-api.ts
+- `AuthFetcher` — client/src/components/auth-api.ts
+- `authFetch` — client/src/components/auth-api.ts
+- `DEFAULT_AUTH_BASE` — client/src/components/auth-api.ts
+- `authBase` — client/src/components/auth-api.ts
+- `register`, `login`, `fetchMe`, `logout` — client/src/components/auth-api.ts
+
+## client/src/components/AuthGate (W18-003, аддитивно)
+
+JSX-рендер по gateDecision: show-app → children, show-locked → экран блокировки,
+show-login → форма вход/регистрация (переключение режима, валидация полей
+validateCredentials, disabled при занятости). Чистая логика M1 (gateDecision,
+validateCredentials, AUTH_COOKIE) не менялась; добавлена authErrorText(code,
+fields?) — детерминированные русские сообщения на все 6 кодов AuthErrorCode
+(исчерпывающий switch, default-never под strict). app.tsx: гейт оборачивает App,
+fetchMe при монтировании (fail-closed), перепроверка /auth/me после логина,
+«Выйти» в сайдбаре. DOM-тест-раннера в клиенте нет — рендер проверен tsc +
+vite build, тесты — чистая логика (раскрыто в limitations #15).
+
+- `AuthGateFormProps` — client/src/components/AuthGate.tsx
+- `AuthGate` — client/src/components/AuthGate.tsx
+- `authErrorText` — client/src/components/AuthGate.tsx
+
+## orchestrator/src/sessions/persist (W18-004)
+
+Персистентность фида по пользователям: JSON-файл <dir>/<санитизированный
+userId>.json (feedFileName: [A-Za-z0-9_-], прочее → '_'), атомарная запись
+tmp+fsync+rename через jsonFileStore из auth/persist.ts (семантика W17-001 —
+импорт, auth-код не менялся); fail-closed загрузка: повреждённый файл или
+запись неверной формы → FEED_PERSIST_LOAD_FAILED с путём; отсутствующий файл →
+пустое состояние пользователя; seq хранится в файле — монотонность переживает
+перезапуск; parseFeedState валидирует version/userId/сессии/события/seq ≥ max
+seq событий.
+
+- `FEED_PERSIST_VERSION` — orchestrator/src/sessions/persist.ts
+- `FeedPersistState` — orchestrator/src/sessions/persist.ts
+- `FeedPersistLoadError` — orchestrator/src/sessions/persist.ts
+- `FeedPersistSaveError` — orchestrator/src/sessions/persist.ts
+- `feedFileName` — orchestrator/src/sessions/persist.ts
+- `parseFeedState` — orchestrator/src/sessions/persist.ts
+- `FeedStore` — orchestrator/src/sessions/persist.ts
+- `openFeedStore` — orchestrator/src/sessions/persist.ts
+
+## orchestrator/src/sessions/feed (W18-004, аддитивно)
+
+Аддитивно к W17-002: opts.restore (засев sessions/events/seq из хранилища,
+защита — хвост журнала не длиннее cap, seq не меньше максимального seq событий)
++ SessionFeed.exportState() (глубокие копии для сериализации) +
+FEED_EVENT_KINDS (закрытый набор FeedEventKind для fail-closed валидации
+персистентности). In-memory дефолт сохранён: без opts.restore поведение
+W17-002 не меняется.
+
+- `FEED_EVENT_KINDS` — orchestrator/src/sessions/feed.ts
+- `FeedRestoreState` — orchestrator/src/sessions/feed.ts
+
+## orchestrator/src/sessions/server (W18-004)
+
+Сервис стал персональным: все роуты кроме GET /health требуют валидную
+cookie-сессию stapel_sid (sessionStoreAuth поверх SessionStore W17-001 —
+импорт, auth-код не менялся); без/мусорная/просроченная сессия →
+401 UNAUTHENTICATED. Фиды по пользователям (FeedUserStore): inMemoryUserFeeds —
+семантика W17-002 (перезапуск процесса очищает реестр), persistentUserFeeds(dir) —
+STAPEL_FEED_DIR (.data/sessions): ленивая fail-closed загрузка (повреждённый
+файл → 500 FEED_PERSIST_LOAD_FAILED с путём, отказ локален), атомарная фиксация
+после каждой мутации (сбой записи → 500 FEED_PERSIST_SAVE_FAILED). Чужой
+sessionId → 404 FEED_SESSION_NOT_FOUND — тот же код, что для несуществующего
+(без утечки факта существования). SessionServerOpts: {auth, users, port?, host?}
+вместо {feed} — API-изменение в рамках наряда (внешних импортёров нет);
+400/404/405/409/413-семантика W17-002 сохранена.
+
+- `FeedAuth` — orchestrator/src/sessions/server.ts
+- `sessionStoreAuth` — orchestrator/src/sessions/server.ts
+- `FeedUserStoreOpts` — orchestrator/src/sessions/server.ts
+- `FeedUserStore` — orchestrator/src/sessions/server.ts
+- `inMemoryUserFeeds` — orchestrator/src/sessions/server.ts
+- `persistentUserFeeds` — orchestrator/src/sessions/server.ts
+
+## workers/design-worker/src/adapters (W18-005)
+
+Контракт адаптеров дизайн-движков: сырой вывод движка → EngineDesignOutput
+(M10-001) → normalizeDesign (design.ts НЕ менялся — нормализатор и brand guard
+работают как раньше). AdapterInputError (код ADAPTER_NEEDS_INFO, вопросы);
+createAdapterRegistry — реестр с fail-fast на дубликат id (ADAPTER_DUPLICATE_ID);
+adaptDesign(registry, engineId, raw): пустой/не-строковый engine и неизвестный
+движок → NEEDS_INFO, ошибки адаптера → NEEDS_INFO, далее нормализатор
+(OK/REJECTED/NEEDS_INFO). REFERENCE_ADAPTER 'reference-local' — детерминированный
+локальный генератор на токенах DESIGN_SPECS §1 БЕЗ внешних зависимостей (ни Date,
+ни random): палитра полностью, каркас AppShell/BrandMark/Wordmark +
+SectionPanel-1..N (sections 1..8, дефолт 3); raw.colors проходит сквозь —
+off-palette HEX отклоняет brand guard нормализатора. Внешние движки — только
+после выбора владельца (ТЗ S5, NEEDS_INFO в W18-005). Сервер: POST /adapt
+{engine, payload} → OK 200 / REJECTED 422 / NEEDS_INFO 400 (семантика /normalize),
+лимит 1 MiB и коды INVALID_JSON/405/404 сохранены; DesignServerOpts.adapters
+инъектируется (дефолт — реестр с референсным).
+
+- `DesignEngineAdapter` — workers/design-worker/src/adapters.ts
+- `AdapterInputError` — workers/design-worker/src/adapters.ts
+- `AdapterRegistry` — workers/design-worker/src/adapters.ts
+- `createAdapterRegistry` — workers/design-worker/src/adapters.ts
+- `REFERENCE_ADAPTER` — workers/design-worker/src/adapters.ts
+- `adaptDesign` — workers/design-worker/src/adapters.ts

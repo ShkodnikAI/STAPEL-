@@ -1,18 +1,23 @@
 /**
- * HTTP-сервис design-worker (L3, W15-002): тонкая обёртка node:http над
- * normalizeDesign. Runtime-зависимостей нет; изоляция воркера сохраняется
- * (чужие уровни не импортируются). Коды детерминированы: OK → 200,
- * REJECTED → 422, NEEDS_INFO → 400; невалидный JSON → 400, тело > 1 MiB → 413,
+ * HTTP-сервис design-worker (L3, W15-002; W18-005: POST /adapt — адаптеры
+ * движков): тонкая обёртка node:http над normalizeDesign/adaptDesign.
+ * Runtime-зависимостей нет; изоляция воркера сохраняется (чужие уровни не
+ * импортируются). Коды детерминированы: OK → 200, REJECTED → 422,
+ * NEEDS_INFO → 400 (и у /normalize, и у /adapt; неизвестный движок →
+ * NEEDS_INFO 400); невалидный JSON → 400, тело > 1 MiB → 413,
  * неизвестный путь → 404, неверный метод → 405.
  */
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { normalizeDesign } from './design.ts';
+import { adaptDesign, createAdapterRegistry, type AdapterRegistry } from './adapters.ts';
 
 export interface DesignServerOpts {
   port?: number;
   /** Конвенция preview.ts: 0.0.0.0; для тестов — 127.0.0.1. */
   host?: string;
+  /** Реестр адаптеров для POST /adapt; по умолчанию — только референсный. */
+  adapters?: AdapterRegistry;
 }
 
 export interface DesignServerHandle {
@@ -48,6 +53,7 @@ function readBody(req: IncomingMessage): Promise<{ body: string; tooLarge: boole
 }
 
 export async function startDesignServer(opts: DesignServerOpts = {}): Promise<DesignServerHandle> {
+  const adapters = opts.adapters ?? createAdapterRegistry();
   const server = createServer(async (req, res) => {
     try {
       const path = (req.url ?? '/').split('?')[0];
@@ -66,6 +72,24 @@ export async function startDesignServer(opts: DesignServerOpts = {}): Promise<De
           return send(res, 400, { error: 'INVALID_JSON' });
         }
         const result = normalizeDesign(input);
+        const code = result.status === 'OK' ? 200 : result.status === 'REJECTED' ? 422 : 400;
+        return send(res, code, result);
+      }
+      if (path === '/adapt') {
+        if (req.method !== 'POST') return send(res, 405, { error: 'METHOD_NOT_ALLOWED' });
+        const { body, tooLarge } = await readBody(req);
+        if (tooLarge) return send(res, 413, { error: 'BODY_TOO_LARGE' });
+        let input: unknown;
+        try {
+          input = JSON.parse(body);
+        } catch {
+          return send(res, 400, { error: 'INVALID_JSON' });
+        }
+        // Тело {engine, payload}; не-объект → engine undefined → NEEDS_INFO 400 (детерминированно).
+        const obj = typeof input === 'object' && input !== null && !Array.isArray(input)
+          ? (input as Record<string, unknown>)
+          : {};
+        const result = adaptDesign(adapters, obj.engine, obj.payload);
         const code = result.status === 'OK' ? 200 : result.status === 'REJECTED' ? 422 : 400;
         return send(res, code, result);
       }

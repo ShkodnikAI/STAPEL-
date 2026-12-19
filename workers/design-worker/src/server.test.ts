@@ -79,3 +79,54 @@ test('тело > 1 MiB → 413 BODY_TOO_LARGE', async () => {
   assert.equal(res.status, 413);
   assert.deepEqual(await json(res), { error: 'BODY_TOO_LARGE' });
 });
+
+// ---- W18-005: POST /adapt (адаптеры движков) ----
+
+test('POST /adapt: референсный движок → 200 OK, токены палитры и карта компонентов', async () => {
+  const res = await post('/adapt', JSON.stringify({ engine: 'reference-local', payload: { sections: 2 } }));
+  assert.equal(res.status, 200);
+  const body = await json(res);
+  assert.equal(body.status, 'OK');
+  assert.equal(body.tokens.brass, '#D3A444');
+  assert.equal(body.tokens['brass-ink'], '#A87F2F');
+  assert.deepEqual(body.components.map((c: any) => c.name), ['AppShell', 'BrandMark', 'SectionPanel-1', 'SectionPanel-2', 'Wordmark']);
+});
+
+test('POST /adapt: payload по умолчанию (без sections) → детерминированные 3 секции', async () => {
+  const res = await post('/adapt', JSON.stringify({ engine: 'reference-local' }));
+  assert.equal(res.status, 200);
+  const body = await json(res);
+  assert.equal(body.components.filter((c: any) => c.name.startsWith('SectionPanel')).length, 3);
+});
+
+test('POST /adapt: неизвестный движок → 400 NEEDS_INFO с именем движка', async () => {
+  const res = await post('/adapt', JSON.stringify({ engine: 'super-ai-gen', payload: {} }));
+  assert.equal(res.status, 400);
+  const body = await json(res);
+  assert.equal(body.status, 'NEEDS_INFO');
+  assert.ok(body.questions[0].includes('super-ai-gen'));
+});
+
+test('POST /adapt: off-palette в payload → 422 REJECTED (brand guard нормализатора)', async () => {
+  const res = await post('/adapt', JSON.stringify({ engine: 'reference-local', payload: { colors: { custom: '#FF0000' } } }));
+  assert.equal(res.status, 422);
+  const body = await json(res);
+  assert.equal(body.status, 'REJECTED');
+  assert.ok(body.errors.some((e: string) => e.includes('вне палитры')));
+});
+
+test('POST /adapt: мусорный payload и тело не-объект → 400 NEEDS_INFO; невалидный JSON → 400; >1 MiB → 413; GET → 405', async () => {
+  const garbage = await post('/adapt', JSON.stringify({ engine: 'reference-local', payload: 'мусор' }));
+  assert.equal(garbage.status, 400);
+  assert.equal((await json(garbage)).status, 'NEEDS_INFO');
+  const nonObject = await post('/adapt', '[1,2,3]');
+  assert.equal(nonObject.status, 400);
+  assert.equal((await json(nonObject)).status, 'NEEDS_INFO');
+  const badJson = await post('/adapt', '{не json');
+  assert.equal(badJson.status, 400);
+  assert.deepEqual(await json(badJson), { error: 'INVALID_JSON' });
+  const huge = await post('/adapt', JSON.stringify({ engine: 'reference-local', payload: { colors: { x: 'y'.repeat(1_048_577) } } }));
+  assert.equal(huge.status, 413);
+  const method = await fetch(base + '/adapt');
+  assert.equal(method.status, 405);
+});

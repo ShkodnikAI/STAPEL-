@@ -245,6 +245,11 @@
       "claim": "Растровый локап бренда в README/GitHub предоставлен владельцем и закоммичен",
       "evidence": "marketing/brand/stapel-logo.png",
       "verified_by": "W19-006"
+    },
+    {
+      "claim": "E2E «логин → свой фид»: cookie-сессия доходит до персонального фида через dev-proxy; межпроцессная свежесть SessionStore из файла",
+      "evidence": "scripts/e2e-login-feed.sh",
+      "verified_by": "W19-008"
     }
   ]
 }

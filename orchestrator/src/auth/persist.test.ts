@@ -115,3 +115,23 @@ test('get() просроченной сессии синхронизирует �
   assert.equal(store.get(s.id), null);
   assert.deepEqual(JSON.parse(readFileSync(path, 'utf8')), []); // get удалил и синхронизировал файл
 });
+
+test('W19-008: cross-process свежесть сессий — второй store видит create и invalidate первого', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'stapel-sess-xproc-'));
+  const path = join(dir, 'sessions.json');
+  const a = openPersistentSessionStore(path);
+  const b = openPersistentSessionStore(path);
+  const s = a.create('user-x');
+  assert.ok(b.get(s.id), 'store B видит сессию, созданную store A (файл-источник истины)');
+  assert.equal(a.invalidate(s.id), true);
+  assert.equal(b.get(s.id), null, 'invalidate в A видно в B (logout через auth-процесс)');
+});
+
+test('W19-008: crossProcess:false — прежнее поведение без перечитывания', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'stapel-sess-xproc-'));
+  const path = join(dir, 'sessions.json');
+  const a = openPersistentSessionStore(path, { crossProcess: false });
+  const b = openPersistentSessionStore(path, { crossProcess: false });
+  const s = a.create('user-y');
+  assert.equal(b.get(s.id), null, 'без cross-process карта локальна (семантика W17-001)');
+});

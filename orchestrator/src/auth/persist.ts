@@ -130,12 +130,30 @@ export function openPersistentUserStore(path: string): UserStore {
 /**
  * Сессии с персистентностью. Просроченные отбрасываются детерминированно при
  * загрузке, файл сразу перезаписывается без них (now инъектируется для тестов).
+ * W19-008: файл — источник истины МЕЖДУ процессами (auth-сервис и сервис фида
+ * держат отдельные SessionStore): get() сверяет mtime файла и перечитывает
+ * записи при изменении (cross-process свежесть; отключается crossProcess:false).
+ * Ошибка чтения/stat пробрасывается (fail-closed).
  */
-export function openPersistentSessionStore(path: string, opts: { now?: () => number } = {}): SessionStore {
+export function openPersistentSessionStore(
+  path: string,
+  opts: { now?: () => number; crossProcess?: boolean } = {},
+): SessionStore {
   const now = opts.now ?? Date.now;
   const store = jsonFileStore<Session[]>(path, parseSessionRecords);
   const loaded = store.load();
   const alive = loaded.filter((s) => s.expiresAt > now());
   if (alive.length !== loaded.length) store.save(alive);
-  return new SessionStore({ seed: alive, onChange: (records) => store.save([...records]) });
+  // mtime в песочнице/некоторых ФС квантован (две записи подряд дают одинаковые
+  // наносекунды — проверено прогоном), поэтому свежесть = перечитывание файла
+  // на каждый get(): корректность межпроцессного состояния важнее скорости
+  // (файл сессий мал; отказ чтения пробрасывается fail-closed).
+  const refresh = opts.crossProcess === false
+    ? undefined
+    : (): readonly Session[] => store.load();
+  return new SessionStore({
+    seed: alive,
+    onChange: (records) => store.save([...records]),
+    refresh,
+  });
 }

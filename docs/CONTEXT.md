@@ -285,7 +285,11 @@ W18-005 DONE (контракт адаптеров + референсный ад�
 планировщик resume ≤16 ч); W19-005 DONE (verifiedSwap opt-in в WaveRunner,
 типизированный провал verify, prune → новый чекпоинт); W19-007 DONE (docs волны).
 Suite оркестратора 292 pass / 0 fail, client 61/61, гейты 01–11 PASS вердиктом
-runner'а. Заблокированная полоса и следующий шаг — в docs/DISPATCH.md.
+runner'а. Вне очереди W19-008 DONE (2026-12-19): e2e «логин → свой фид» —
+credentials:'include' в pollFeed, /auth через dev-proxy, межпроцессная свежесть
+SessionStore из файла (найден и исправлен дефект 401 после register);
+scripts/e2e-login-feed.sh 8/8 PASS, orchestrator 300/0, client 62/62.
+Заблокированная полоса и следующий шаг — в docs/DISPATCH.md.
 Metalogos: пин 0.42.0, MX-001…006 сверены (последний «проверено чтением» пункт
 MX-004 закрыт живым прогоном W18-006), wave-планирование доступно нативно
 (W16-002), формат скиллов совместим с реестром mlog (W16-003). Сверка 2026-12-19

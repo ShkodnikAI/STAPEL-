@@ -381,6 +381,12 @@
 - `openPersistentUserStore` — orchestrator/src/auth/persist.ts
 - `openPersistentSessionStore` — orchestrator/src/auth/persist.ts
 
+W19-008: openPersistentSessionStore держит cross-process свежесть — get()
+перечитывает файл сессий (источник истины между auth- и feed-процессами);
+opt-out crossProcess:false возвращает локальную карту (семантика W17-001).
+mtime не используется: на квантованных ФС он маскирует изменения (проверено).
+Ошибка чтения пробрасывается fail-closed.
+
 ## orchestrator/src/auth/server (W17-001)
 
 HTTP-сервис auth (node:http, без runtime-зависимостей): GET /health;
@@ -667,3 +673,13 @@ PAUSED_ESCALATION (WAVE_STOPPED), события swap_done / swap_verify_failed,
 роутер цел, шаг не исполняется. Без конфига поведение WaveRunner прежнее.
 
 - `RunnerSwapConfig` — orchestrator/src/waves/runner.ts
+
+## client/src/components/feed (W19-008, аддитивно)
+
+`defaultFeedFetcher` — транспорт pollFeed по умолчанию: fetch c
+credentials:'include', cookie-сессия stapel_sid доходит до фида (e2e «логин →
+свой фид», limitations #28). vite dev-proxy ведёт теперь и /auth на auth-сервис
+(ORCH_AUTH_URL, дефолт 127.0.0.1:8783): логин same-origin, cookie ставится на
+origin приложения; /api по-прежнему ведёт на сервис фида (ORCH_SESSIONS_URL).
+
+- `defaultFeedFetcher` — client/src/components/feed.ts

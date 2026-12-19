@@ -18,14 +18,23 @@ export interface SessionStoreOpts {
   seed?: readonly Session[];
   /** Вызывается после каждой мутации — крючок персистентности (атомарная запись файла). */
   onChange?: (sessions: readonly Session[]) => void;
+  /**
+   * W19-008: свежесть внешнего источника (файл сессий, общий для нескольких
+   * процессов — auth и фид). Вызывается в get(); возвращает записи для замены
+   * карты или null, если обновления нет. Ошибка источника пробрасывается
+   * (fail-closed: недоступный источник сессий ≠ валидная сессия).
+   */
+  refresh?: () => readonly Session[] | null;
 }
 
 export class SessionStore {
   private sessions = new Map<string, Session>();
   private onChange?: (sessions: readonly Session[]) => void;
+  private refresh?: () => readonly Session[] | null;
 
   constructor(opts: SessionStoreOpts = {}) {
     this.onChange = opts.onChange;
+    this.refresh = opts.refresh;
     for (const s of opts.seed ?? []) this.sessions.set(s.id, s);
   }
 
@@ -43,6 +52,13 @@ export class SessionStore {
   }
 
   get(id: string): Session | null {
+    // W19-008: внешний источник (общий файл сессий нескольких процессов) может
+    // знать сессию, которой нет в локальной карте (register в auth-процессе,
+    // invalidate там же) — освежаем карту до поиска. null = обновления нет.
+    if (this.refresh) {
+      const recs = this.refresh();
+      if (recs) this.sessions = new Map(recs.map((s) => [s.id, s]));
+    }
     const s = this.sessions.get(id);
     if (!s) return null;
     if (Date.now() > s.expiresAt) {

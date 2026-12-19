@@ -47,8 +47,15 @@ export function parseFeedSnapshot(raw: unknown): { snapshot: FeedSnapshot | null
   return { snapshot: { sessions: parsed.sessions, seq: seq as number }, errors: [] };
 }
 
+/**
+ * Транспорт по умолчанию (W19-008, e2e «логин → свой фид»): cookie-сессия
+ * stapel_sid обязана доходить до фида — credentials:'include' (same-origin
+ * через dev-proxy /api и /auth; cross-origin — только с CORS allow-credentials).
+ */
+export const defaultFeedFetcher: FeedFetcher = (url) => fetch(url, { credentials: 'include' });
+
 /** Один опрос фида: сеть/не-200 → 'unreachable', мусор в теле → 'invalid'. */
-export async function pollFeed(url: string, fetcher: FeedFetcher = fetch): Promise<FeedPoll> {
+export async function pollFeed(url: string, fetcher: FeedFetcher = defaultFeedFetcher): Promise<FeedPoll> {
   let res: FeedResponse;
   try {
     res = await fetcher(url);

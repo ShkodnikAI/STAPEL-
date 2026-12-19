@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Вне очереди W19-008 — e2e «логин → свой фид» + межпроцессная свежесть SessionStore (2026-12-19)
+
+- Наряд №W19-008 (P1, coder, limitations #28): **e2e-связка «логин → свой фид»** — client: `defaultFeedFetcher` (fetch c credentials:'include', cookie stapel_sid доходит до фида), vite dev-proxy ведёт теперь и `/auth` на auth-сервис (ORCH_AUTH_URL, дефолт 127.0.0.1:8783) — логин same-origin, cookie ставится на origin приложения; orchestrator: `SessionStoreOpts.refresh` + перечитывание файла сессий на каждый get() в openPersistentSessionStore (cross-process источник истины; opt-out crossProcess:false) — НАЙДЕН И ИСПРАВЛЕН реальный дефект интеграции: auth- и feed-процессы держали раздельные in-memory SessionStore над общим файлом, cookie register получала 401 от фида (mtime-свежесть отклонена: на квантованных ФС две записи подряд дают одинаковые mtimeNs — проверено зондом); get() просроченной сессии по-прежнему синхронизирует файл (контракт W17-001 не ослаблен). Проверено: scripts/e2e-login-feed.sh (vite dev-proxy, путь браузера: 401 без cookie → register 201 → свой фид 200 → своя сессия в фиде → logout → 401) — 8/8 PASS; e2e-login-feed.test 6/6 (HTTP-контракт обоих сервисов in-process), persist.test 13/13 (cross-process create/invalidate видны второму store; crossProcess:false — прежняя локальность), orchestrator 300/0, client 62/62, tsc/vite чистые.
+
+
 ## Волна W19 — исполнение по диспатчу (2026-12-19): W19-001…005 + внеочередные W19-000/006/007
 
 - Диспатч (W19-000, planner): `docs/DISPATCH.md` (CREATE) — порядок очереди по приоритету issue (P1 W19-001 первым, P2: 003 фундамент → 002 гейты → 004 фича → 005 ядро → docs), заблокированная полоса (W18-002/007 — человек; issue #9 движок; #20 R1–R3; W16-005 релиз Metalogos; монетизация) и следующий шаг после волны (e2e логин→фид, limitations #11/#28).

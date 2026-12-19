@@ -92,3 +92,19 @@ test('merge: пустые входы', () => {
   assert.deepEqual(mergeFeedSessions([s('a', 'unread')], []), [s('a', 'unread')]);
   assert.deepEqual(mergeFeedSessions([], [s('a', 'unread')]), [s('a', 'unread')]);
 });
+
+test('W19-008: pollFeed с дефолтным транспортом шлёт credentials include (cookie-сессия доходит до фида)', async () => {
+  const orig = globalThis.fetch;
+  let captured: RequestInit | undefined;
+  globalThis.fetch = (async (_u: string, init?: RequestInit) => {
+    captured = init;
+    return { ok: true, status: 200, json: async () => ({ sessions: [], seq: 0 }) } as unknown as Response;
+  }) as typeof fetch;
+  try {
+    const r = await pollFeed('/api/sessions');
+    assert.deepEqual(r, { ok: true, snapshot: { sessions: [], seq: 0 } });
+  } finally {
+    globalThis.fetch = orig;
+  }
+  assert.equal(captured?.credentials, 'include');
+});

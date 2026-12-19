@@ -163,13 +163,19 @@
     STAPEL_FEED_DIR (.data/sessions, вне git) с атомарной записью tmp+fsync+rename
     и fail-closed загрузкой (FEED_PERSIST_LOAD_FAILED с путём → 500, отказ
     локален); seq монотонен после перезапуска; in-memory дефолт сохранён
-    (аддитивно: opts.restore/exportState). НЕ реализовано: SSE/long-polling нет;
-    клиентский опрос фида (feed.ts W17-003) пока БЕЗ credentials — до e2e-связки
-    «логин → свой фид» (отдельная задача после W18-003/W18-004) сервер отвечает
-    ему 401 и App показывает «фид: off»; браузерный рендер агентом не проверяется
-    (см. #15). Проверено: sessions feed.test 16/16, server.test 17/17,
-    persist.test 10/10, orchestrator 258 pass / 0 fail (18 skip без MLOG_BIN),
-    client 57/57, tsc + vite build.
+    (аддитивно: opts.restore/exportState). W19-008 (2026-12-19): e2e-связка
+    «логин → свой фид» ЗАКРЫТА — pollFeed шлёт credentials:'include'
+    (defaultFeedFetcher), vite dev-proxy ведёт и /auth на auth-сервис (логин
+    same-origin, cookie ставится на origin приложения); найден и исправлен
+    РЕАЛЬНЫЙ межпроцессный дефект: auth- и feed-процессы держали раздельные
+    in-memory SessionStore над общим файлом — cookie register не виделась
+    фид-процессом (401); openPersistentSessionStore теперь освежает карту из
+    файла на каждый get() (cross-process, отключается crossProcess:false; mtime
+    не применяется — на квантованных ФС он маскирует изменения, проверено).
+    Проверено прогоном scripts/e2e-login-feed.sh (vite dev-proxy, путь браузера):
+    8/8 PASS (401 без cookie, register 201, свой фид 200, изоляция, logout → 401);
+    e2e-login-feed.test 6/6 (in-process), persist.test 13/13. НЕ реализовано:
+    SSE/long-polling нет; браузерный рендер агентом не проверяется (см. #15).
 
 29. Реализована сверка Metalogos 0.42.0 и переход wave-runtime на нативный путь
     (W16-001…004). НЕ реализовано/не проверено: (а) холстовая схема graph не сводится с

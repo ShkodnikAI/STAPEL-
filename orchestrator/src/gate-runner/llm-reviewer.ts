@@ -78,12 +78,25 @@ export async function runLlmReview(router: ModelRouter, diffText: string, maxTok
   return text;
 }
 
-/** Диф от базы до HEAD; base=null → патч HEAD-коммита (первичное ревью). */
+/** Потолок текста дифа для промпта ревьювера (512 KiB): больше — усечение с нотой. */
+export const DIFF_CAP_BYTES = 512 * 1024;
+
+/**
+ * Диф от базы до HEAD; base=null → патч HEAD-коммита (первичное ревью).
+ * В shallow-клонах (CI fetch-depth=1) HEAD выглядит корневым: патч = всё дерево,
+ * поэтому maxBuffer поднят, а превышение потолка усекается с явной нотой
+ * (ревьювер видит усечение, молча находки не теряются).
+ */
 export function collectDiff(base: string | null, cwd: string): string {
   const args = base ? ['diff', `${base}..HEAD`] : ['show', '--format=', 'HEAD'];
-  const r = spawnSync('git', args, { cwd, encoding: 'utf-8' });
-  if (r.status !== 0) throw new Error(`git ${args[0]} failed: ${(r.stderr || '').slice(0, 500)}`);
-  return r.stdout ?? '';
+  const r = spawnSync('git', args, { cwd, encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.status !== 0) {
+    throw new Error(`git ${args[0]} failed: ${(r.stderr || '').slice(0, 500) || String(r.error ?? 'unknown')}`);
+  }
+  const out = r.stdout ?? '';
+  if (out.length <= DIFF_CAP_BYTES) return out;
+  return out.slice(0, DIFF_CAP_BYTES) +
+    `\n…[diff truncated: ${String(out.length)} chars > ${String(DIFF_CAP_BYTES)}; остаток доматривать вручную]…\n`;
 }
 
 async function cliMain(argv: string[]): Promise<number> {

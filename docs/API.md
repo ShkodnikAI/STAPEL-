@@ -616,6 +616,9 @@ STAPEL_REVIEW_MAX_TOKENS); manual-роутер поверх OpenAI-совмес�
 - `REVIEWER_SYSTEM_PROMPT` — orchestrator/src/gate-runner/llm-reviewer.ts
 - `runLlmReview` — orchestrator/src/gate-runner/llm-reviewer.ts
 - `collectDiff` — orchestrator/src/gate-runner/llm-reviewer.ts
+- `DIFF_CAP_BYTES` — orchestrator/src/gate-runner/llm-reviewer.ts (потолок текста
+  дифа 512 KiB: в shallow-клонах CI патч HEAD = всё дерево, превышение усекается
+  с явной нотой ревьюверу)
 
 ## orchestrator/src/router/quota-scheduler (W19-004)
 

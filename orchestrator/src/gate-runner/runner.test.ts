@@ -50,6 +50,7 @@ test('таймаут гейта: timedOut=true, BLOCKING => FAILED', async () =>
   const r = await runGate(repo, { id: 'slow', script: slow, severity: 'BLOCKING', timeout_sec: 30 }, { timeoutSec: 1 });
   assert.equal(r.timedOut, true);
   assert.equal(verdict([r]), 'FAILED');
+  assert.equal(r.code, 'slow_timeout', 'машинный код исхода (W20-003)');
 });
 
 test('runGates only: гейты 02/07 — реальные проверки (W18-001), на дереве репо PASS/SKIP без заглушек', async () => {

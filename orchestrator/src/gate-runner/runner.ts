@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { join, isAbsolute, dirname, resolve } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { deriveGateOutcome, gateCode, verdictCode } from './codes.ts';
 
 export interface GateSpec {
   id: string;
@@ -25,6 +26,8 @@ export interface GateResult {
   timedOut: boolean;
   stdout: string;
   stderr: string;
+  /** Машинный код исхода `<gate_id>_<outcome>` (W20-003); опционально — для совместимости с ручными литералами. */
+  code?: string;
 }
 
 export function loadManifest(repoRoot: string): GateSpec[] {
@@ -54,11 +57,28 @@ export function runGate(
     child.stderr.on('data', (d) => (stderr += d.toString()));
     child.on('error', (e) => {
       clearTimeout(timer);
-      resolve({ id: gate.id, severity: gate.severity, exitCode: null, timedOut, stdout, stderr: stderr + String(e) });
+      resolve({
+        id: gate.id,
+        severity: gate.severity,
+        exitCode: null,
+        timedOut,
+        stdout,
+        stderr: stderr + String(e),
+        code: gateCode(gate.id, 'spawn_error'),
+      });
     });
     child.on('close', (code) => {
       clearTimeout(timer);
-      resolve({ id: gate.id, severity: gate.severity, exitCode: code, timedOut, stdout, stderr });
+      const result: GateResult = {
+        id: gate.id,
+        severity: gate.severity,
+        exitCode: code,
+        timedOut,
+        stdout,
+        stderr,
+      };
+      result.code = gateCode(gate.id, deriveGateOutcome(result));
+      resolve(result);
     });
   });
 }
@@ -95,11 +115,11 @@ async function main(): Promise<void> {
   const repoRoot = process.argv[2] ? resolve(process.argv[2]) : join(here, '..', '..', '..');
   const results = await runGates(repoRoot);
   for (const r of results) {
-    console.log(`${r.id}: exit=${r.exitCode} timedOut=${r.timedOut} severity=${r.severity}`);
+    console.log(`${r.id}: exit=${r.exitCode} timedOut=${r.timedOut} severity=${r.severity} code=${r.code ?? 'no_code'}`);
     if (r.stderr.trim()) console.error(r.stderr.trim());
   }
   const v = verdict(results);
-  console.log(`verdict: ${v}`);
+  console.log(`verdict: ${v} (verdict_code=${verdictCode(v)})`);
   process.exit(v === 'FAILED' ? 1 : 0);
 }
 

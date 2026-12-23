@@ -82,22 +82,37 @@ MLOG=../mlog-dist/mlog-linux-x86_64
 "$MLOG" graph compile docs/machine-graph.json --out /tmp/graph.mlog
 "$MLOG" check /tmp/graph.mlog
 "$MLOG" graph parse /tmp/graph.mlog --out /tmp/graph-roundtrip.json
-python3 - <<'PY'
-import json
-a = json.load(open('docs/machine-graph.json'))
-b = json.load(open('/tmp/graph-roundtrip.json'))
-n = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False)
-ok = n(a) == n(b)
-print('round-trip эквивалентность:', ok)
-raise SystemExit(0 if ok else 1)
-PY
+"$MLOG" graph compile /tmp/graph-roundtrip.json --out /tmp/graph-2.mlog
+cmp /tmp/graph.mlog /tmp/graph-2.mlog && echo "СТАБИЛЬНАЯ ФОРМА OK"
 ```
 
+⚠️ **Не сравнивать JSON `docs/machine-graph.json` и parse-back побайтово / по
+`sort_keys`** — ложный критерий. Прогон 2026-12-23 на v0.43.0 воспроизвёл FAIL:
+`mlog graph parse` добавляет дефолты канонической формы (`name: "Main"`,
+`input_type: "String"`, `input_value: ""`) и перечисляет узлы в топологическом
+порядке потока, а не в порядке исходного массива. Ровно поэтому побайтового
+сравнения нет в контракт-тесте Metalogos
+`n1106_stapel_instance_exports_and_round_trips_without_canvas_changes`
+(`tests/naryad_1106_machine_graph_canvas.rs`) — их критерии:
+
+1. структурная эквивалентность: `version`, `id`, `metadata`, `input_type`,
+   множество id узлов (по `sort()`), у каждого узла `type`/`position`/
+   `data.label`/`data.config` и отсутствие фабрикуемого `data.body`,
+   `edges` с **исходными** id и `source`/`target`;
+2. стабильная форма — идемпотентность:
+   `compile(parse(compile(doc))) == compile(doc)` (байт-в-байт по `.mlog`).
+
+Живое сравнение 1./2. — в `orchestrator/src/mlog/client.test.ts`
+(тест `MX-007/W16-005`), прогон 2026-12-23: **12/12 PASS** + идемпотентность
+байт-в-байт. A/B того же файла на прежнем пине: `0.42.0` →
+`error: [GRAPH_VERSION]`, `0.43.0` → `written` + `check OK`.
+
 Ожидается: compile без `[GRAPH_VERSION]`/`[GRAPH_ID]`, check OK, parse восстанавливает
-id/metadata/позиции/config/рёбра; эквивалентность true. Холст НЕ меняется. Наш
+id/metadata/позиции/config/рёбра; идемпотентность true. Холст НЕ меняется. Наш
 `docs/machine-graph.json` — байт-в-байт intake-фикстура их теста
 `n1106_stapel_instance_exports_and_round_trips_without_canvas_changes`
-(blob sha `6110989f900b64459ca931e139f4190fc75014a5`, fetched 2026-12-14).
+(blob sha `6110989f900b64459ca931e139f4190fc75014a5`, сверено `git hash-object`
+2026-12-23).
 
 ## Шаг 5 — полная проверка
 

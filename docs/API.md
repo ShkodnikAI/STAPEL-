@@ -340,7 +340,7 @@
 
 ## orchestrator/src/mlog/client (W16-001, W16-002)
 
-Методы `MlogClient` поверх CLI 0.42.0 (экспорт класса уже перечислен выше):
+Методы `MlogClient` поверх релизного CLI (пин intake **0.43.0** с 2026-12-23, `scripts/fetch-mlog.sh`; surface 0.42.0 совместим — переход проверен живым прогоном; экспорт класса уже перечислен выше):
 `wavePlan`, `waveReport` (MX-003), `skillAdd`, `skillFind`, `skillApprove`, `skillList`
 (MX-006), `graphCompile`, `graphParse` (MX-005).
 

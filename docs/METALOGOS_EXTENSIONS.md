@@ -78,7 +78,7 @@ requires не выполнены → блок), лимит попыток → п
 | MX-002 | №1062 (0.42.0) | ВЫПОЛНЕНО | `llm_failover_events()` исполняется (`count=0` на холостом кольце); в `src/llm.rs` — `is_forbidden` (403 больше не fatal), REFERENCE §6 держит строку события; контракт-тест `tests/naryad_1062_failover_semantics.rs` (9) |
 | MX-003 | №1063 (0.42.0) | ВЫПОЛНЕНО | `mlog wave plan/report` поверх carrier-файла: цикл → `[WAVE_CYCLE] a -> b -> a`; три `fail` → `paused (ATTEMPTS_EXHAUSTED)` + эскалация (rc=3); attempt по paused → `[WAVE_ATTEMPT]`; `resume` без изменения потолка → тот же отказ; отчёт — Markdown |
 | MX-004 | №1064 (0.42.0) | **ПРОВЕРЕНО ПРОГОНОМ** (W18-006, 2026-12-19) | живой HTTP-прогон `mlog serve` c `session_auth: "true"` на бинаре v0.42.0 (intake SHA256 W16-001): матрица 16/16 совпала с эталоном REFERENCE §«Session auth» и контракт-теста №1064 — register 201 (дубль 409), login 200 + `_mlog_session` (HttpOnly; Secure; SameSite=Strict; Max-Age=86400), неизвестный пользователь и неверный пароль — идентичные 401 (нет перечисления), роли из регистрации доходят до `requires=[admin]`, CSRF №125 (403 без пары) и session-binding №262 (403 с несвязанным токеном), logout убивает сессию серверно (тот же cookie → 401); чтение исходников тега (`metalogos-server/src/session_auth.rs`, опция `session_auth` в `src/ast.rs`) подтверждено прогоном. Воспроизведение: [scripts/mlog-serve-check.sh](../scripts/mlog-serve-check.sh); отчёт и честный список непроверенного (персистентность между перезапусками без METALOGOS_HMAC_KEY, форма argon2id-хеша, пороги валидации, rate-limit): [research/mlog-serve-session-auth.md](research/mlog-serve-session-auth.md). Продуктовый auth Стапеля (`orchestrator/src/auth`) остаётся своим слоем, как и решал владелец |
-| MX-005 | №1065 (0.41.0) | **ВЫПОЛНЕНО ЧАСТИЧНО — расхождение схемы** | `mlog graph compile|parse` работает и обратим на документе ADR-0236 §2.2 (5 узлов → `mlog check` OK, round-trip id сохранены), НО наш `docs/machine-graph.json` отвергается: `[GRAPH_VERSION]` и иные поля узлов. См. MX-007 |
+| MX-005 | №1065 (0.41.0) + №1106 (0.43.0) | **ВЫПОЛНЕНО** (с 2026-12-23) | `mlog graph compile|parse` обратим и на документе ADR-0236 §2.2, и на **нашем холсте**: canvas-диалект `1.0.0` доехал в релизе v0.43.0 (№1106/MX-007, ADR-0238). На прежнем пине v0.42.0 наш `docs/machine-graph.json` отвергался `[GRAPH_VERSION]`; на 0.43.0 — компилируется, `check` OK, round-trip 12/12 и идемпотентен. См. MX-007 |
 | MX-006 | №1067 (0.42.0) | ВЫПОЛНЕНО | `mlog skill add/find/approve/list/rm`: pack Стапеля регистрируется как `find-skills` (после W16-003), provenance + sha256, статус `pending`; `skill_read` до аппрува → `[SKILL_NOT_APPROVED]`, после `skill approve --actor` → контент |
 
 ## MX-007 — Свести схему холста и ADR-0236 (P1) [ЧЕЛОВЕК]
@@ -182,6 +182,37 @@ NEEDS_INFO до релиза с расширением; схема, граф-э�
 - W16-005 остаётся NEEDS_INFO до релиза; пин intake v0.42.0, схема/граф/экспорт
   не меняются. Вердикт сверки: исполнять наряды можно в обоих репозиториях.
 
+**ПЕРЕХОД ИСПОЛНЕН 2026-12-23 (наряд W16-005 → DONE): релиз v0.43.0 опубликован, пин поднят.**
+- Триггер runbook наступил: `v0.43.0` опубликован **2026-12-23T10:20:59Z**
+  (source commit `0acc0c04f753`, runner ubuntu24, rustc 1.100.1), ассеты
+  `mlog-linux-x86_64` + `SHA256SUMS` + `BUILD-INFO.txt` на месте; compare
+  `v0.42.0...v0.43.0` — 62 коммита, содержит №1106 (`c40a98d4f0f6`, MX-007) и
+  №1107 (`202e59f7ac71`, MX-008). Класс версии совпал с ожиданием runbook (MINOR).
+- Intake проверен не по документации, а фактом загрузки: SHA256 бинаря
+  `365d6d9de2b7daab04cf301d26a5cb0e1f9cd843c32e99d6933af901bf30bfad` — равна и
+  строке в `SHA256SUMS` релиза, и хешу скачанного файла; `scripts/fetch-mlog.sh`
+  прогнан целиком на чистом каталоге → `mlog v0.43.0 intake OK`,
+  `mlog --version → 0.43.0` (weak `GLIBC_2.39` при glibc 2.36 — предупреждение,
+  exit 0; то же, что и на 0.42.0).
+- **A/B на одном и том же холсте — блокировка снята именно этим релизом:**
+  бинарь `0.42.0` на `docs/machine-graph.json` → `error: [GRAPH_VERSION] …`;
+  бинарь `0.43.0` на том же файле → `written`, `check → OK: no issues found`,
+  parse-back восстанавливает `id`/`version`/`metadata`/5 узлов/4 ребра.
+- Критерий round-trip уточнён прогоном: побайтовое равенство JSON — **неверный**
+  критерий (шаг 4 runbook давал ложный FAIL). parse-back добавляет дефолты
+  (`name: "Main"`, `input_type`, `input_value`) и упорядочивает узлы по топологии
+  потока. Их же контракт №1106 — структурная эквивалентность + идемпотентность
+  `compile(parse(compile(doc))) == compile(doc)`: **12/12 PASS** (version, id,
+  metadata, input_type, множество id, type/position/label/config каждого узла,
+  отсутствие фейкового `data.body`, рёбра id/source/target, порядок рёбер = цепочка),
+  перекомпиляция parse-back даёт **байт-в-байт** тот же `.mlog`. Холст, схема и
+  экспорт не менялись (ADR-0236 §3 / ADR-0238: сведение — на стороне Metalogos).
+- Живой тест на это: `MX-007/W16-005` в `orchestrator/src/mlog/client.test.ts`.
+- Suite на новом пине: orchestrator **319/319** (было 318; +1 новый живой тест),
+  client **62/62**, design **32/32**, gtm **19/19**, autopsy **13/13**, docs **8/8**,
+  companion **6/6**; `tsc --noEmit` чистый во всех 7 проектах; `vite build` зелёный;
+  гейт-раннер **11/11 PASS** (04 — явный SKIP без настроенного ревьювера).
+
 ## MX-008 — Уточнить тип `evidence` в ADR-0235 §2.2 (P3)
 
 **Что:** в схеме билета `evidence` — список строк, а событие попытки принимает
@@ -208,6 +239,10 @@ main RED по doc-гейту — фикс PR #2367); поведение вали
 `[Unreleased]`, релиза нет — правок с нашей стороны не требуется. Сверка
 2026-12-20 (W19-009): №1107 по-прежнему в `[Unreleased]` (релиза нет, rc поезда
 21.12 не нарезан); main GREEN — правок с нашей стороны не требуется.
+**Закрыто 2026-12-23:** №1107 вышел в релизе **v0.43.0** (compare `v0.42.0...v0.43.0`),
+то есть docs-уточнение типа evidence теперь в пине intake, а не только в main.
+Наш `AttemptEvent.evidence?: string` соответствует; тест «асимметрия evidence» в
+`orchestrator/src/waves/mlog-wave.test.ts` зелёный на живом бинаре 0.43.0.
 
 ## Что осталось адаптерами (после W16)
 

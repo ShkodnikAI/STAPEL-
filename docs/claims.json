@@ -132,8 +132,8 @@
       "verified_by": "W16-003"
     },
     {
-      "claim": "Схема холста machine-graph-v1 НЕ совместима с экспортом ADR-0236: mlog отвергает docs/machine-graph.json ([GRAPH_VERSION]); решение за владельцем",
-      "evidence": "docs/METALOGOS_EXTENSIONS.md",
+      "claim": "Схема холста machine-graph-v1 сведена с экспортом Metalogos: на релизном пине 0.43.0 (№1106/MX-007, ADR-0238) mlog принимает docs/machine-graph.json — compile+check OK, round-trip структурный 12/12 и идемпотентный; на прежнем пине 0.42.0 тот же документ отвергался [GRAPH_VERSION]",
+      "evidence": "orchestrator/src/mlog/client.test.ts",
       "verified_by": "W16-005"
     },
     {
@@ -250,6 +250,16 @@
       "claim": "E2E «логин → свой фид»: cookie-сессия доходит до персонального фида через dev-proxy; межпроцессная свежесть SessionStore из файла",
       "evidence": "scripts/e2e-login-feed.sh",
       "verified_by": "W19-008"
+    },
+    {
+      "claim": "Релизный пин Metalogos 0.43.0 проверен intake-скриптом: SHA256 сверена SHA256SUMS релиза и фактом загрузки, mlog --version = 0.43.0",
+      "evidence": "scripts/fetch-mlog.sh",
+      "verified_by": "W16-005"
+    },
+    {
+      "claim": "Wave-runtime Metalogos проверен живым прогоном suite на релизном пине 0.43.0 (без SKIP по отсутствию бинаря)",
+      "evidence": "orchestrator/src/waves/mlog-wave.test.ts",
+      "verified_by": "W16-005"
     }
   ]
 }

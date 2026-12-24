@@ -34,6 +34,13 @@
 - `runGates` — orchestrator/src/gate-runner/runner.ts
 - `verdict` — orchestrator/src/gate-runner/runner.ts
 - `attemptsExhausted` — orchestrator/src/gate-runner/runner.ts
+- `GateOutcome` — orchestrator/src/gate-runner/codes.ts
+- `GATE_OUTCOMES` — orchestrator/src/gate-runner/codes.ts
+- `GateVerdict` — orchestrator/src/gate-runner/codes.ts
+- `VERDICT_CODES` — orchestrator/src/gate-runner/codes.ts
+- `verdictCode` — orchestrator/src/gate-runner/codes.ts
+- `deriveGateOutcome` — orchestrator/src/gate-runner/codes.ts
+- `gateCode` — orchestrator/src/gate-runner/codes.ts
 - `estimateTokens` — orchestrator/src/memory/compaction.ts
 - `CompactOpts` — orchestrator/src/memory/compaction.ts
 - `CompactResult` — orchestrator/src/memory/compaction.ts
@@ -222,6 +229,19 @@
 - `Finding` — orchestrator/src/gate-runner/review-verdict.ts
 - `OverrideEntry` — orchestrator/src/gate-runner/review-verdict.ts
 - `ReviewBase` — orchestrator/src/gate-runner/review-verdict.ts
+
+## orchestrator/src/gate-runner/codes (W20-003)
+
+- `GateOutcome` — orchestrator/src/gate-runner/codes.ts
+- `GATE_OUTCOMES` — orchestrator/src/gate-runner/codes.ts
+- `GateVerdict` — orchestrator/src/gate-runner/codes.ts
+- `VERDICT_CODES` — orchestrator/src/gate-runner/codes.ts
+- `verdictCode` — orchestrator/src/gate-runner/codes.ts
+- `deriveGateOutcome` — orchestrator/src/gate-runner/codes.ts
+- `gateCode` — orchestrator/src/gate-runner/codes.ts
+
+Каталог исходов и null-гарантии: [docs/GATE_CODES.md](GATE_CODES.md); спек —
+[docs/specs/gates/spec.md](specs/gates/spec.md) (gates.7).
 
 ## orchestrator/src/router/quota (W13-002)
 
@@ -636,8 +656,8 @@ QuotaReport и `QuotaTracker.set` из реальных ответов; ошиб
 `QuotaResumeScheduler`: scheduleQuotaResume (окно ≤16 ч, W13-002) → РЕАЛЬНЫЙ
 отложенный таймер на resumeAt с колбэком onResume и отменой cancel/cancelAll;
 окно дальше 16 ч или ненадёжный сброс → отказ без таймера
-(quota_resume_rejected). Часы, таймеры и fetch инъектируются. Без start()/
-schedule() поведение прежнее: recordProviderError — no-op, тиры и sustainable
+(quota_resume_rejected). Часы, таймеры и fetch инъектируются. Без start()
+/schedule() поведение прежнее: recordProviderError — no-op, тиры и sustainable
 pace не менялись (W13-002).
 
 - `QuotaPollTarget` — orchestrator/src/router/quota-scheduler.ts

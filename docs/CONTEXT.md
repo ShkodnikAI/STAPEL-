@@ -89,8 +89,8 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
 - Наряд [W19-009](../.tickets/W19-009-mlog-sverka-2026-12-20.md) — DONE: сверка
   по команде владельца «можно ли продолжать исполнять наряды». **Вердикт: можно** —
   и в Metalogos, и в Стапеле.
-- Metalogos: HEAD `6c7042d8` (№1129, PR #2341, 19.12 21:22 UTC — docs-sync, закрывает
-  волну RSI-1); **main GREEN**: 64 check-run на HEAD — 63 success /
+- Metalogos: HEAD `6c7042d8` (№1129, PR #2341, 19.12 21:22 UTC — docs-sync,
+  закрывает волну RSI-1); **main GREEN**: 64 check-run на HEAD — 63 success /
   1 skipped / 0 failure, `Honest boundary protocol (№604)` — success. Волна
   RSI-1 «Субстрат» смержена полностью (№1116–№1129, закрывающий буллет №1129).
 - **Расширение MX-007 цело**: `src/graph_compile.rs` после v0.42.0 — только

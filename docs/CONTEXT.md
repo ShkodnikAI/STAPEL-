@@ -113,8 +113,8 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
   tsc orchestrator/client чистый; runner **11 гейтов PASS** (04 — явный SKIP
   без настроенного ревьювера, конвенция W13-001).
 - Заблокированная полоса не изменилась и от релиза не зависит: W18-002/007
-  (человек), issue #9 (движок), #20 (R1–R3), монетизация #1, DEC-001 #3,
-  DEC-002 #4 — решения владельца (docs/DISPATCH.md).
+  (человек), issue #9 (движок), #20 (R1–R3), монетизация/#1, DEC-001/#3,
+  DEC-002/#4 — решения владельца (docs/DISPATCH.md).
 
 ## Обновление сверки Metalogos 2026-12-17, день (W18-008)
 - Наряд [W18-008](../.tickets/W18-008-mlog-sverka-update-2026-12-17.md) — DONE:
@@ -125,7 +125,7 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
   2 skipped / 1 failure; `Honest boundary protocol (№604)` — success. RED с
   16.12 устранён. Единственный отказ — `coverage (non-blocking)`: в его lane
   1013 pass / 1 fail (юнит-тест `n1061_unit_absence_reads_empty`, md_memory);
-  на предыдущем HEAD `fb03321` тот же lane — success, diff #2367 docs-only — flake
+  на предыдущем HEAD `fb03321` lane был success, diff #2367 docs-only — flake
   неблокирующего lane, не регресс (наблюдение для очереди Metalogos).
 - Открытых PR — 0; релизы/теги без изменений: последний **v0.42.0** (11.12),
   версия 0.42.1, draft нет. Очередь подтверждена: RSI-1 — merged

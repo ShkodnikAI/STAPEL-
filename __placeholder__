@@ -1,0 +1,13 @@
+## orchestrator/src/router/quota-scheduler (W19-004)
+
+Opt-in авто-поллинг лимитов провайдеров и планировщик отложенного resume
+(limitations #22). `QuotaPoller`: периодический HTTP-опрос целей, parse ответа в
+QuotaReport и `QuotaTracker.set` из реальных ответов; ошибка провайдера или
+неparsable payload квоту НЕ меняют (события quota_poll_error/rejected); секрет —
+из env по имени переменной, без ключа запрос не отправляется (SECRET_MISSING).
+`QuotaResumeScheduler`: scheduleQuotaResume (окно ≤16 ч, W13-002) → РЕАЛЬНЫЙ
+отложенный таймер на resumeAt с колбэком onResume и отменой cancel/cancelAll;
+окно дальше 16 ч или ненадёжный сброс → отказ без таймера
+(quota_resume_rejected). Часы, таймеры и fetch инъектируются. Без start()
+/schedule() поведение прежнее: recordProviderError — no-op, тиры и sustainable
+pace не менялись (W13-002).

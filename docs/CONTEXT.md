@@ -66,7 +66,7 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
   класс версии совпал с ожиданием runbook (MINOR).
 - **Пин intake:** `scripts/fetch-mlog.sh` `TAG=v0.43.0`,
   `SHA256=365d6d9de2b7daab04cf301d26a5cb0e1f9cd843c32e99d6933af901bf30bfad`
-  (сверена строка SHA256SUMS релиза и фактом загрузки; скрипт прогнан на чистом
+  (сверена строкой SHA256SUMS релиза и фактом загрузки; скрипт прогнан на чистом
   каталоге → `intake OK`, `mlog --version → 0.43.0`). Бинарь вне git.
 - **A/B того же холста:** 0.42.0 → `error: [GRAPH_VERSION]`; 0.43.0 → compile
   `written` + `check: OK: no issues found`. Round-trip — структурно 12/12 и

@@ -656,8 +656,8 @@ QuotaReport и `QuotaTracker.set` из реальных ответов; ошиб
 `QuotaResumeScheduler`: scheduleQuotaResume (окно ≤16 ч, W13-002) → РЕАЛЬНЫЙ
 отложенный таймер на resumeAt с колбэком onResume и отменой cancel/cancelAll;
 окно дальше 16 ч или ненадёжный сброс → отказ без таймера
-(quota_resume_rejected). Часы, таймеры и fetch инъектируются. Без start()
-/schedule() поведение прежнее: recordProviderError — no-op, тиры и sustainable
+(quota_resume_rejected). Часы, таймеры и fetch инъектируются. Без start()/
+schedule() поведение прежнее: recordProviderError — no-op, тиры и sustainable
 pace не менялись (W13-002).
 
 - `QuotaPollTarget` — orchestrator/src/router/quota-scheduler.ts

@@ -29,6 +29,13 @@ Actions (гейты 01–11 + suite на push/PR), W19-002 живой LLM-рев
 opt-in поллинг + планировщик resume, W19-005 verifiedSwap opt-in в WaveRunner,
 W19-006 лого владельца в README, W19-007 docs; orchestrator 292 pass / 0 fail,
 client 61/61, runner 11 гейтов PASS.**
+W20 исполнена по решению владельца в issue #20 (2026-12-24, рекомендации R1–R3
+openspec-recon): конвенция **Spec Delta** (docs/SPEC_DELTA.md — дельты поведения
+в телах нарядов без изменения ticket-v1), каталог живых спеков **docs/specs**
+(auth / sessions-feed / gates / design-contract, сценарии↔тесты 1:1), машинные
+коды gate-runner (docs/GATE_CODES.md; `code=` и `verdict_code` в CLI runner);
+orchestrator 309 pass / 0 fail / 19 skip без MLOG_BIN, runner 11 гейтов PASS,
+наряды 86/86 VALID.
 Реализованы: auth (персистентность + HTTP-роуты register/login/logout/me +
 форма входа/регистрации AuthGate в App), холст + инспектор,
 model router (manual/priority/quota-runway), память Markdown + hot-swap,

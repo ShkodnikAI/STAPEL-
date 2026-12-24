@@ -260,6 +260,21 @@
       "claim": "Wave-runtime Metalogos проверен живым прогоном suite на релизном пине 0.43.0 (без SKIP по отсутствию бинаря)",
       "evidence": "orchestrator/src/waves/mlog-wave.test.ts",
       "verified_by": "W16-005"
+    },
+    {
+      "claim": "Конвенция Spec Delta: дельты поведения в markdown-телах нарядов без изменения схемы ticket-v1; маркер Spec Delta: NONE для нарядов без дельт",
+      "evidence": "docs/SPEC_DELTA.md",
+      "verified_by": "W20-001"
+    },
+    {
+      "claim": "Каталог живых спеков docs/specs (auth, sessions-feed, gates, design-contract): каждый сценарий ссылается на свой тест — соответствие сценарий↔тест 1:1",
+      "evidence": "docs/specs/README.md",
+      "verified_by": "W20-002"
+    },
+    {
+      "claim": "gate-runner проставляет детерминированные машинные коды исходов гейтов <gate_id>_<outcome> и verdict_code; каталог кодов с null-гарантиями документирован",
+      "evidence": "orchestrator/src/gate-runner/codes.test.ts",
+      "verified_by": "W20-003"
     }
   ]
 }

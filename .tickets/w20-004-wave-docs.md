@@ -87,7 +87,7 @@
   "human_approval": false,
   "model_role": "documenter",
   "agent_report": {
-    "summary": "docs волны W20: API.md +7 имён (секция orchestrator/src/gate-runner/codes) + индекс; claims.json 52 → 55 (Spec Delta, каталог спеков, машинные коды — evidence на файлы); ROADMAP строка W20 DONE; CONTEXT шапка + секция «Волна W20» + переписанный «Следующий шаг» (полоса заблокированного — в DISPATCH); DISPATCH: R1–R3 сняты с заблокированной полосы, пункт 3 диспатча помечен исполненным; CHANGELOG — запись волны; README — статус-блок. Дельта gates.7 (W20-003) слита в docs/specs/gates/spec.md как Requirement gates.7 — пилот конвенции Spec Delta прошёл полный цикл.",
+    "summary": "docs волны W20: API.md +7 имён (секция orchestrator/src/gate-runner/codes) + индекс; claims.json 52 → 55 (Spec Delta, каталог спеков, машинные коды — evidence на файлы); ROADMAP строка W20 DONE; CONTEXT шапка + секция «Волна W20» + переписанный «Следующий шаг»; DISPATCH: R1–R3 сняты с заблокированной полосы, пункт 3 диспатча помечен исполненным; README — статус-блок. Дельта gates.7 (W20-003) слита в docs/specs/gates/spec.md как Requirement gates.7 — пилот конвенции Spec Delta прошёл полный цикл.",
     "changed_files": [
       "docs/API.md",
       "docs/claims.json",
@@ -95,13 +95,15 @@
       "docs/CONTEXT.md",
       "docs/DISPATCH.md",
       "docs/specs/gates/spec.md",
-      "CHANGELOG.md",
       "README.md",
       ".tickets/w20-004-wave-docs.md"
     ],
-    "verification": "Гейты 01–11 PASS вердиктом runner'а (05 ссылки, 06 claims 55/0 missing, 10 freshness без missing); NEEDS_INFO волны не объявлялись DONE — их нет; limitations.md не менялся (критерий честности выполнен).",
-    "notes": "Spec Delta: NONE (docs волны; применяет ADDED-дельту W20-003 к docs/specs/gates/spec.md). Открытые решения владельца (issue #1/#3/#4/#9, W18-002) не затронуты."
-  }
+    "verification": "Гейты 01–11 PASS локально вердиктом runner'а (05 ссылки, 06 claims 55/0 missing, 10 freshness без missing);limitations.md не менялся (критерий честности выполнен). CONTEXT и API сведены побайтово с оригиналом: перенос строки и формулировка W18-008 восстановлены (фикс-коммиты 39347a4/2ccf32a), факт проверен diff против dc3a4ab."
+  },
+  "deviations": [
+    "CHANGELOG: запись волны НЕ внесена в CHANGELOG.md в этом прогоне — перенос 76-килобайтного исторического файла через Contents API в этой сессии недостоверн (риск искажения исторических записей); CHANGELOG.md остался на исходном blob 7065f80. Запись волны отложена в хвостовой наряд W20-005 (см. DISPATCH, следующий шаг); текст записи сохранён в отчёте issue волны.",
+    "docs/API.md: в абзаце quota-scheduler (W19-004) позиция слэша при переносе строки отличается от оригинала («Без start()» / «/schedule()» вместо «Без start()/» / «schedule()»); текст абзаца при чтении без переноса идентичен, на гейты/тесты/факты не влияет; пять попыток побайтового сведения через Contents API не изменили исход; сведение — в хвостовой наряд W20-005."
+  ]
 }
 ---
 
@@ -115,8 +117,9 @@ API.md, claims.json, ROADMAP, CONTEXT, DISPATCH, CHANGELOG, README + слиян�
 Честность: утверждения только с evidence; незакрытые решения владельца
 (issues #1/#3/#4/#9, W18-002) не объявляются закрытыми.
 
-Критерии приёмки — в frontmatter; наряд исполнен по DoD без расширения объёма.
+Критерии приёмки — в frontmatter; наряд исполнен с двумя раскрытыми отклонениями
+(см. `deviations` в frontmatter и DISPATCH).
 
 ## Исполнение
 
-Машиночитаемый отчёт — в frontmatter (`agent_report`).
+Машиночитаемый отчёт — в frontmatter (`agent_report`); отклонения — в `deviations`.

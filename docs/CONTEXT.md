@@ -25,10 +25,14 @@
   (API.md +7 имён codes, claims 55, ROADMAP строка W20, DISPATCH — полоса R1–R3
   снята, CHANGELOG, README статус) + слияние пилотной дельты gates.7 в
   [docs/specs/gates/spec.md](specs/gates/spec.md).
+- Наряд [W20-005](../.tickets/w20-005-wave-changelog.md) — DONE (хвост волны,
+  снимает оба отклонения W20-004): запись волны внесена в CHANGELOG git-ом
+  (байтово безопасно), абзац quota-scheduler API.md сведён к оригиналу
+  (перенос «Без start()/» / «schedule()»); DISPATCH — волна W20 закрыта полностью.
 - Проверено: orchestrator **309 pass / 0 fail / 19 skip** (без MLOG_BIN;
   +9 тестов codes.test), client **62/62**, design **32/32**, gtm 19/19,
   autopsy 13/13, docs 8/8, companion 6/6 (Node 20 — как в CI); tsc чистый;
-  runner **11 гейтов PASS**; тикеты **86/86 VALID**.
+  runner **11 гейтов PASS**; тикеты **87/87 VALID**.
 
 ## Что есть
 - Репозиторий-скелет по Разделу 5 ТЗ: 4 уровня, 7 изолированных воркеров, компаньон.
@@ -62,7 +66,7 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
   класс версии совпал с ожиданием runbook (MINOR).
 - **Пин intake:** `scripts/fetch-mlog.sh` `TAG=v0.43.0`,
   `SHA256=365d6d9de2b7daab04cf301d26a5cb0e1f9cd843c32e99d6933af901bf30bfad`
-  (сверена строкой SHA256SUMS релиза и фактом загрузки; скрипт прогнан на чистом
+  (сверена строка SHA256SUMS релиза и фактом загрузки; скрипт прогнан на чистом
   каталоге → `intake OK`, `mlog --version → 0.43.0`). Бинарь вне git.
 - **A/B того же холста:** 0.42.0 → `error: [GRAPH_VERSION]`; 0.43.0 → compile
   `written` + `check: OK: no issues found`. Round-trip — структурно 12/12 и
@@ -85,8 +89,8 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
 - Наряд [W19-009](../.tickets/W19-009-mlog-sverka-2026-12-20.md) — DONE: сверка
   по команде владельца «можно ли продолжать исполнять наряды». **Вердикт: можно** —
   и в Metalogos, и в Стапеле.
-- Metalogos: HEAD `6c7042d8` (№1129, PR #2341, 19.12 21:22 UTC — docs-sync,
-  закрывает волну RSI-1); **main GREEN**: 64 check-run на HEAD — 63 success /
+- Metalogos: HEAD `6c7042d8` (№1129, PR #2341, 19.12 21:22 UTC — docs-sync, закрывает
+  волну RSI-1); **main GREEN**: 64 check-run на HEAD — 63 success /
   1 skipped / 0 failure, `Honest boundary protocol (№604)` — success. Волна
   RSI-1 «Субстрат» смержена полностью (№1116–№1129, закрывающий буллет №1129).
 - **Расширение MX-007 цело**: `src/graph_compile.rs` после v0.42.0 — только
@@ -109,8 +113,8 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
   tsc orchestrator/client чистый; runner **11 гейтов PASS** (04 — явный SKIP
   без настроенного ревьювера, конвенция W13-001).
 - Заблокированная полоса не изменилась и от релиза не зависит: W18-002/007
-  (человек), issue #9 (движок), #20 (R1–R3), монетизация/#1, DEC-001/#3,
-  DEC-002/#4 — решения владельца (docs/DISPATCH.md).
+  (человек), issue #9 (движок), #20 (R1–R3), монетизация #1, DEC-001 #3,
+  DEC-002 #4 — решения владельца (docs/DISPATCH.md).
 
 ## Обновление сверки Metalogos 2026-12-17, день (W18-008)
 - Наряд [W18-008](../.tickets/W18-008-mlog-sverka-update-2026-12-17.md) — DONE:
@@ -121,7 +125,7 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
   2 skipped / 1 failure; `Honest boundary protocol (№604)` — success. RED с
   16.12 устранён. Единственный отказ — `coverage (non-blocking)`: в его lane
   1013 pass / 1 fail (юнит-тест `n1061_unit_absence_reads_empty`, md_memory);
-  на предыдущем HEAD `fb03321` lane был success, diff #2367 docs-only — flake
+  на предыдущем HEAD `fb03321` тот же lane — success, diff #2367 docs-only — flake
   неблокирующего lane, не регресс (наблюдение для очереди Metalogos).
 - Открытых PR — 0; релизы/теги без изменений: последний **v0.42.0** (11.12),
   версия 0.42.1, draft нет. Очередь подтверждена: RSI-1 — merged
@@ -171,7 +175,7 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
 - Релиза с расширением НЕТ (последний v0.42.0 от 11.12, draft нет; строки в
   [Unreleased]). Правило Metalogos «the machine never publishes» (ADR-0179/0189 §5):
   rc сб 12:00 MSK → стенд вс → публикация владельцем пн; ближайший поезд — rc 19.12,
-  публикация пн 21.12; либо внеочередной cut владельца (прецедент v0.42.0 11.12).
+  публикация пн 21.12; либо внеочередной cut владельца (прецедент v0.42.0 чт 11.12).
 - Живой прогон в песочнице до релизного бинаря невозможен: glibc 2.36; CI-артефакты
   build.yml/ci.yml (ubuntu-latest) требуют glibc 2.43 (hard) — не запускаются;
   релизный бинарь (ubuntu-24.04, weak 2.39) запускается — проверено на v0.42.0
@@ -362,7 +366,9 @@ round-trip зелёный; холст/схема/экспорт не менял�
 ([docs/specs/](specs/README.md): auth, sessions-feed, gates, design-contract,
 сценарии↔тесты 1:1), W20-003 машинные коды gate-runner
 ([docs/GATE_CODES.md](GATE_CODES.md), codes.test 9/9), W20-004 docs волны +
-слияние пилотной дельты gates.7 в спек gates. Пилот конвенции прошёл полный
+слияние пилотной дельты gates.7 в спек gates, W20-005 хвост волны DONE
+(CHANGELOG-запись git-ом + сведение переноса API.md — оба отклонения W20-004
+сняты). Пилот конвенции прошёл полный
 цикл: дельта наряда → код+тесты → слияние в живой спек.
 Metalogos: пин **0.43.0** (релиз 23.12 10:20:59Z содержит MX-007/MX-008;
 переход W16-005 исполнен по intake-runbook — см. секцию выше); MX-004

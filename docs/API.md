@@ -632,8 +632,7 @@ CLI для гейта 04 (python): `show` / `advance --commit --verdict`.
 STAPEL_REVIEW_MAX_TOKENS); manual-роутер поверх OpenAI-совместимого HttpProvider
 (роутер используется как есть); диф от персистентной review-базы до HEAD
 (base=null → патч HEAD-коммита); сырой ответ пишется в --output=PATH, а
-классифицируется прежним fail-closed гейта 04 (W13-001): сентинел «No findings.»,
-пустой ответ → FAILED, авария транспорта/роутера → FAILED (молчание ≠ CLEAN).
+классифицируется прежним fail-closed гейта 04 (W13-001): сентинел «No findings.»,\nпустой ответ → FAILED, авария транспорта/роутера → FAILED (молчание ≠ CLEAN).
 
 - `REVIEWER_ROLE` — orchestrator/src/gate-runner/llm-reviewer.ts
 - `ReviewerEnv` — orchestrator/src/gate-runner/llm-reviewer.ts

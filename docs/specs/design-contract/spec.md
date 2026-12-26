@@ -87,13 +87,39 @@ THEN 200 OK с токенами палитры и картой компонен�
 Тест: `workers/design-worker/src/server.test.ts` :: `POST /adapt: off-palette в payload → 422 REJECTED (brand guard нормализатора)`
 Тест: `workers/design-worker/src/server.test.ts` :: `POST /adapt: мусорный payload и тело не-объект → 400 NEEDS_INFO; невалидный JSON → 400; >1 MiB → 413; GET → 405`
 
-### Requirement: design.5 — внешние движки только после решения владельца
-Внешние AI-UI движки НЕ ДОЛЖНЫ подключаться до выбора владельцем первого
-движка (ТЗ S5: внешний генератор | внутренний на компонентах Metalogos |
-мудборд/референсы); до решения в реестре только reference-local; выбор —
-NEEDS_INFO владельца (issue #9).
-#### Scenario: реестр без внешних движков
-GIVEN текущий реестр адаптеров
+### Requirement: design.5 — движки подключаются только по решению владельца
+(MODIFIED дельтой W21-001, решение владельца 2026-12-26 в issue #9: первый
+боевой движок — ВНУТРЕННИЙ на компонентах Metalogos; был «внешние движки только
+после решения владельца», реестр только reference-local.)
+Движки НЕ ДОЛЖНЫ подключаться до выбора владельцем (ТЗ S5: внешний генератор |
+внутренний на компонентах Metalogos | мудборд/референсы); решение 2026-12-26 —
+внутренний `mlog-internal` (W21-001); ВНЕШНИЕ AI-UI движки — по-прежнему только
+после отдельного решения владельца; неизвестный движок → NEEDS_INFO с реестром.
+#### Scenario: реестр после решения владельца
+GIVEN текущий реестр адаптеров (дефолт сервера)
 WHEN ids()
-THEN только reference-local
+THEN reference-local и mlog-internal; внешний движок без решения владельца → NEEDS_INFO
 Тест: `workers/design-worker/src/adapters.test.ts` :: `неизвестный движок → NEEDS_INFO с вопросом (внешние адаптеры — после выбора владельца)`
+Тест: `workers/design-worker/src/mlog-engine.test.ts` :: `POST /adapt engine=mlog-internal → 200 OK end-to-end (дефолтный реестр сервера)`
+
+### Requirement: design.6 — боевой движок mlog-internal исполняется реальным бинарём Metalogos (W21-001)
+Реестр адаптеров ДОЛЖЕН содержать боевой движок `mlog-internal`: .mlog-программа
+из токенов DESIGN_SPECS §1 и карты компонентов исполняется РЕАЛЬНЫМ релизным
+бинарём (MLOG_BIN, пин intake v0.43.0; `mlog check` → `mlog run`), вывод
+TOKEN/COMPONENT разбирается в EngineDesignOutput; при отсутствии бинаря адаптер
+ДОЛЖЕН возвращать NEEDS_INFO (fail-closed), а не имитировать вывод; провал
+check/run — MLOG_ENGINE_FAILED (fail-loud), без тихого fallback; детерминизм —
+никаких Date/random, одинаковый вход → одинаковый выход; нормализатор и brand
+guard не меняются (off-palette → REJECTED).
+#### Scenario: генерация через mlog
+GIVEN MLOG_BIN указывает на релизный бинарь 0.43.0
+WHEN POST /adapt c engine=mlog-internal и валидным payload
+THEN нормализованные токены и карта компонентов (EngineDesignOutput), off-palette отклоняется brand guard
+Тест: `workers/design-worker/src/mlog-engine.test.ts` :: `mlog-internal: живой прогон — check+run на реальном бинаре, вывод → EngineDesignOutput`
+Тест: `workers/design-worker/src/mlog-engine.test.ts` :: `mlog-internal → normalizeDesign: OK, токены и карта компонентов; off-palette → REJECTED (brand guard)`
+#### Scenario: нет бинаря — честный отказ
+GIVEN MLOG_BIN не задан или бинарь отсутствует
+WHEN POST /adapt c engine=mlog-internal
+THEN NEEDS_INFO с причиной (400), имитации вывода нет
+Тест: `workers/design-worker/src/mlog-engine.test.ts` :: `без MLOG_BIN адаптер даёт AdapterInputError → NEEDS_INFO (fail-closed, без имитации)`
+Тест: `workers/design-worker/src/mlog-engine.test.ts` :: `POST /adapt engine=mlog-internal без MLOG_BIN → 400 NEEDS_INFO (fail-closed по HTTP)`

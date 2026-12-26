@@ -595,6 +595,29 @@ off-palette HEX отклоняет brand guard нормализатора. Вн�
 - `REFERENCE_ADAPTER` — workers/design-worker/src/adapters.ts
 - `adaptDesign` — workers/design-worker/src/adapters.ts
 
+## workers/design-worker/src/mlog-engine (W21-001, боевой движок mlog-internal)
+
+Первый боевой дизайн-движок по решению владельца 2026-12-26 (issue #9, ТЗ S5):
+внутренний генератор на компонентах Metalogos. `.mlog`-программа из токенов
+DESIGN_SPECS §1 (TOKEN/COMPONENT-строки) исполняется реальным релизным бинарём
+(MLOG_BIN, пин intake v0.43.0): `mlog check` → `mlog run` (spawnSync, timeout 30s),
+вывод разбирается в канонический EngineDesignOutput → штатный normalizeDesign
+(design.ts/adapters.ts не меняются). Fail-closed: без MLOG_BIN — AdapterInputError
+→ NEEDS_INFO (без имитации); провал check/run/мусор вывода — MlogEngineError
+(MLOG_ENGINE_FAILED, fail-loud). Детерминизм: без Date/random; raw.colors —
+сквозная передача, off-palette отклоняет brand guard. Изоляция L3: MlogClient (L2)
+не импортируется. Спек: docs/specs/design-contract/spec.md (design.5/.6).
+
+- `MLOG_ENGINE_ID` — workers/design-worker/src/mlog-engine.ts
+- `MLOG_MAX_SECTIONS` — workers/design-worker/src/mlog-engine.ts
+- `MlogEngineError` — workers/design-worker/src/mlog-engine.ts
+- `buildDesignProgram` — workers/design-worker/src/mlog-engine.ts
+- `parseEngineStdout` — workers/design-worker/src/mlog-engine.ts
+- `MlogAdapterOpts` — workers/design-worker/src/mlog-engine.ts
+- `createMlogInternalAdapter` — workers/design-worker/src/mlog-engine.ts
+- `MLOG_INTERNAL_ADAPTER` — workers/design-worker/src/mlog-engine.ts
+- `MLOG_TOKEN_NAMES` — workers/design-worker/src/mlog-engine.ts
+
 ## packages/validator (W19-003, общий пакет; обёртки client/orchestrator)
 
 Единая реализация валидатора JSON-схем контрактов (подмножество draft-07 для

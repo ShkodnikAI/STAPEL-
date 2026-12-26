@@ -134,11 +134,15 @@
     markdown.test 5/5.
 25. Дизайн-Оркестратор (M10-001, W15-002): нормализатор работает с каноническим
     контрактом EngineDesignOutput; HTTP-сервис реализован (GET /health,
-    POST /normalize; OK 200 / REJECTED 422 / NEEDS_INFO 400, лимит тела 1 MiB).
-    Адаптеры конкретных дизайн-движков НЕ реализованы. Brand guard проверяет
-    только HEX-палитру DESIGN_SPECS §1 (5 токенов); контраст пар инструментально
-    не измерен (см. DESIGN_SPECS). Проверено: design.test 10/10 + server.test 8/8,
-    tsc воркера чистый.
+    POST /normalize, POST /adapt; OK 200 / REJECTED 422 / NEEDS_INFO 400, лимит
+    тела 1 MiB). Реализованы: контракт адаптеров + референсный reference-local
+    (W18-005) и ПЕРВЫЙ БОЕВОЙ движок mlog-internal (W21-001, решение владельца
+    2026-12-26 в issue #9) — .mlog-программа исполняется реальным бинарём
+    Metalogos 0.43.0 (check+run), без MLOG_BIN — честный NEEDS_INFO. ВНЕШНИЕ
+    AI-UI движки НЕ подключены (до отдельного решения владельца). Brand guard
+    проверяет только HEX-палитру DESIGN_SPECS §1 (5 токенов); контраст пар
+    инструментально не измерен (см. DESIGN_SPECS). Проверено: design suite
+    42/42 живым прогоном на бинаре (37/5-skip без MLOG_BIN), tsc воркера чистый.
 26. GTM (M10-002, W15-003): генератор строит лендинг/SEO только из verified
     claims; HTTP-сервис реализован (POST /build, POST /check; exists
     инъектируется, в main.ts — ФС с guard корня). Запись файлов сервис не

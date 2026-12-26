@@ -1,6 +1,6 @@
 # CONTEXT — сжатое состояние проекта
 
-Обновлён: 2026-12-24, волна W20 — spec-driven гигиена по решению владельца в issue #20 (рекомендации R1–R3 openspec-recon): конвенция «Spec Delta», каталог живых спеков docs/specs, машинные коды gate-runner. Предыдущее: 2026-12-23, переход W16-005 — **Metalogos v0.43.0 опубликован** (23.12 10:20:59Z, №1106/MX-007 canvas-диалект ADR-0238), пин intake поднят `v0.42.0 → v0.43.0`, round-trip холста зелёный на реальном бинаре. Для модели: этот файл + нужный срез docs + тело наряда.
+Обновлён: 2026-12-26, волна W21 (W21-001 DONE — боевой дизайн-движок mlog-internal) + решения владельца по DEC-001/DEC-002/#9/#1. Предыдущее: 2026-12-24, волна W20 — spec-driven гигиена по решению владельца в issue #20 (рекомендации R1–R3 openspec-recon): конвенция «Spec Delta», каталог живых спеков docs/specs, машинные коды gate-runner. Предыдущее: 2026-12-23, переход W16-005 — **Metalogos v0.43.0 опубликован** (23.12 10:20:59Z, №1106/MX-007 canvas-диалект ADR-0238), пин intake поднят `v0.42.0 → v0.43.0`, round-trip холста зелёный на реальном бинаре. Для модели: этот файл + нужный срез docs + тело наряда.
 
 ## Волна W20 (вне очереди, 2026-12-24, по решению владельца в #20)
 - Наряд [W20-001](../.tickets/w20-001-spec-delta-convention.md) — DONE (R1):
@@ -56,6 +56,26 @@ CI-прогонов в GitHub Actions; end-to-end приёмочного про�
 (журнал пуст до первого прогона); разделения фида сессий по пользователям (фид
 глобальный, без auth) и его персистентности; клиентской формы AuthGate,
 подключённой к HTTP-роутам auth. Полный реестр: [limitations.md](limitations.md).
+
+## Волна W21 — боевой дизайн-движок mlog-internal (W21-001, 2026-12-26)
+- Наряд [W21-001](../.tickets/w21-001-design-engine-mlog.md) — **DONE** (issue #27):
+  решение владельца 2026-12-26 в issue #9 — первый боевой движок ВНУТРЕННИЙ на
+  компонентах Metalogos. `workers/design-worker/src/mlog-engine.ts` (CREATE):
+  .mlog-программа (TOKEN/COMPONENT-строки палитры DESIGN_SPECS §1 + каркас +
+  SectionPanel-1..N) исполняется РЕАЛЬНЫМ релизным бинарём 0.43.0
+  (`mlog check` → `mlog run`, spawnSync, timeout 30s), вывод разбирается в
+  EngineDesignOutput → штатный normalizeDesign (design.ts/adapters.ts не тронуты).
+  Fail-closed: без MLOG_BIN — NEEDS_INFO (вопрос с инструкцией intake), провал
+  check/run — MLOG_ENGINE_FAILED, имитации нет; детерминизм (ни Date, ни random);
+  raw.colors — сквозная передача, off-palette → REJECTED brand guard.
+  server.ts: дефолтный реестр — reference-local + mlog-internal; изоляция L3 —
+  MlogClient (L2) не импортируется. Spec Delta design-contract.5 (MODIFIED) /
+  .6 (ADDED) слита в docs/specs/design-contract/spec.md (конвенция W20-001).
+- Проверено: design suite **42/42** живым прогоном на бинаре 0.43.0 (было 32;
+  +10 тестов), без MLOG_BIN — 37 pass / 5 явных skip; tsc воркера чистый;
+  POST /adapt engine=mlog-internal → 200 OK end-to-end.
+- Внешние AI-UI движки — по-прежнему только после отдельного решения владельца
+  (спек design.5); ограничения — limitations #25 (приведён к факту).
 
 ## Переход на релиз Metalogos v0.43.0 (W16-005, 2026-12-23)
 - Наряд [W16-005](../.tickets/W16-005-graph-schema-reconcile.md) — **DONE**

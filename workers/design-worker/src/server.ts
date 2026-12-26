@@ -10,13 +10,14 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { normalizeDesign } from './design.ts';
-import { adaptDesign, createAdapterRegistry, type AdapterRegistry } from './adapters.ts';
+import { adaptDesign, createAdapterRegistry, REFERENCE_ADAPTER, type AdapterRegistry } from './adapters.ts';
+import { MLOG_INTERNAL_ADAPTER } from './mlog-engine.ts';
 
 export interface DesignServerOpts {
   port?: number;
   /** Конвенция preview.ts: 0.0.0.0; для тестов — 127.0.0.1. */
   host?: string;
-  /** Реестр адаптеров для POST /adapt; по умолчанию — только референсный. */
+  /** Реестр адаптеров для POST /adapt; по умолчанию — референсный + mlog-internal (W21-001). */
   adapters?: AdapterRegistry;
 }
 
@@ -53,7 +54,7 @@ function readBody(req: IncomingMessage): Promise<{ body: string; tooLarge: boole
 }
 
 export async function startDesignServer(opts: DesignServerOpts = {}): Promise<DesignServerHandle> {
-  const adapters = opts.adapters ?? createAdapterRegistry();
+  const adapters = opts.adapters ?? createAdapterRegistry([REFERENCE_ADAPTER, MLOG_INTERNAL_ADAPTER]);
   const server = createServer(async (req, res) => {
     try {
       const path = (req.url ?? '/').split('?')[0];

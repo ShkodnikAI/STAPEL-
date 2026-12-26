@@ -275,6 +275,11 @@
       "claim": "gate-runner проставляет детерминированные машинные коды исходов гейтов <gate_id>_<outcome> и verdict_code; каталог кодов с null-гарантиями документирован",
       "evidence": "orchestrator/src/gate-runner/codes.test.ts",
       "verified_by": "W20-003"
+    },
+    {
+      "claim": "Боевой дизайн-движок mlog-internal: .mlog-программа (токены DESIGN_SPECS §1 + карта компонентов) исполняется реальным бинарём Metalogos 0.43.0 (check+run), вывод TOKEN/COMPONENT → EngineDesignOutput → normalizeDesign OK; без MLOG_BIN — NEEDS_INFO (fail-closed, без имитации)",
+      "evidence": "workers/design-worker/src/mlog-engine.ts",
+      "verified_by": "W21-001"
     }
   ]
 }

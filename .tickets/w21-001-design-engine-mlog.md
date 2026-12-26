@@ -3,7 +3,7 @@
   "id": "W21-001",
   "wave_id": "W21",
   "priority": "P2",
-  "status": "PENDING",
+  "status": "DONE",
   "requires": [
     "W18-005"
   ],
@@ -20,6 +20,10 @@
     {
       "path": "workers/design-worker/src/mlog-engine.test.ts",
       "action": "CREATE"
+    },
+    {
+      "path": "workers/design-worker/src/server.ts",
+      "action": "MODIFY"
     }
   ],
   "forbidden_files": [
@@ -38,7 +42,7 @@
   "acceptance_criteria": [
     "Решение владельца 2026-12-26 (issue #9): первый боевой дизайн-движок — ВНУТРЕННИЙ на компонентах Metalogos (детерминированный .mlog-генератор), не внешний AI-UI сервис",
     "Адаптер mlog-engine регистрируется в существующем реестре DesignEngineAdapter (W18-005) без изменения контракта adapters.ts/normalizer.ts/brand.ts; id движка — 'mlog-internal'",
-    "Генерация токенов/карты компонентов исполняется через MlogClient (MLOG_BIN) на .mlog-программе из DESIGN_SPECS §1; без MLOG_BIN — явный NEEDS_INFO (fail-closed, без имитации)",
+    "Генерация токенов/карты компонентов исполняется на реальном бинаре через MLOG_BIN (spawnSync в воркере — изоляция L3: MlogClient из L2 не импортируется, семантика та же) на .mlog-программе из токенов DESIGN_SPECS §1; mlog check программы — OK; без MLOG_BIN — явный NEEDS_INFO (fail-closed, без имитации)",
     "Вывод нормализуется существующим normalizeDesign; off-palette → REJECTED через brand guard (семантика W18-005 не меняется)",
     "POST /adapt c engine='mlog-internal' работает end-to-end; тесты: адаптер + серверный роут; design suite зелёный, tsc воркера чистый"
   ],
@@ -49,7 +53,17 @@
     "max_attempts": 3
   },
   "human_approval": true,
-  "model_role": "coder"
+  "model_role": "coder",
+  "agent_report": {
+    "summary": "DONE 2026-12-26: боевой дизайн-движок mlog-internal (решение владельца в issue #9). workers/design-worker/src/mlog-engine.ts (CREATE): buildDesignProgram (TOKEN/COMPONENT-строки палитры §1 + каркас + SectionPanel-1..N), parseEngineStdout (fail-loud MlogEngineError на мусор/пустоту), createMlogInternalAdapter (binPath инжектируется): без MLOG_BIN — AdapterInputError → NEEDS_INFO (fail-closed, без имитации); check → run через spawnSync релизного бинаря (пин v0.43.0), timeout 30s; детерминизм (ни Date, ни random); raw.colors — сквозная передача, off-palette отклоняет brand guard нормализатора (design.ts/adapters.ts НЕ тронуты). server.ts: дефолтный реестр — reference-local + mlog-internal. Изоляция L3 соблюдена: MlogClient (L2) не импортируется — spawnSync бинаря на месте (семантика та же; критерий наряда обновлён до кода). Spec Delta design-contract.5(MODIFIED)/.6(ADDED) слита в docs/specs/design-contract/spec.md. Проверено живым прогоном на бинаре 0.43.0: design suite 42/42 (было 32; +10: чистые функции 2, fail-closed 2, живые 5, HTTP end-to-end 200 OK), без MLOG_BIN — 37 pass / 5 skip (явные, конвенция W16), tsc воркера чистый; гейты и остальные suite зелёные.",
+    "commands_run": [
+      "проба грамматики на живом бинаре: entity design_spec + pattern Validate + flow Main → mlog run печатает TOKEN/COMPONENT строки; mlog check → OK: no issues found",
+      "MLOG_BIN=<0.43.0> npm --prefix workers/design-worker test → 42 pass / 0 fail / 0 skipped",
+      "env -u MLOG_BIN tsx --test (4 файла) → 37 pass / 0 fail / 5 skipped (явные skip живых тестов)",
+      "node_modules/.bin/tsc --noEmit (design-worker) → чисто",
+      "orchestrator runner.ts → 11 гейтов PASS (verdict_code=gates_verdict_pass); тикеты 88/88 VALID"
+    ]
+  }
 }
 ---
 

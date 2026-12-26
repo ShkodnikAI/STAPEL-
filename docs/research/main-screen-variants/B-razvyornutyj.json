@@ -1,0 +1,83 @@
+{
+  "status": "OK",
+  "tokens": {
+    "brass": "#D3A444",
+    "brass-ink": "#A87F2F",
+    "steel": "#8C8C8C",
+    "graphite": "#1A1A1A",
+    "paper": "#F7F5F0"
+  },
+  "components": [
+    {
+      "name": "AppShell",
+      "props": {},
+      "tokens": [
+        "graphite",
+        "paper"
+      ]
+    },
+    {
+      "name": "BrandMark",
+      "props": {},
+      "tokens": [
+        "brass",
+        "brass-ink"
+      ]
+    },
+    {
+      "name": "SectionPanel-1",
+      "props": {},
+      "tokens": [
+        "graphite",
+        "paper"
+      ]
+    },
+    {
+      "name": "SectionPanel-2",
+      "props": {},
+      "tokens": [
+        "graphite",
+        "paper"
+      ]
+    },
+    {
+      "name": "SectionPanel-3",
+      "props": {},
+      "tokens": [
+        "graphite",
+        "paper"
+      ]
+    },
+    {
+      "name": "SectionPanel-4",
+      "props": {},
+      "tokens": [
+        "graphite",
+        "paper"
+      ]
+    },
+    {
+      "name": "SectionPanel-5",
+      "props": {},
+      "tokens": [
+        "graphite",
+        "paper"
+      ]
+    },
+    {
+      "name": "SectionPanel-6",
+      "props": {},
+      "tokens": [
+        "graphite",
+        "paper"
+      ]
+    },
+    {
+      "name": "Wordmark",
+      "props": {},
+      "tokens": [
+        "steel"
+      ]
+    }
+  ]
+}

@@ -726,3 +726,162 @@ credentials:'include', cookie-сессия stapel_sid доходит до фид
 origin приложения; /api по-прежнему ведёт на сервис фида (ORCH_SESSIONS_URL).
 
 - `defaultFeedFetcher` — client/src/components/feed.ts
+
+## orchestrator/src/projects/registry (W22-001, реестр проектов)
+
+Мультипроектность L2 (линия ① владельца 2026-12-26): проект = { projectId, имя,
+граф machine-graph-v1, router-конфиг (W22-002), метки времени }; хранение — JSON
+на владельца (jsonFileStore из auth/persist.ts, атомарная запись, fail-closed
+PROJECTS_PERSIST_LOAD_FAILED/SAVE). Засев проектом по умолчанию `stapel-mvp`
+(обратная совместимость); изоляция владельцев — чужой projectId неразличим с
+несуществующим (null/404, без утечки). projectId — детерминированный слаг с
+транслитерацией кириллицы («Вторая машина» → `vtoraya-mashina`), коллизия —
+числовой суффикс. Граф валидируется схемой machine-graph-v1 (общий пакет
+W19-003) при создании и загрузке.
+
+- `PROJECTS_PERSIST_VERSION` — orchestrator/src/projects/registry.ts
+- `DEFAULT_PROJECT_ID` — orchestrator/src/projects/registry.ts
+- `DEFAULT_PROJECT_NAME` — orchestrator/src/projects/registry.ts
+- `ProjectRecord` — orchestrator/src/projects/registry.ts
+- `ProjectsState` — orchestrator/src/projects/registry.ts
+- `ProjectInputError` — orchestrator/src/projects/registry.ts (PROJECTS_INVALID_INPUT)
+- `ProjectNotFoundError` — orchestrator/src/projects/registry.ts (PROJECT_NOT_FOUND)
+- `ProjectsPersistLoadError` — orchestrator/src/projects/registry.ts (PROJECTS_PERSIST_LOAD_FAILED)
+- `ProjectsPersistSaveError` — orchestrator/src/projects/registry.ts (PROJECTS_PERSIST_SAVE_FAILED)
+- `projectsFileName` — orchestrator/src/projects/registry.ts
+- `transliterate` — orchestrator/src/projects/registry.ts
+- `projectSlug` — orchestrator/src/projects/registry.ts
+- `parseProjectsState` — orchestrator/src/projects/registry.ts
+- `ProjectsStore` — orchestrator/src/projects/registry.ts
+- `openProjectsStore` — orchestrator/src/projects/registry.ts
+- `ProjectRegistryOpts` — orchestrator/src/projects/registry.ts
+- `ProjectMeta` — orchestrator/src/projects/registry.ts
+- `projectMeta` — orchestrator/src/projects/registry.ts
+- `ProjectRegistry` — orchestrator/src/projects/registry.ts
+- `persistentProjectRegistry` — orchestrator/src/projects/registry.ts
+
+## orchestrator/src/projects/server (W22-001, HTTP-сервис реестра)
+
+HTTP-сервис реестра (порт 8785): GET /health открыт; GET /projects (мета без
+графов), POST /projects {name, graph?} → 201, GET /projects/:id,
+GET /projects/:id/graph — по cookie-сессии stapel_sid (sessionStoreAuth фида,
+auth-код не меняется); чужой/несуществующий → 404 PROJECT_NOT_FOUND; коды
+400/413/405/404/500 по конвенции фида (W18-004).
+
+- `ProjectsServerOpts` — orchestrator/src/projects/server.ts
+- `ProjectsServerHandle` — orchestrator/src/projects/server.ts
+- `parseProjectPath` — orchestrator/src/projects/server.ts
+- `startProjectsServer` — orchestrator/src/projects/server.ts
+
+## orchestrator/src/projects/router-scope (W22-002, скоуп моделей на проект)
+
+«Проект → RouterConfig»: несколько проектов одновременно на разных моделях.
+Контракт ModelRouter не меняется (скоуп — фабрика поверх класса); конфиг —
+сериализуемое подмножество (manual/priority + manual-маппинг + chain),
+валидация fail-closed (ROUTER_SCOPE_INVALID); hot-swap без перезапуска L2
+(кэш сбрасывается на setConfig/clearConfig, паттерн verifiedSwap W14/W19-005);
+execute(projectId, req, attribution?) учитывает расход в разрезе projectId
+(BudgetLedger.record({project}) + UsageJournal, поле project контракта W15-004;
+costUsd — costFor по prices.json, цены DEC-002). Quota-трекер — состояние
+инстанса, в проектную конфигурацию не входит.
+
+- `ProjectRouterConfig` — orchestrator/src/projects/router-scope.ts
+- `RouterScopeError` — orchestrator/src/projects/router-scope.ts (ROUTER_SCOPE_INVALID)
+- `validateProjectRouterConfig` — orchestrator/src/projects/router-scope.ts
+- `UsageAttribution` — orchestrator/src/projects/router-scope.ts
+- `ProjectRouterScopeOpts` — orchestrator/src/projects/router-scope.ts
+- `ProjectRouterScope` — orchestrator/src/projects/router-scope.ts
+
+## orchestrator/src/sessions (W22-003, аддитивно: projectId в фиде)
+
+Фид сессий несёт опциональный projectId (аддитивно, без него поведение
+W17/W18 прежнее): FeedSession.projectId, upsert валидирует fail-closed
+(FEED_INVALID_INPUT), персистентность разбирает поле; GET /sessions?projectId=X
+фильтрует снимок (пустой параметр → 400; без параметра — все сессии владельца).
+Новых экспортов нет — расширение существующих контрактов.
+
+## client/src/components/projects-api (W22-003, API проектов клиента)
+
+Тонкий клиент реестра (L1): fail-closed — сеть → unreachable, 401 →
+unauthenticated, не-200/мусор → invalid (частичного импорта нет);
+credentials:'include' (паттерн W19-008, dev-proxy /projects → 8785); клиент
+не граница безопасности — граф перепроверяет loadGraph в App.
+
+- `ProjectMeta` — client/src/components/projects-api.ts
+- `ProjectsFetch` — client/src/components/projects-api.ts
+- `ProjectsFetcher` — client/src/components/projects-api.ts
+- `defaultProjectsFetcher` — client/src/components/projects-api.ts
+- `parseProjectMeta` — client/src/components/projects-api.ts
+- `listProjects` — client/src/components/projects-api.ts
+- `createProject` — client/src/components/projects-api.ts
+- `fetchProjectGraph` — client/src/components/projects-api.ts
+- `validateProjectName` — client/src/components/projects-api.ts
+
+## client/src/components/ProjectSwitcher (W22-003, переключатель проектов)
+
+Переключатель в панели App: select проектов (подпись «свои модели» при
+hasCustomRouter) + создание; чистая проекция switcherView тестируется без DOM
+(контракт M1); отказ API не роняет экран — честная ошибка, холст на defaultGraph.
+
+- `ProjectSwitcherProps` — client/src/components/ProjectSwitcher.tsx
+- `SwitcherView` — client/src/components/ProjectSwitcher.tsx
+- `switcherView` — client/src/components/ProjectSwitcher.tsx
+- `ProjectSwitcher` — client/src/components/ProjectSwitcher.tsx
+
+## workers/sandbox-worker/src/runner (W23-002, L3-песочница на Metalogos)
+
+Изолированное исполнение .mlog НА КОМПОНЕНТАХ METALOGOS (вывод разведки
+W23-001): файловый контур держит релизный бинарь (fs_gate №475, sandbox
+№131/№252, deny №455, HARD-deny образа); воркер изолирует каталог прогона
+(mkdtemp = CWD бинаря, METALOGOS_DATA_DIR внутрь) и классифицирует вердикт по
+громким кодам. Fail-closed: без MLOG_BIN — SandboxInputError (без имитации);
+провал spawn/timeout — SandboxRunError (fail-loud). Блокировка песочницы —
+результат (verdict), не ошибка сервиса. Изоляция L3: MlogClient (L2) не
+импортируется (паттерн W21-001).
+
+- `SANDBOX_ENGINE_ID` — workers/sandbox-worker/src/runner.ts
+- `SPAWN_TIMEOUT_MS` — workers/sandbox-worker/src/runner.ts
+- `MAX_STDOUT_BYTES` — workers/sandbox-worker/src/runner.ts
+- `SandboxVerdict` — workers/sandbox-worker/src/runner.ts
+- `SandboxInputError` — workers/sandbox-worker/src/runner.ts (SANDBOX_INPUT_INVALID)
+- `SandboxRunError` — workers/sandbox-worker/src/runner.ts (SANDBOX_RUN_FAILED)
+- `classifyRun` — workers/sandbox-worker/src/runner.ts
+- `SandboxRunOpts` — workers/sandbox-worker/src/runner.ts
+- `SandboxRunResult` — workers/sandbox-worker/src/runner.ts
+- `runMlogSandbox` — workers/sandbox-worker/src/runner.ts
+- `readArtifact` — workers/sandbox-worker/src/runner.ts
+
+## workers/sandbox-worker/src/server (W23-002, HTTP-сервис песочницы)
+
+HTTP-сервис L3-песочницы (порт 8786): GET /health; POST /run {source,
+command?: run|check} → 200 c verdict для ЛЮБОГО исхода песочницы (ok /
+sandbox_violation / sensitive_path / security_invariant / program_error /
+check_failed), 400 SANDBOX_INPUT_INVALID|INVALID_JSON, 413 (>1 MiB), 405/404,
+500 SANDBOX_RUN_FAILED.
+
+- `SandboxServerOpts` — workers/sandbox-worker/src/server.ts
+- `SandboxServerHandle` — workers/sandbox-worker/src/server.ts
+- `startSandboxServer` — workers/sandbox-worker/src/server.ts
+
+## local-companion/src/git-layer (W23-003, git-слой «локального GitHub»)
+
+Bare-репозиторий на проект в рабочей папке владельца: initProject (идемпотентно),
+snapshot (add -A + commit; пустой снимок — честный null), history (новые сверху),
+checkoutSnapshot (изолированный каталог, существующий — отказ без затирания;
+опора verified-checkpoint W14-001 и BASELINE M11). Fail-closed: projectId —
+только слаг [a-z0-9-] (без '..'/абсолютных), все пути внутри rootDir; провал
+git — GitLayerError (fail-loud). НЕ дублирование хостинга: внешний GitHub —
+система записи; .git/** в HARD-deny Metalogos (№475) — исполняемый код проекта
+историю не портит. Exec инъектируется (паттерн companion.ts), дефолт —
+spawnSync без shell; слой локальный, push/remote нет.
+
+- `GitExecResult` — local-companion/src/git-layer.ts
+- `GitExec` — local-companion/src/git-layer.ts
+- `defaultGitExec` — local-companion/src/git-layer.ts
+- `GitLayerInputError` — local-companion/src/git-layer.ts (GIT_LAYER_INPUT_INVALID)
+- `GitLayerError` — local-companion/src/git-layer.ts (GIT_LAYER_FAILED)
+- `validateProjectId` — local-companion/src/git-layer.ts
+- `GitLayerOpts` — local-companion/src/git-layer.ts
+- `SnapshotResult` — local-companion/src/git-layer.ts
+- `HistoryEntry` — local-companion/src/git-layer.ts
+- `ProjectGitLayer` — local-companion/src/git-layer.ts

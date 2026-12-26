@@ -68,7 +68,12 @@ function parseFeedSession(raw: unknown): FeedSession {
   if (typeof updatedAt !== 'number' || !Number.isFinite(updatedAt) || updatedAt < 0) {
     throw new Error('сессия.updatedAt: конечное число ≥ 0');
   }
-  return { id, title, state: state as FeedSession['state'], updatedAt };
+  // projectId — опционален (W22-003): присутствует → непустая строка (fail-closed).
+  const projectId = raw.projectId;
+  if (projectId !== undefined && (typeof projectId !== 'string' || projectId.trim() === '')) {
+    throw new Error('сессия.projectId: непустая строка или отсутствует');
+  }
+  return { id, title, state: state as FeedSession['state'], updatedAt, ...(projectId !== undefined ? { projectId } : {}) };
 }
 
 function parseFeedEvent(raw: unknown): FeedEvent {

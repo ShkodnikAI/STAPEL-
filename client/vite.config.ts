@@ -21,6 +21,12 @@ export default defineConfig({
         target: process.env.ORCH_AUTH_URL ?? 'http://127.0.0.1:8783',
         changeOrigin: true,
       },
+      // Реестр проектов (W22-003): браузер ходит относительным /projects,
+      // dev-proxy ведёт на сервис проектов оркестратора (preview-среда).
+      '/projects': {
+        target: process.env.ORCH_PROJECTS_URL ?? 'http://127.0.0.1:8785',
+        changeOrigin: true,
+      },
     },
   },
   preview: { host: '0.0.0.0', port: 5174, allowedHosts: true },

@@ -231,6 +231,18 @@ export async function startSessionServer(opts: SessionServerOpts): Promise<Sessi
       if (!feed) return;
       if (path === '/sessions') {
         if (req.method === 'GET') {
+          // W22-003: фильтр по проекту — ?projectId=X возвращает только сессии
+          // проекта; без параметра — прежнее поведение (все сессии владельца).
+          const pid = url.searchParams.get('projectId');
+          if (pid !== null) {
+            if (pid.trim() === '') {
+              return send(res, 400, { error: 'FEED_INVALID_INPUT', reasons: ['projectId: непустая строка или отсутствует'] });
+            }
+            return send(res, 200, {
+              sessions: feed.snapshot().filter((s) => s.projectId === pid),
+              seq: feed.currentSeq,
+            });
+          }
           return send(res, 200, { sessions: feed.snapshot(), seq: feed.currentSeq });
         }
         if (req.method === 'POST') {

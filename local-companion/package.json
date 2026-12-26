@@ -5,7 +5,7 @@
   "description": "Локальный компаньон ПК: shell + Ollama, allowlist путей, подтверждение критичных действий, журнал (ТЗ §3).",
   "type": "module",
   "scripts": {
-    "test": "tsx --test src/companion.test.ts",
+    "test": "tsx --test src/companion.test.ts src/git-layer.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {},

@@ -30,6 +30,8 @@ import { pollFeed, mergeFeedSessions, type FeedPoll } from './components/feed.ts
 import type { SessionInfo } from './components/attention.ts';
 import { AuthGate, gateDecision, authErrorText, type AuthState, type Credentials } from './components/AuthGate.tsx';
 import { login as authLogin, register as authRegister, logout as authLogout, fetchMe, type AuthUser } from './components/auth-api.ts';
+import { ProjectSwitcher } from './components/ProjectSwitcher.tsx';
+import { listProjects, createProject, fetchProjectGraph, type ProjectMeta } from './components/projects-api.ts';
 import defaultGraph from '../../docs/machine-graph.json';
 
 /** Вне браузера (SSR-smoke) localStorage нет — сессии живут только в памяти. */
@@ -40,6 +42,8 @@ const storage: SessionStorage =
 
 /** Относительный URL — dev-proxy vite ведёт на сервис фида (preview-среда). */
 const FEED_URL: string = import.meta.env?.VITE_FEED_URL ?? '/api/sessions';
+/** Относительный URL реестра проектов (W22-003) — dev-proxy ведёт на сервис проектов. */
+const PROJECTS_URL: string = import.meta.env?.VITE_PROJECTS_URL ?? '/projects';
 const FEED_POLL_MS = 5_000;
 
 function download(name: string, content: string, type: string): void {
@@ -68,6 +72,12 @@ export function App() {
   const [authMessage, setAuthMessage] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
 
+  /** Мультипроект (W22-003): реестр, активный проект, честная ошибка (без имитации). */
+  const [projects, setProjects] = useState<ProjectMeta[] | null>(null);
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
+  const [projectsError, setProjectsError] = useState<string | null>(null);
+  const [projectsBusy, setProjectsBusy] = useState(false);
+
   useEffect(() => {
     saveSessions(storage, sessions);
   }, [sessions]);
@@ -93,12 +103,62 @@ export function App() {
     };
   }, [isBrowser]);
 
-  /** Живой фид (W17-003): опрос оркестратора; сбой не роняет App (feed → off). */
+  /** Реестр проектов (W22-003): загрузка после входа; отказ — честная ошибка, холст на defaultGraph. */
+  useEffect(() => {
+    if (!isBrowser || gateDecision(authState, sessionValid) !== 'show-app') return;
+    let stopped = false;
+    void (async () => {
+      const res = await listProjects(PROJECTS_URL);
+      if (stopped) return;
+      if (res.ok) {
+        setProjects(res.value);
+        setActiveProjectId((cur) => cur ?? res.value[0]?.projectId ?? null);
+        setProjectsError(null);
+      } else {
+        setProjects(null);
+        setProjectsError(res.reason === 'unauthenticated'
+          ? 'реестр проектов: нет сессии'
+          : 'реестр проектов недоступен — холст на графе по умолчанию');
+      }
+    })();
+    return () => {
+      stopped = true;
+    };
+  }, [isBrowser, authState, sessionValid]);
+
+  /** Граф активного проекта (W22-003): смена проекта перезагружает холст; отказ/мусор — defaultGraph. */
+  useEffect(() => {
+    if (!isBrowser || activeProjectId === null) return;
+    let stopped = false;
+    void (async () => {
+      const res = await fetchProjectGraph(activeProjectId, PROJECTS_URL);
+      if (stopped) return;
+      if (!res.ok) {
+        setProjectsError(`граф проекта «${activeProjectId}» недоступен — холст на графе по умолчанию`);
+        return;
+      }
+      try {
+        setGraph(loadGraph(res.value)); // клиентская перепроверка схемой machine-graph-v1
+        setSelected(null);
+        setProjectsError(null);
+      } catch (e) {
+        setProjectsError(`граф проекта «${activeProjectId}» отклонён схемой: ${String(e)}`);
+      }
+    })();
+    return () => {
+      stopped = true;
+    };
+  }, [isBrowser, activeProjectId]);
+
+  /** Живой фид (W17-003; W22-003: фильтр по активному проекту): сбой не роняет App (feed → off). */
   useEffect(() => {
     if (!isBrowser) return;
     let stopped = false;
+    const url = activeProjectId
+      ? `${FEED_URL}?projectId=${encodeURIComponent(activeProjectId)}`
+      : FEED_URL;
     const tick = async () => {
-      const result = await pollFeed(FEED_URL);
+      const result = await pollFeed(url);
       if (!stopped) setFeed(result);
     };
     void tick();
@@ -107,7 +167,26 @@ export function App() {
       stopped = true;
       clearInterval(timer);
     };
-  }, [isBrowser]);
+  }, [isBrowser, activeProjectId]);
+
+  /** Создание проекта (W22-003): успех → список + активация; отказ — честная причина. */
+  const createProjectByName = async (name: string): Promise<void> => {
+    setProjectsBusy(true);
+    try {
+      const res = await createProject(name, PROJECTS_URL);
+      if (res.ok) {
+        setProjects((prev) => [...(prev ?? []), res.value]);
+        setActiveProjectId(res.value.projectId);
+        setProjectsError(null);
+      } else {
+        setProjectsError(res.reason === 'invalid'
+          ? 'создание проекта отклонено сервером (пустое имя или граф вне схемы)'
+          : `создание проекта не удалось: ${res.reason}`);
+      }
+    } finally {
+      setProjectsBusy(false);
+    }
+  };
 
   /** Видимый список: фид авторитетен, локальный read — overlay (feed.ts). */
   const visibleSessions = feed?.ok ? mergeFeedSessions(sessions, feed.snapshot.sessions) : sessions;
@@ -226,6 +305,16 @@ export function App() {
             Выйти
           </button>
         </p>
+        <div style={{ margin: '0 0 10px' }}>
+          <ProjectSwitcher
+            projects={projects}
+            activeId={activeProjectId}
+            error={projectsError}
+            busy={projectsBusy}
+            onSelect={setActiveProjectId}
+            onCreate={(name) => void createProjectByName(name)}
+          />
+        </div>
         <AttentionQueue
           sessions={visibleSessions}
           currentId={currentSessionId}

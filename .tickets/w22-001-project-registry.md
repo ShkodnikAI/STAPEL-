@@ -3,12 +3,22 @@
   "id": "W22-001",
   "wave_id": "W22",
   "priority": "P1",
-  "status": "PENDING",
+  "status": "DONE",
   "requires": [],
-  "tags": ["multi-project", "orchestrator", "storage"],
+  "tags": [
+    "multi-project",
+    "orchestrator",
+    "storage"
+  ],
   "target_files": [
-    { "path": "orchestrator/src/projects/**", "action": "CREATE" },
-    { "path": "orchestrator/src/projects/*.test.ts", "action": "CREATE" }
+    {
+      "path": "orchestrator/src/projects/**",
+      "action": "CREATE"
+    },
+    {
+      "path": "orchestrator/src/projects/*.test.ts",
+      "action": "CREATE"
+    }
   ],
   "forbidden_files": [
     "client/src/**",
@@ -27,9 +37,22 @@
     "Тесты: реестр + API + совместимость; suite оркестратора зелёный, tsc чистый, гейты PASS"
   ],
   "rollback_strategy": "git revert коммита наряда; каталог orchestrator/src/projects удаляется целиком",
-  "budget": { "max_tokens": 40000, "max_cost_usd": 0.8, "max_attempts": 3 },
+  "budget": {
+    "max_tokens": 40000,
+    "max_cost_usd": 0.8,
+    "max_attempts": 3
+  },
   "human_approval": true,
-  "model_role": "coder"
+  "model_role": "coder",
+  "agent_report": {
+    "summary": "DONE 2026-12-26: реестр проектов L2 (мультипроект, линия ① владельца). orchestrator/src/projects/: registry.ts — ProjectRecord {projectId, name, graph, router, createdAt, updatedAt}, хранение JSON на владельца (jsonFileStore из auth/persist.ts, атомарная запись tmp+fsync+rename, fail-closed PROJECTS_PERSIST_LOAD_FAILED/SAVE с путём); засев проектом по умолчанию stapel-mvp (обратная совместимость — фиксируется файлом сразу); projectSlug — детерминированный слаг с ТРАНСЛИТЕРАЦИЕЙ кириллицы («Вторая машина» → vtoraya-mashina) и числовым суффиксом при коллизии (без random); граф валидируется схемой machine-graph-v1 (общий пакет W19-003) при создании И загрузке; изоляция владельцев — чужой projectId неразличим с несуществующим (null/404). server.ts — HTTP 8785: GET /health; GET /projects (мета без графов); POST /projects {name, graph?} → 201; GET /projects/:id; GET /projects/:id/graph; auth — cookie stapel_sid через sessionStoreAuth фида (auth-код не менялся); коды PROJECTS_INVALID_INPUT 400 / PROJECT_NOT_FOUND 404 / 413 / 405 / 404 по конвенции фида. main.ts — entry (STAPEL_PROJECTS_DIR, схема и дефолтный граф из репозитория без копий). Проверено: orchestrator suite 372/372 живым прогоном с MLOG_BIN (+44 новых: registry 16, server 13, filter 6, scope 8, транслит 1), tsc чистый; живой стенд — register → GET /projects [stapel-mvp] → POST → 201 → GET graph 200 (nodes 5).",
+    "commands_run": [
+      "MLOG_BIN=<0.43.0> npm --prefix orchestrator test → 372 pass / 0 fail / 0 skipped",
+      "node_modules/.bin/tsc --noEmit (orchestrator) → чисто",
+      "зонд стенда: register 201 → GET /projects 200 [stapel-mvp] → POST /projects 201 → GET /projects/:id/graph 200 nodes=5",
+      "гейты gate-runner → 11/11 PASS (verdict_code=gates_verdict_pass)"
+    ]
+  }
 }
 ---
 

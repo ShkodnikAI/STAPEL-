@@ -30,6 +30,8 @@ export interface FeedSession {
   title: string;
   state: SessionState;
   updatedAt: number;
+  /** Проект-владелец сессии (W22-003, аддитивно): без него — прежнее поведение. */
+  projectId?: string;
 }
 
 export type FeedEventKind = 'upsert' | 'transition' | 'read' | 'router' | 'failed' | 'needs-input';
@@ -137,13 +139,17 @@ export class SessionFeed {
   }
 
   /** Регистрация/обновление сессии. Fail-closed: неверные поля → FeedInputError со списком причин. */
-  upsert(input: { id?: unknown; title?: unknown; state?: unknown }): FeedSession {
+  upsert(input: { id?: unknown; title?: unknown; state?: unknown; projectId?: unknown }): FeedSession {
     const reasons: string[] = [];
     if (typeof input.id !== 'string' || input.id.trim() === '') reasons.push('id: непустая строка');
     if (typeof input.title !== 'string' || input.title.trim() === '') reasons.push('title: непустая строка');
     const state = input.state === undefined ? 'running' : input.state;
     if (typeof state !== 'string' || !(SESSION_STATES as readonly string[]).includes(state)) {
       reasons.push(`state: неизвестное состояние «${String(state)}»`);
+    }
+    // projectId — опционален (W22-003, аддитивно): присутствует → непустая строка.
+    if (input.projectId !== undefined && (typeof input.projectId !== 'string' || input.projectId.trim() === '')) {
+      reasons.push('projectId: непустая строка или отсутствует');
     }
     if (reasons.length > 0) throw new FeedInputError(reasons);
     const at = this.now();
@@ -152,6 +158,7 @@ export class SessionFeed {
       title: input.title as string,
       state: state as SessionState,
       updatedAt: at,
+      ...(input.projectId !== undefined ? { projectId: input.projectId as string } : {}),
     };
     this.sessions.set(session.id, session);
     this.push({ sessionId: session.id, kind: 'upsert', detail: { title: session.title, state: session.state }, at });

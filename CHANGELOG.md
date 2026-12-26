@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Вне очереди — перепроверка MX-004 на пине 0.43.0 (2026-12-26)
+
+- `scripts/mlog-serve-check.sh` прогнан на релизном бинаре **v0.43.0** (intake SHA256 `365d6d9d…`): матрица **16/16** совпала с эталоном REFERENCE §«Session auth»/№1064 — register 201 (дубль 409), login 200 + `_mlog_session` (HttpOnly; Secure; SameSite=Strict; Max-Age=86400), идентичные 401 без перечисления, CSRF №125 (403 без пары) и session-binding №262 (403 с несвязанным токеном), logout убивает сессию серверно (тот же cookie → 401). Лог serve: backend vm, 2 routes. Закрывает примечание перехода W16-005 «MX-004 не перепроверялся на 0.43.0». Код не менялся; docs сведены к факту (CONTEXT, METALOGOS_EXTENSIONS MX-004).
+- Проверка дерева на 26.12 (живой прогон в песочнице): orchestrator **328/328** c MLOG_BIN 0.43.0 (0 skip), client **62/62**, гейт-раннер **11/11 PASS** (машинные коды W20-003 в выводе); CI на HEAD `1d0d92c` — success. Metalogos: нового релиза после v0.43.0 нет (ls-remote + releases API, 26.12).
+
 ## Волна W20 — spec-driven гигиена (2026-12-24, вне очереди по решению владельца в #20): W20-001…W20-004 + хвостовой W20-005
 
 - Наряд №W20-001 (P1, planner, R1 openspec-recon): **конвенция «Spec Delta»** — `docs/SPEC_DELTA.md` (CREATE): дельты поведения живут в markdown-теле наряда (ADDED/MODIFIED/REMOVED Requirements, RFC-2119, сценарии GIVEN/WHEN/THEN со ссылкой «Тест: файл :: имя»), маркер `Spec Delta: NONE` для нарядов без дельт; слияние дельт волны в живые спеки — docs-нарядом; схема ticket-v1 не менялась.
